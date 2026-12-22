@@ -1,0 +1,202 @@
+---
+export const prerender = false;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { SERVICES_DATA, getServiceBySlug } from '../../lib/services-data';
+import { SITE_CONFIG } from '../../lib/site-config';
+
+const { slug } = Astro.params;
+const service = slug ? getServiceBySlug(slug) : undefined;
+
+if (!service) {
+  return Astro.redirect('/services', 302);
+}
+
+const staticImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/*.{jpeg,jpg,png,gif}');
+const imageLoader = staticImages[`../../assets/images/${service.imageKey}.png`];
+const resolvedImage = imageLoader ? (await imageLoader()).default : null;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services' },
+  { name: service.shortTitle, url: `/services/${service.slug}` },
+];
+
+const otherServices = SERVICES_DATA.filter((s) => s.slug !== service.slug).slice(0, 3);
+---
+<BaseLayout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  keywords={service.keywords.join(', ')}
+  canonicalPath={`/services/${service.slug}`}
+  breadcrumbs={breadcrumbs}
+  faqSchema={service.faqs}
+  serviceSchema={{
+    name: service.title,
+    serviceType: service.shortTitle,
+    description: service.metaDescription,
+    url: `/services/${service.slug}`,
+  }}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/services">Services</a><span>/</span>
+        <span style="color:var(--bronze)">{service.shortTitle}</span>
+      </div>
+      <div class="section-tag">Service {service.num} · Jaipur & Rajasthan</div>
+      <h1 class="page-hero-title">{service.heroTitle}</h1>
+      <p class="page-hero-sub">{service.summary}</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;">
+        <a href="/contact" class="btn btn-primary btn-lg">Request Free Estimate</a>
+        <a href={`${SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent(`Hello OMJI Construction, I am interested in ${service.title}.`)}`} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Engineer</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="svc-detail-grid">
+        <div class="reveal-left">
+          <div class="phase-visual phase-visual--img arch-frame" style="aspect-ratio:4/3;">
+            {resolvedImage && (
+              <Image
+                src={resolvedImage}
+                alt={`${service.title} — OMJI Construction Jaipur`}
+                class="phase-visual-img active"
+                loading="eager"
+                width={720}
+                height={540}
+              />
+            )}
+            <div class="phase-visual-overlay"></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="section-tag">Engineering Scope</div>
+          <h2 class="heading-lg" style="margin-bottom:1rem;">How OMJI Executes <span class="gold-text">{service.shortTitle}</span></h2>
+          <p class="body-md" style="margin-bottom:1.5rem;">{service.detailedIntro}</p>
+          <div style="padding:14px 18px;background:var(--bronze-pale);border:1px solid var(--border-bronze);border-radius:var(--radius-sm);font-size:0.86rem;color:var(--text-primary);margin-bottom:1.5rem;">
+            <strong>Ideal For:</strong> {service.idealFor}
+          </div>
+          <div class="label" style="margin-bottom:0.8rem;">Key Deliverables</div>
+          <ul class="svc-deliverables">
+            {service.deliverables.map((item) => (
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--bronze)" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Technical Standards</div>
+        <h2 class="display-md">Engineering <span class="gold-text">Specifications</span></h2>
+        <p class="section-subtitle">Nothing hidden, everything shared — documented specifications and execution stages on every site.</p>
+      </div>
+      <div class="svc-specs-grid reveal">
+        {service.engineeringSpecs.map((spec) => (
+          <div class="glass-card" style="padding:24px;">
+            <div class="label" style="margin-bottom:0.5rem;">{spec.label}</div>
+            <div style="font-size:0.95rem;color:var(--text-primary);font-weight:500;">{spec.value}</div>
+          </div>
+        ))}
+      </div>
+
+      <div class="svc-process-grid reveal" style="margin-top:3rem;">
+        {service.processSteps.map((step, idx) => (
+          <div class="glass-card" style="padding:24px;">
+            <div style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.15em;color:var(--gold);font-weight:700;margin-bottom:0.5rem;">STAGE 0{idx + 1}</div>
+            <h3 class="heading-sm" style="margin-bottom:0.5rem;">{step.title}</h3>
+            <p class="body-sm" style="color:var(--text-secondary);">{step.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {service.faqs.length > 0 && (
+    <section class="section">
+      <div class="container" style="max-width:860px;">
+        <div class="section-header reveal">
+          <div class="section-tag">Questions Answered</div>
+          <h2 class="display-md">{service.shortTitle} <span class="gold-text">FAQs</span></h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          {service.faqs.map((faq) => (
+            <div class="glass-card" style="padding:24px;">
+              <h3 style="font-family:var(--font-heading);font-size:1.1rem;margin-bottom:0.6rem;color:var(--text-primary);">{faq.question}</h3>
+              <p class="body-md" style="margin:0;">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Explore More</div>
+        <h2 class="display-md">Related Construction <span class="gold-text">Services</span></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;">
+        {otherServices.map((s) => (
+          <a href={`/services/${s.slug}`} class="glass-card" style="padding:24px;display:block;">
+            <div style="font-size:1.6rem;margin-bottom:0.6rem;">{s.icon}</div>
+            <h3 class="heading-sm" style="margin-bottom:0.5rem;">{s.title}</h3>
+            <p class="body-sm" style="color:var(--text-secondary);margin-bottom:1rem;">{s.summary}</p>
+            <span style="color:var(--gold);font-weight:600;font-size:0.85rem;">View Service Details →</span>
+          </a>
+        ))}
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="/tools" class="btn btn-outline">Estimate Cost with Free Calculators</a>
+        <a href="/contact" class="btn btn-primary">Book a Jaipur Site Visit →</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .svc-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .svc-deliverables {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .svc-deliverables li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .svc-deliverables li svg {
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .svc-specs-grid, .svc-process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) {
+      .svc-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+  </style>
+</BaseLayout>

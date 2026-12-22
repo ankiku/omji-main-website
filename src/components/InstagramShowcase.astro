@@ -1,0 +1,176 @@
+---
+import { fetchAuthorizedInstagramMedia } from '../lib/instagram-store';
+import { SITE_CONFIG } from '../lib/site-config';
+
+const items = await fetchAuthorizedInstagramMedia();
+---
+<section class="section section-alt ig-section" id="instagram-portfolio">
+  <div class="container">
+    <div class="ig-header reveal">
+      <div>
+        <div class="section-tag">@omjiconstruction · Instagram</div>
+        <h2 class="display-md" style="margin-bottom:0.6rem;">
+          Follow Our <span class="gold-text">Construction Journey</span>
+        </h2>
+        <p class="body-md" style="max-width:560px;margin:0;">
+          Daily site reels, steel &amp; slab casting highlights, and behind-the-scenes engineering updates straight from our active Jaipur sites.
+        </p>
+      </div>
+      <div class="ig-header-actions">
+        <a
+          href={SITE_CONFIG.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          data-track="instagram_follow_click"
+        >
+          Follow Us on Instagram →
+        </a>
+      </div>
+    </div>
+
+    <div class="ig-filter-row reveal" id="igFilterRow">
+      <button type="button" class="arch3d-chip active" data-ig-filter="ALL">All Highlights</button>
+      <button type="button" class="arch3d-chip" data-ig-filter="REEL">Reels Showcase</button>
+      <button type="button" class="arch3d-chip" data-ig-filter="POST">Site Updates</button>
+      <button type="button" class="arch3d-chip" data-ig-filter="HIGHLIGHT">Project Highlights</button>
+    </div>
+
+    <div class="ig-grid reveal" id="igMediaGrid">
+      {items.map((item) => (
+        <a
+          href={item.permalink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ig-card"
+          data-ig-type={item.mediaType}
+        >
+          <div class="ig-media-wrap">
+            <img src={item.imageUrl} alt={`${item.title} — OMJI Construction Instagram`} loading="lazy" />
+            <span class="ig-type-badge">{item.mediaType === 'REEL' ? '▶ Reel' : item.mediaType === 'HIGHLIGHT' ? '★ Highlight' : '📷 Post'}</span>
+          </div>
+          <div class="ig-card-body">
+            <div class="ig-card-loc">{item.location || 'Jaipur, Rajasthan'}</div>
+            <h3 class="ig-card-title">{item.title}</h3>
+            <p class="ig-card-cap">{item.caption}</p>
+            <span class="ig-card-cta">View on @omjiconstruction ↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const btns = document.querySelectorAll('#igFilterRow [data-ig-filter]');
+    const cards = document.querySelectorAll('#igMediaGrid .ig-card');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const type = btn.getAttribute('data-ig-filter');
+        cards.forEach((card) => {
+          const match = type === 'ALL' || card.getAttribute('data-ig-type') === type;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .ig-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+  .ig-filter-row {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .ig-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    box-shadow: var(--shadow-card);
+  }
+  .ig-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow-md);
+  }
+  .ig-media-wrap {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .ig-media-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .ig-card:hover .ig-media-wrap img {
+    transform: scale(1.04);
+  }
+  .ig-type-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(26, 23, 20, 0.85);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(196, 154, 69, 0.45);
+  }
+  .ig-card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .ig-card-loc {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .ig-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    color: var(--text-primary);
+    margin-bottom: 0.45rem;
+  }
+  .ig-card-cap {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 0.9rem;
+    flex: 1;
+  }
+  .ig-card-cta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--bronze);
+  }
+</style>

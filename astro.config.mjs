@@ -1,15 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://omjiconstruction.com',
+  site: process.env.PUBLIC_SITE_URL || 'https://www.omjiconstruction.in',
   output: 'server',
   adapter: node({
     mode: 'standalone',
   }),
-  integrations: []
+  integrations: [],
 });
-

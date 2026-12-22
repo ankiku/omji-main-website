@@ -1,771 +1,339 @@
 ---
+export const prerender = false;
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Architecture3DShowcase from "../components/Architecture3DShowcase.astro";
+import InstagramShowcase from "../components/InstagramShowcase.astro";
 import { Image, getImage } from 'astro:assets';
 import { getProjects } from '../lib/data-store.js';
+import { getAllProjectsUnified } from '../lib/projects-store';
+import { getAllPublishedBlogs } from '../lib/blog-store';
+import { SERVICES_DATA } from '../lib/services-data';
+import { SITE_CONFIG } from '../lib/site-config';
 
 const serverProjects = getProjects();
+const unifiedProjects = getAllProjectsUnified();
+const latestBlogs = (await getAllPublishedBlogs()).slice(0, 3);
 
 const staticImages = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{jpeg,jpg,png,gif}');
-
-// Pre-resolve the hero image to get its optimized URL for LCP preloading
 const heroImageModule = await staticImages['../assets/images/phase-04.png']();
 const optimizedHero = await getImage({ src: heroImageModule.default, format: 'webp' });
+
 const phases = [
   {
     num: "01",
     title: "Site Preparation",
-    headline: "Every Landmark Begins with Preparation",
-    desc: "Before any construction begins, our team conducts comprehensive land surveys, establishes precise site layouts, and executes controlled excavation. Every centimeter is measured, every contour is mapped.",
-    steps: [
-      "Land Survey",
-      "Site Layout",
-      "Excavation",
-      "Earthwork",
-      "Levelling",
-    ],
+    headline: "Every Landmark Begins with Precision Layout",
+    desc: "Before excavation starts, our engineering team establishes center-line burji markers, site levels, and controlled earthwork aligned with structural drawings.",
+    steps: ["Land Survey", "Center-Line Layout", "Controlled Excavation", "Pit Dressing", "Anti-Termite Prep"],
     image: "/images/phase-01.png",
-    images: [
-      "/images/phase-01-step-1.png",
-      "/images/phase-01-step-2.png",
-      "/images/phase-01-step-3.png",
-      "/images/phase-01-step-4.png",
-      "/images/phase-01-step-5.png",
-    ],
   },
   {
     num: "02",
     title: "Foundation",
-    headline: "Strong Foundations Create Lasting Structures",
-    desc: "The foundation is the soul of every structure. We follow a rigorous multi-stage process — from excavation to PCC, footing reinforcement, casting, and column starters — ensuring the base is engineered to last generations.",
-    steps: [
-      "Excavation",
-      "Dressing",
-      "PCC",
-      "Footing Reinforcement",
-      "Footing Casting",
-      "Column Starter",
-    ],
+    headline: "Strong Foundations Engineered for Jaipur Soil",
+    desc: "Soil-appropriate footings built through lean PCC bedding, cover-block seated Fe 500D reinforcement cages, footing casting, and plumb column starters.",
+    steps: ["Pit Dressing", "PCC Leveling Bed", "Footing Reinforcement", "Footing Casting", "Neck Columns"],
     image: "/images/phase-02.png",
-    images: [
-      "/images/phase-02-step-1.png",
-      "/images/phase-02-step-2.png",
-      "/images/phase-02-step-3.png",
-      "/images/phase-02-step-4.png",
-      "/images/phase-02-step-5.png",
-      "/images/phase-02-step-6.png",
-    ],
   },
   {
     num: "03",
     title: "Plinth Level",
-    headline: "Building Strength from the Ground Up",
-    desc: "The plinth level bridges the foundation and superstructure. Foundation walls are raised, precise backfilling and compaction are executed, and the plinth beam and DPC layer are installed to prevent moisture ingress.",
-    steps: [
-      "Foundation Wall",
-      "Backfilling",
-      "Compaction",
-      "Plinth Beam",
-      "DPC",
-      "Ground Preparation",
-    ],
+    headline: "Building Moisture-Protected Ground Stability",
+    desc: "Substructure masonry, layered soil backfilling and compaction, structural plinth beams, and Damp Proof Course (DPC) installation to block ground moisture.",
+    steps: ["Foundation Masonry", "Layer Compaction", "Plinth Beam", "DPC Moisture Barrier", "Plinth Inspection"],
     image: "/images/phase-03.png",
-    images: [
-      "/images/phase-03-step-1.png",
-      "/images/phase-03-step-2.png",
-      "/images/phase-03-step-3.png",
-      "/images/phase-03-step-4.png",
-      "/images/phase-03-step-5.png",
-      "/images/phase-03-step-6.png",
-    ],
   },
   {
     num: "04",
     title: "RCC Structure",
     headline: "Precision in Every Column, Beam & Slab",
-    desc: "The RCC (Reinforced Cement Concrete) phase is where the building takes its structural form. Columns rise, beams connect, slabs span, and each floor is cast with exact steel reinforcement and machine-mixed concrete.",
-    steps: [
-      "Columns",
-      "Beams",
-      "Slab Shuttering",
-      "Steel Reinforcement",
-      "Concrete Pouring",
-      "Curing",
-      "Next Floor",
-    ],
+    desc: "Columns, beams, staircases, and slabs reinforced per Bar Bending Schedules, poured with machine-mixed concrete, compacted by needle vibrators, and wet-cured.",
+    steps: ["Column Plumb Check", "Watertight Shuttering", "BBS Steel Audit", "Concrete Pouring", "Wet Curing"],
     image: "/images/phase-04.png",
-    images: [
-      "/images/phase-04-step-1.png",
-      "/images/phase-04-step-2.png",
-      "/images/phase-04-step-3.png",
-      "/images/phase-04-step-4.png",
-      "/images/phase-04-step-5.png",
-      "/images/phase-04-step-6.png",
-      "/images/phase-04-step-7.png",
-    ],
   },
   {
     num: "05",
-    title: "Masonry Work",
-    headline: "Solid Walls Built with Precision",
-    desc: "Once the RCC skeleton is in place, skilled masons erect walls using premium bricks and blocks. Lintels are cast above every opening, staircases are formed, and parapet walls complete the enclosure.",
-    steps: ["Brickwork", "Blockwork", "Lintels", "Staircase"],
+    title: "Masonry & Plaster",
+    headline: "Aligned Walls, Lintels & Crack-Controlled Plaster",
+    desc: "Fly-ash brick or AAC block walls laid in plumb with sill and lintel bands, followed by pressure-tested MEP conduits, chicken mesh at joints, and level plastering.",
+    steps: ["Brick / AAC Masonry", "Sill & Lintel Bands", "MEP Rough-In", "Joint Mesh", "Internal & External Plaster"],
     image: "/images/phase-05.png",
-    images: [
-      "/images/phase-05-step-1.png",
-      "/images/phase-05-step-2.png",
-      "/images/phase-05-step-3.png",
-      "/images/phase-05-step-4.png",
-    ],
   },
   {
     num: "06",
-    title: "Structural Completion",
-    headline: "Delivering Structural Excellence",
-    desc: "The culmination of engineering precision — the complete RCC structure stands with masonry in place, the roof structure secured, and the final building frame ready for finishing. A testament to quality construction.",
-    steps: [
-      "Entire RCC Structure",
-      "Complete Masonry",
-      "Roof Structure",
-      "Final Building Frame",
-    ],
+    title: "Finishing & Handover",
+    headline: "Waterproofing, Elevation & Documented Handover",
+    desc: "Multi-coat terrace and bathroom waterproofing with pond testing, architectural finishing, room-by-room snag checks, and complete Site Register archive handover.",
+    steps: ["Pond-Tested Waterproofing", "Flooring & Elevation", "Snag Inspection", "Site Register Archive"],
     image: "/images/phase-06.png",
-    images: [
-      "/images/phase-06-step-1.png",
-      "/images/phase-06-step-2.png",
-      "/images/phase-06-step-3.png",
-      "/images/phase-06-step-4.png",
-    ],
   },
 ];
 
 const qualityItems = [
-  {
-    icon: "🏗️",
-    title: "Premium Cement",
-    desc: "OPC 53 grade from trusted manufacturers like UltraTech & Ambuja",
-  },
-  {
-    icon: "🔩",
-    title: "TMT Steel",
-    desc: "Fe 500D grade for maximum structural strength — JSW & TATA brands",
-  },
-  {
-    icon: "🧱",
-    title: "High Grade Concrete",
-    desc: "M25/M30 machine-mixed with quality Jaipur-sourced aggregates",
-  },
-  {
-    icon: "⚙️",
-    title: "Machine Mixing",
-    desc: "Zero hand-mixing — consistent quality guaranteed on every pour",
-  },
-  {
-    icon: "💧",
-    title: "Proper Curing",
-    desc: "28-day wet curing for full concrete strength development",
-  },
-  {
-    icon: "🔬",
-    title: "Quality Testing",
-    desc: "Cube tests, slump tests, and third-party audits on every project",
-  },
-  {
-    icon: "👷",
-    title: "Experienced Engineers",
-    desc: "Minimum 10 years of structural engineering experience",
-  },
-  {
-    icon: "📋",
-    title: "Site Supervision",
-    desc: "Full-time dedicated project manager on every Jaipur site",
-  },
-];
-
-const dashStats = [
-  { icon: "📊", num: "97", suffix: "%", label: "On-Time Delivery" },
-  { icon: "🏢", num: "250", suffix: "+", label: "Projects in Jaipur" },
-  { icon: "🧱", num: "45000", suffix: "+", label: "Cu.m Concrete Poured" },
-  { icon: "🔩", num: "8500", suffix: "T", label: "Steel Reinforced" },
-  { icon: "👷", num: "200", suffix: "+", label: "Team Members" },
-];
-
-
-
-const testimonials = [
-  {
-    name: "Rajesh Sharma",
-    role: "Homeowner, Jagatpura, Jaipur",
-    text: "OMJI Construction built our dream home in Jagatpura. The quality of construction is outstanding — daily updates, proper material reports, and the team was always on-site. Best construction company in Jaipur!",
-    initials: "RS",
-  },
-  {
-    name: "Priya Agarwal",
-    role: "Developer, Mansarovar, Jaipur",
-    text: "We have partnered with OMJI Construction on three commercial projects in Jaipur. Their RCC work quality is unmatched — on-time delivery, zero structural defects, and professional management.",
-    initials: "PA",
-  },
-  {
-    name: "Vikram Singh",
-    role: "Business Owner, Tonk Road, Jaipur",
-    text: "Our showroom on Tonk Road was completed ahead of schedule. OMJI Construction exceeded expectations with their foundation design and flawless concrete execution. Highly recommend them in Jaipur.",
-    initials: "VS",
-  },
-];
-
-const blogPosts = [
-  {
-    slug: "home-construction-checklist",
-    emoji: "📋",
-    cat: "Home Building Tips",
-    title: "How Much Does It Cost to Build a House in Jaipur? (2025 Guide)",
-    excerpt:
-      "Complete cost breakdown for building a home in Jaipur — from land to finishing. Area-wise rates and material costs explained.",
-  },
-  {
-    slug: "interior-trends-2025",
-    emoji: "🏗️",
-    cat: "Construction Guide",
-    title: "Step-by-Step House Construction Process Explained Simply",
-    excerpt:
-      "Don't know where to start? We explain the entire home building process in simple language — from plot purchase to moving in.",
-  },
-  {
-    slug: "build-or-buy-guide",
-    emoji: "🧪",
-    cat: "Material Guide",
-    title: "Best Construction Materials for Jaipur's Climate",
-    excerpt:
-      "Jaipur's hot climate needs specific materials. Learn which cement, bricks, and concrete grade works best for Rajasthan weather.",
-  },
+  { icon: "📹", title: "Live CCTV Access", desc: "Real-time site camera visibility where site power and internet connectivity are available." },
+  { icon: "📸", title: "Daily Site Photographs", desc: "Consistent visual logs of reinforcement, pours, curing, and masonry shared directly with you." },
+  { icon: "🏗️", title: "Grade-Verified Cement", desc: "Specified OPC 53 / PPC grades from established manufacturers matching structural requirements." },
+  { icon: "🔩", title: "Fe 500D TMT Steel", desc: "Ductile reinforcement bars checked against Bar Bending Schedules and cover block spacing." },
+  { icon: "⚙️", title: "Machine-Mixed Concrete", desc: "Controlled batch mixing or RMC with needle vibrator compaction to avoid honeycombing." },
+  { icon: "💧", title: "Disciplined Wet Curing", desc: "Ponding on slabs and wrapped curing on columns suited to Jaipur's dry heat." },
+  { icon: "🧪", title: "Cube & Material Audits", desc: "Documented concrete cube test logs and raw material verification checkpoints." },
+  { icon: "📋", title: "Clear BOQ Scope", desc: "Written specifications and milestone alignment before site mobilization begins." },
 ];
 
 const processSteps = [
-  { icon: "📞", title: "You Call Us", desc: "Free site visit & cost estimate" },
-  { icon: "📐", title: "We Plan", desc: "Design, materials & timeline" },
-  { icon: "🏗️", title: "We Build", desc: "Foundation to roof — we handle it" },
-  { icon: "🔑", title: "You Get Keys", desc: "Quality checked, ready to use" },
+  { icon: "📞", title: "Site Visit & Scope", desc: "Discuss plot goals, drawings, and transparent BOQ requirements" },
+  { icon: "📐", title: "Engineering Plan", desc: "Finalize schedule, material specifications, and milestone stages" },
+  { icon: "🏗️", title: "Transparent Build", desc: "Daily site photos, Site Register logs, and live CCTV access" },
+  { icon: "🔑", title: "Snag-Free Handover", desc: "Stage-verified quality audits and documented key handover" },
 ];
 
 const trustBadges = [
-  { icon: "✅", text: "5-Year Structural Warranty" },
-  { icon: "💰", text: "Fixed-Price Guarantee" },
-  { icon: "📹", text: "Live CCTV Site Access" },
-  { icon: "📊", text: "Daily Progress Reports" },
-  { icon: "🏆", text: "10+ Years Experience" },
+  { icon: "📹", text: "Live CCTV Access Where Available" },
+  { icon: "📸", text: "Daily Site Photographs" },
+  { icon: "📊", text: "OMJI Site Register Tracking" },
+  { icon: "📋", text: "Transparent Material & Work Updates" },
+  { icon: "🏛️", text: "OMJI INFRA LLP · Jaipur" },
+];
+
+const toolPreviews = [
+  { id: 'cost', icon: '🏠', title: 'House Cost Calculator', desc: 'Estimate Jaipur residential or commercial budgets per floor and finish.' },
+  { id: 'concrete', icon: '🧱', title: 'Concrete Calculator', desc: 'Calculate m³ / ft³ volume, cement bags, sand & aggregate by mix.' },
+  { id: 'cement', icon: '🪨', title: 'Cement Calculator', desc: 'Estimate cement & sand for plastering, brickwork, PCC, and screed.' },
+  { id: 'steel', icon: '🔩', title: 'Steel / Rebar Weight', desc: 'Compute bar weights using D² / 162 across 8mm to 32mm diameters.' },
+  { id: 'brick', icon: '🧱', title: 'Brick & AAC Calculator', desc: 'Calculate brick or AAC block counts plus mortar requirement.' },
+  { id: 'paint', icon: '🎨', title: 'Paint Calculator', desc: 'Estimate finish paint and primer litres by coats and coverage.' },
+  { id: 'labour', icon: '👷', title: 'Labour Cost Estimator', desc: 'Break down labour budgets across RCC, masonry, and finishing.' },
+  { id: 'area', icon: '📐', title: 'Built-Up Area & FAR', desc: 'Convert plot Gaj/sq ft to footprint, carpet area, and achieved FAR.' },
 ];
 
 const serveRegions = [
   {
-    city: "Jaipur",
-    type: "Primary City",
+    city: "Jaipur (Primary)",
+    type: "Primary Market",
     icon: "🏰",
-    areas: [
-      "Mansarovar", "Vaishali Nagar", "Jagatpura", "Malviya Nagar",
-      "Tonk Road", "C-Scheme", "Pratap Nagar", "Sodala", "Sitapura",
-      "Sanganer", "Vidhyadhar Nagar", "Jhotwara", "Ajmer Road",
-      "Nirman Nagar", "Bani Park", "Murlipura", "VKI Area", "Shyam Nagar",
-    ],
+    areas: ["Mansarovar", "Vaishali Nagar", "Jagatpura", "Malviya Nagar", "Tonk Road", "C-Scheme", "Pratap Nagar", "Sodala", "Sitapura", "Sanganer", "Vidhyadhar Nagar", "Jhotwara", "Ajmer Road", "Nirman Nagar", "Bani Park", "Murlipura", "VKI Area", "Shyam Nagar"],
   },
   {
-    city: "Sikar",
-    type: "District",
-    icon: "🕌",
-    areas: [
-      "Sikar City", "Lachhmangarh", "Fatehpur", "Ramgarh Shekhawati",
-      "Danta Ramgarh", "Neem Ka Thana",
-    ],
-  },
-  {
-    city: "Ajmer",
-    type: "District",
-    icon: "⛩️",
-    areas: [
-      "Ajmer City", "Pushkar", "Nasirabad", "Beawar", "Kekri", "Bijainagar",
-    ],
-  },
-  {
-    city: "Rural Jaipur",
-    type: "Rural & Peri-Urban",
+    city: "Jaipur Rural & Belt",
+    type: "Peri-Urban Coverage",
     icon: "🌾",
-    areas: [
-      "Amber", "Jobner", "Chaksu", "Phagi", "Bassi", "Shahpura",
-      "Kotputli", "Viratnagar", "Renwal", "Mauzmabad",
-    ],
+    areas: ["Amber", "Jobner", "Chaksu", "Phagi", "Bassi", "Shahpura", "Kotputli", "Viratnagar"],
+  },
+  {
+    city: "Rajasthan Regions",
+    type: "Secondary Market",
+    icon: "🕌",
+    areas: ["Sikar District", "Ajmer District", "RIICO Industrial Belts", "Commercial & Institutional Sites"],
   },
 ];
 
-// Keep for legacy SEO use
-const jaipurAreas = serveRegions.flatMap(r => r.areas);
-
-const partnerBrands = [
-  "UltraTech Cement",
-  "Ambuja Cement",
-  "JSW Steel",
-  "TATA Tiscon",
-  "ACC Cement",
-  "Dalmia Cement",
-];
+const partnerBrands = ["UltraTech Cement", "Ambuja Cement", "JSW Steel", "TATA Tiscon", "ACC Cement", "Dalmia Cement"];
 
 const faqs = [
   {
-    question: "What is the cost of building a house in Jaipur?",
-    answer:
-      "The cost of building a house in Jaipur ranges from ₹1,800 to ₹3,500 per sq ft depending on the quality of materials, design complexity, and location. For a standard 2,000 sq ft home, expect ₹36 lakh to ₹70 lakh for complete construction. Contact us for a free, detailed estimate for your specific plot.",
+    question: "What makes OMJI Construction different from traditional contractors in Jaipur?",
+    answer: "Our core promise is 'Nothing Hidden. Everything Shared.' Every client project uses our transparent reporting workflow — featuring daily site photographs, milestone progress tracking, material & work updates, and live CCTV site access where available.",
   },
   {
-    question: "How long does it take to build a home in Jaipur?",
-    answer:
-      "A standard residential home (2,000–4,000 sq ft) takes 10–14 months from foundation to finishing. Larger projects or commercial buildings may take 16–24 months. We provide a clear timeline upfront and have a 97% on-time delivery rate.",
+    question: "What types of construction does OMJI INFRA LLP undertake in Jaipur?",
+    answer: "We execute residential house construction, commercial buildings, industrial and RIICO plot civil works, RCC structural contracting, foundation and excavation works, building renovation, and construction project management across Jaipur and Rajasthan.",
   },
   {
-    question: "Which is the best construction company in Jaipur?",
-    answer:
-      "OMJI Construction is one of Jaipur's most trusted construction companies with 250+ completed projects, a 97% on-time delivery rate, and a 5-year structural warranty. We use only premium materials (OPC 53 cement, Fe 500D steel) and provide daily progress reports with full transparency.",
+    question: "How is house construction cost per square foot calculated in Jaipur?",
+    answer: "Construction cost depends on total covered built-up area, number of floors, soil/foundation conditions, structural steel & concrete grade, and finishing choices. Use our Free House Construction Cost Calculator to model indicative budgets or request a drawing-based BOQ from our engineers.",
   },
   {
-    question: "What materials does OMJI Construction use?",
-    answer:
-      "We use only tested, premium-grade materials: OPC 53 grade cement (UltraTech/Ambuja), Fe 500D TMT steel (JSW/TATA), M25/M30 machine-mixed concrete, and quality aggregates sourced locally from Rajasthan. Every material batch is tested before use.",
+    question: "Can I monitor my Jaipur construction site if I live out of town?",
+    answer: "Yes. Through daily site photos, structured stage updates, and live CCTV access (where site power and internet are provisioned), outstation homeowners and business owners can monitor construction remotely.",
   },
   {
-    question: "Do you provide a warranty on construction?",
-    answer:
-      "Yes! Every OMJI Construction project comes with a 5-year structural warranty backed by documentation and third-party quality audits. We stand behind our work because we use only the best materials and follow proper construction processes.",
-  },
-  {
-    question: "Which areas in Jaipur do you serve?",
-    answer:
-      "We serve Jaipur (all major colonies: Mansarovar, Vaishali Nagar, Jagatpura, Malviya Nagar, Sitapura, VKI Area, Tonk Road, C-Scheme and more), Sikar district, Ajmer district, and rural/peri-urban areas of Jaipur including Amber, Jobner, Chaksu, Bassi, Shahpura, and Kotputli. Call us to confirm your location.",
+    question: "Which areas of Jaipur does OMJI Construction serve?",
+    answer: "We actively serve Jaipur colonies and industrial areas including Murlipura, VKI Area, Sitapura, Shyam Nagar, Mansarovar, Vaishali Nagar, Jagatpura, Malviya Nagar, Tonk Road, C-Scheme, Vidhyadhar Nagar, Jhotwara, Ajmer Road, and surrounding Rajasthan regions.",
   },
 ];
 ---
 
-<BaseLayout faqSchema={faqs} preloadImage={optimizedHero.src}>
-  <!-- ═══════════════════════════════════
-       HERO SECTION
-       ═══════════════════════════════════ -->
+<BaseLayout
+  title="OMJI Construction — Transparent Construction Company in Jaipur | Nothing Hidden. Everything Shared."
+  description="From excavation to handover, follow your Jaipur residential, commercial, or industrial build in real time with live progress updates, site photos, CCTV access & full transparency."
+  canonicalPath="/"
+  faqSchema={faqs}
+  preloadImage={optimizedHero.src}
+>
+  <!-- HERO SECTION -->
   <section class="hero" id="hero">
-    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
 
-    <!-- ░░░ VINTAGE CSS MESH BACKGROUND (Fast Loading) ░░░ -->
     <div class="hero-photo-bg fast-loading-bg" aria-hidden="true">
       <div class="mesh-gradient"></div>
-      
-      <!-- SVG Fort & Jharokha Architectural Design (Pure Code, No Images) -->
       <div class="fort-arch-bg">
-        <!-- Left Jharokha -->
+        <!-- Left Vintage Rajputana Jharokha -->
         <svg class="jharokha-svg left-jharokha" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
-           <g stroke="var(--gold)" stroke-width="3" fill="rgba(183, 138, 60, 0.05)" opacity="0.6">
-              <!-- Dome -->
-              <path d="M 100 10 C 120 10, 140 40, 140 60 L 60 60 C 60 40, 80 10, 100 10 Z"/>
-              <line x1="100" y1="10" x2="100" y2="0" />
-              <circle cx="100" cy="5" r="3" />
-              <!-- Rajput Ogee Arch -->
-              <path d="M 40 300 L 40 120 C 40 80, 60 70, 80 60 C 90 55, 100 45, 100 45 C 100 45, 110 55, 120 60 C 140 70, 160 80, 160 120 L 160 300" stroke-width="4"/>
-              <path d="M 50 300 L 50 120 C 50 90, 70 80, 85 70 C 95 62, 100 55, 100 55 C 100 55, 105 62, 115 70 C 130 80, 150 90, 150 120 L 150 300" />
-              <!-- Balcony Base -->
-              <path d="M 20 280 L 180 280 L 170 300 L 30 300 Z" />
-              <!-- Pillars -->
-              <line x1="45" y1="280" x2="45" y2="115" />
-              <line x1="155" y1="280" x2="155" y2="115" />
-              <line x1="35" y1="280" x2="35" y2="135" />
-              <line x1="165" y1="280" x2="165" y2="135" />
-           </g>
+          <g stroke="#D8A448" stroke-width="2.5" fill="rgba(216, 164, 72, 0.06)" opacity="0.72">
+            <path d="M 100 10 C 120 10, 140 40, 140 60 L 60 60 C 60 40, 80 10, 100 10 Z"/>
+            <line x1="100" y1="10" x2="100" y2="0" />
+            <circle cx="100" cy="5" r="3" />
+            <path d="M 40 300 L 40 120 C 40 80, 60 70, 80 60 C 90 55, 100 45, 100 45 C 100 45, 110 55, 120 60 C 140 70, 160 80, 160 120 L 160 300" stroke-width="3.5"/>
+            <path d="M 50 300 L 50 120 C 50 90, 70 80, 85 70 C 95 62, 100 55, 100 55 C 100 55, 105 62, 115 70 C 130 80, 150 90, 150 120 L 150 300" />
+            <path d="M 20 280 L 180 280 L 170 300 L 30 300 Z" />
+            <line x1="45" y1="280" x2="45" y2="115" />
+            <line x1="155" y1="280" x2="155" y2="115" />
+          </g>
         </svg>
-
-        <!-- Right Jharokha -->
+        <!-- Right Vintage Rajputana Jharokha -->
         <svg class="jharokha-svg right-jharokha" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
-           <g stroke="var(--gold)" stroke-width="3" fill="rgba(183, 138, 60, 0.05)" opacity="0.6">
-              <path d="M 100 10 C 120 10, 140 40, 140 60 L 60 60 C 60 40, 80 10, 100 10 Z"/>
-              <line x1="100" y1="10" x2="100" y2="0" />
-              <circle cx="100" cy="5" r="3" />
-              <path d="M 40 300 L 40 120 C 40 80, 60 70, 80 60 C 90 55, 100 45, 100 45 C 100 45, 110 55, 120 60 C 140 70, 160 80, 160 120 L 160 300" stroke-width="4"/>
-              <path d="M 50 300 L 50 120 C 50 90, 70 80, 85 70 C 95 62, 100 55, 100 55 C 100 55, 105 62, 115 70 C 130 80, 150 90, 150 120 L 150 300" />
-              <path d="M 20 280 L 180 280 L 170 300 L 30 300 Z" />
-              <line x1="45" y1="280" x2="45" y2="115" />
-              <line x1="155" y1="280" x2="155" y2="115" />
-              <line x1="35" y1="280" x2="35" y2="135" />
-              <line x1="165" y1="280" x2="165" y2="135" />
-           </g>
+          <g stroke="#D8A448" stroke-width="2.5" fill="rgba(216, 164, 72, 0.06)" opacity="0.72">
+            <path d="M 100 10 C 120 10, 140 40, 140 60 L 60 60 C 60 40, 80 10, 100 10 Z"/>
+            <line x1="100" y1="10" x2="100" y2="0" />
+            <circle cx="100" cy="5" r="3" />
+            <path d="M 40 300 L 40 120 C 40 80, 60 70, 80 60 C 90 55, 100 45, 100 45 C 100 45, 110 55, 120 60 C 140 70, 160 80, 160 120 L 160 300" stroke-width="3.5"/>
+            <path d="M 50 300 L 50 120 C 50 90, 70 80, 85 70 C 95 62, 100 55, 100 55 C 100 55, 105 62, 115 70 C 130 80, 150 90, 150 120 L 150 300" />
+            <path d="M 20 280 L 180 280 L 170 300 L 30 300 Z" />
+            <line x1="45" y1="280" x2="45" y2="115" />
+            <line x1="155" y1="280" x2="155" y2="115" />
+          </g>
         </svg>
-        
-        <!-- Fort Battlements Background Line -->
+        <!-- Fort Battlements Silhouette -->
         <svg class="fort-wall-svg" viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <path d="M 0 200 L 0 100 
-                   L 20 100 L 20 120 L 50 120 L 50 100 
-                   L 80 100 L 80 120 L 110 120 L 110 100 
-                   L 140 100 L 140 120 L 170 120 L 170 100
-                   L 200 100 L 200 120 L 230 120 L 230 100
-                   L 260 100 L 260 120 L 290 120 L 290 100
-                   L 320 100 L 320 120 L 350 120 L 350 100
-                   L 380 100 L 380 120 L 410 120 L 410 100
-                   L 440 100 L 440 120 L 470 120 L 470 100
-                   L 500 100 L 500 120 L 530 120 L 530 100
-                   L 560 100 L 560 120 L 590 120 L 590 100
-                   L 620 100 L 620 120 L 650 120 L 650 100
-                   L 680 100 L 680 120 L 710 120 L 710 100
-                   L 740 100 L 740 120 L 770 120 L 770 100
-                   L 800 100 L 800 120 L 830 120 L 830 100
-                   L 860 100 L 860 120 L 890 120 L 890 100
-                   L 920 100 L 920 120 L 950 120 L 950 100
-                   L 980 100 L 980 120 L 1000 120 L 1000 200 Z" 
-                fill="rgba(183, 138, 60, 0.05)" stroke="var(--gold)" stroke-width="3" opacity="0.4"/>
+          <path d="M 0 200 L 0 100 L 20 100 L 20 120 L 50 120 L 50 100 L 80 100 L 80 120 L 110 120 L 110 100 L 140 100 L 140 120 L 170 120 L 170 100 L 200 100 L 200 120 L 230 120 L 230 100 L 260 100 L 260 120 L 290 120 L 290 100 L 320 100 L 320 120 L 350 120 L 350 100 L 380 100 L 380 120 L 410 120 L 410 100 L 440 100 L 440 120 L 470 120 L 470 100 L 500 100 L 500 120 L 530 120 L 530 100 L 560 100 L 560 120 L 590 120 L 590 100 L 620 100 L 620 120 L 650 120 L 650 100 L 680 100 L 680 120 L 710 120 L 710 100 L 740 100 L 740 120 L 770 120 L 770 100 L 800 100 L 800 120 L 830 120 L 830 100 L 860 100 L 860 120 L 890 120 L 890 100 L 920 100 L 920 120 L 950 120 L 950 100 L 980 100 L 980 120 L 1000 120 L 1000 200 Z"
+                fill="rgba(216, 164, 72, 0.06)" stroke="#D8A448" stroke-width="2" opacity="0.5"/>
         </svg>
       </div>
     </div>
 
-    <!-- Vintage overlay layers: sandstone wash + vignette -->
     <div class="hero-vintage-wash" aria-hidden="true"></div>
     <div class="hero-vignette" aria-hidden="true"></div>
-    <div class="hero-overlay"></div>
-    <div class="jali-pattern-overlay" style="opacity: 0.35; z-index: 1;"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="jali-pattern-overlay" style="opacity: 0.25; z-index: 2;"></div>
+    <div class="hero-arch-frame" aria-hidden="true"></div>
 
-
-
-    <div class="hero-content pillar-flanks" style="padding: 0 40px;">
-      <!-- Heritage label badge -->
+    <div class="hero-content pillar-flanks" style="padding: 0 24px;">
       <div class="hero-label">
         <span class="story-phase-dot"></span>
-        Jaipur's Trusted Construction Company
+        OMJI INFRA LLP · Jaipur, Rajasthan
       </div>
 
-      <!-- Main headline with Mandana Floral Frame -->
-      <div class="mandana-corners" style="padding: 1.5rem 3rem; display: inline-block; margin-bottom: 1rem;">
+      <div class="mandana-corners" style="padding: 1.25rem 2.25rem; display: inline-block; margin-bottom: 0.75rem;">
         <h1 class="hero-title" style="margin: 0;">
-          Nothing Hidden<br />
-          <span class="gold-text">Everything Shared</span>
+          Nothing Hidden.<br />
+          <span class="gold-text">Everything Shared.</span>
         </h1>
       </div>
 
-      <!-- Vintage ornamental divider -->
       <div class="hero-ornament">
         <span>✦ ✦ ✦</span>
       </div>
 
       <p class="hero-sub">
-       Track your project in real time with live progress updates, site photos, and CCTV access—from excavation to handover.
-</p>
+        From excavation to handover, follow your project in real time with live progress updates, site photos, CCTV access and complete transparency.
+      </p>
       <div class="hero-cta">
         <a href="/contact" class="btn btn-primary btn-lg">Get Free Estimate</a>
-        <a
-          href="https://wa.me/919929398279"
-          target="_blank"
-          class="btn btn-outline btn-lg">WhatsApp Us</a
-        >
+        <a href="#interactive-3d" class="btn btn-outline btn-lg">Explore 3D Build Journey</a>
+        <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Us</a>
       </div>
     </div>
+
     <div class="hero-scroll-hint">
       <span>Scroll to Explore</span>
       <div class="scroll-line"></div>
     </div>
-
   </section>
 
-
-  <!-- ░░░ MARBLE INLAY DIVIDER ░░░ -->
-  <div class="marble-inlay-divider" style="margin-top: 2rem; margin-bottom: 2rem;">
+  <!-- MARBLE INLAY VINTAGE DIVIDER -->
+  <div class="marble-inlay-divider" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
     <div class="marble-inlay-icon"></div>
   </div>
 
-  <!-- ═══════════════════════════════════
-       TRUST BADGES RIBBON
-       ═══════════════════════════════════ -->
+  <!-- TRUST BADGES RIBBON -->
   <section class="trust-ribbon" id="trust">
     <div class="container">
       <div class="trust-badges reveal">
-        {
-          trustBadges.map((badge) => (
-            <div class="trust-badge">
-              <span class="trust-badge-icon">{badge.icon}</span>
-              <span class="trust-badge-text">{badge.text}</span>
-            </div>
-          ))
-        }
+        {trustBadges.map((badge) => (
+          <div class="trust-badge">
+            <span class="trust-badge-icon">{badge.icon}</span>
+            <span class="trust-badge-text">{badge.text}</span>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════
-       OMJI SITE REGISTER — LIVE TRANSPARENCY
-       ═══════════════════════════════════ -->
-  <section
-    class="section"
-    id="site-register"
-    style="background:linear-gradient(160deg,var(--bg-secondary) 0%,var(--bg) 100%);position:relative;overflow:hidden;"
-  >
-    <div
-      style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--border-ornament),var(--gold),var(--border-ornament),transparent);"
-    >
-    </div>
-    <div
-      style="position:absolute;inset:0;background-image:url(&quot;data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%238A6A44' fill-opacity='0.03'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3C/g%3E%3C/svg%3E&quot;);pointer-events:none;"
-    >
-    </div>
-    <div class="jali-pattern-overlay" style="opacity: 0.15; z-index: 1;"></div>
+  <!-- OMJI SITE REGISTER — LIVE TRANSPARENCY -->
+  <section class="section" id="site-register" style="background:linear-gradient(160deg,var(--bg-secondary) 0%,var(--bg) 100%);position:relative;overflow:hidden;">
     <div class="container" style="position:relative;z-index:1;">
       <div class="section-header reveal">
-        <div class="section-tag">Our Biggest Promise</div>
+        <div class="section-tag">Our Strongest Differentiator</div>
         <h2 class="display-md">
-          You See Everything, <span class="gold-text">Every Single Day</span>
+          Live Construction <span class="gold-text">Transparency Dashboard</span>
         </h2>
         <p class="section-subtitle">
-          Every OMJI project gets its own live digital dashboard — the <strong
-            >OMJI Site Register</strong
-          >. Real-time photos, phase tracking, engineer checklists, material
-          test records, and <strong>live CCTV camera access</strong> — all in one
-          place, shared with you daily.
+          Through the <strong>OMJI Site Register</strong> workflow, homeowners and businesses receive daily site photographs, stage-wise progress tracking, material &amp; work logs, and <strong>live CCTV access where available</strong>.
         </p>
       </div>
 
-      <!-- Main feature panel -->
-      <div
-        class="reveal antique-gold-border"
-        style="background:linear-gradient(145deg,var(--bg-card),var(--bg-elevated));border-radius:var(--radius-xl);overflow:hidden;"
-      >
-        <div
-          style="height:3px;background:linear-gradient(90deg,var(--maroon),var(--gold),var(--gold-light));"
-        >
-        </div>
-        <div
-          class="dashboard-layout"
-          style="padding:clamp(24px,5vw,52px);display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 400px), 1fr));gap:clamp(2rem, 5vw, 4rem);align-items:center;"
-        >
-          <!-- Left content -->
+      <div class="reveal antique-gold-border" style="background:var(--bg-elevated);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md);">
+        <div style="height:3px;background:linear-gradient(90deg,var(--charcoal),var(--gold),var(--gold-light));"></div>
+        <div class="dashboard-layout" style="padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr));gap:clamp(2rem, 5vw, 3.5rem);align-items:center;">
           <div>
-            <div
-              style="display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:var(--radius-full);padding:6px 18px;margin-bottom:1.5rem;"
-            >
-              <span
-                style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,0.5);"
-              ></span>
-              <span
-                style="font-family:var(--font-display);font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:#22c55e;font-weight:600;"
-                >Live on Every Project</span
-              >
+            <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.28);border-radius:var(--radius-full);padding:6px 16px;margin-bottom:1.25rem;">
+              <span style="width:8px;height:8px;border-radius:50%;background:#22c55e;"></span>
+              <span style="font-family:var(--font-display);font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:#1f7a3e;font-weight:700;">Client Transparency Portal</span>
             </div>
-            <h3 class="heading-lg" style="margin-bottom:1rem;">
-              Your Personal <span class="gold-text"
-                >Construction Dashboard</span>
+            <h3 class="heading-lg" style="margin-bottom:0.85rem;">
+              Every Stage Documented. <span class="gold-text">Zero Guesswork.</span>
             </h3>
-            <p class="body-md" style="margin-bottom:1.5rem;">
-              From Day 1, every client receives a private link to their
-              project's live dashboard — daily site photos, task checklists,
-              concrete test results, structural drawings, and even <strong
-                style="color:var(--text-primary);"
-                >live CCTV access to your construction site</strong
-              >. Watch your home being built — anytime, from anywhere. No more
-              "what's happening at my site?"
+            <p class="body-md" style="margin-bottom:1.4rem;">
+              Whether you are in Jaipur or managing a build remotely, you see concrete pours, steel reinforcement checks, daily progress photos, and live camera feeds in one clear flow.
             </p>
-            <div
-              style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:2rem;"
-            >
-              {
-                [
-                  {
-                    icon: "📸",
-                    label: "Daily Photo Log",
-                    desc: "Site photos uploaded every evening — exact timestamp & stage",
-                    highlight: false,
-                  },
-                  {
-                    icon: "✅",
-                    label: "Engineer Sign-offs",
-                    desc: "Every steel, pour & plaster checked and digitally recorded",
-                    highlight: false,
-                  },
-                  {
-                    icon: "📐",
-                    label: "Drawing Control Register",
-                    desc: "All structural drawings, version-controlled and accessible",
-                    highlight: false,
-                  },
-                  {
-                    icon: "🧪",
-                    label: "Curing & Cube Test Log",
-                    desc: "M25 concrete strength records — 7-day and 28-day verified",
-                    highlight: false,
-                  },
-                  {
-                    icon: "📹",
-                    label: "Live CCTV Access",
-                    desc: "Watch your site live — 24/7 camera feed on your phone, anytime from anywhere",
-                    highlight: true,
-                  },
-                ].map((f) => (
-                  <div
-                    style={`display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:${f.highlight ? "rgba(183,138,60,0.1)" : "var(--bg-glass)"};border:1px solid ${f.highlight ? "var(--border-ornament)" : "var(--border)"};border-radius:var(--radius-md);position:relative;`}
-                  >
-                    <span style="font-size:1.1rem;flex-shrink:0;">
-                      {f.icon}
-                    </span>
-                    <div>
-                      <div style="font-family:var(--font-heading);font-size:0.86rem;font-weight:700;color:var(--text-primary);margin-bottom:2px;display:flex;align-items:center;gap:8px;">
-                        {f.label}
-                        {f.highlight && (
-                          <span style="font-family:var(--font-display);font-size:0.55rem;font-weight:700;letter-spacing:0.15em;background:#22c55e;color:white;padding:2px 7px;border-radius:4px;">
-                            LIVE
-                          </span>
-                        )}
-                      </div>
-                      <div style="font-size:0.74rem;color:var(--text-muted);">
-                        {f.desc}
-                      </div>
+            <div style="display:flex;flex-direction:column;gap:0.65rem;">
+              {[
+                { icon: "📹", label: "Live CCTV Access", desc: "Remote camera access where site power and internet are provisioned", highlight: true },
+                { icon: "📸", label: "Daily Site Photographs", desc: "Timestamped stage photos uploaded consistently from site", highlight: false },
+                { icon: "✅", label: "Stage Checklists & Sign-Offs", desc: "Pre-pour steel, shuttering, and curing checkpoints verified", highlight: false },
+                { icon: "🧱", label: "Material & Work Updates", desc: "Transparent material arrivals, mix grades, and progress notes", highlight: false },
+              ].map((f) => (
+                <div style={`display:flex;align-items:flex-start;gap:12px;padding:11px 14px;background:${f.highlight ? "rgba(154,111,40,0.09)" : "var(--bg)"};border:1px solid ${f.highlight ? "var(--border-ornament)" : "var(--border)"};border-radius:var(--radius-md);`}>
+                  <span style="font-size:1.1rem;flex-shrink:0;">{f.icon}</span>
+                  <div>
+                    <div style="font-family:var(--font-heading);font-size:0.9rem;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:8px;">
+                      {f.label}
+                      {f.highlight && <span style="font-size:0.58rem;font-weight:700;letter-spacing:0.12em;background:#1f7a3e;color:white;padding:2px 7px;border-radius:4px;">LIVE</span>}
                     </div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">{f.desc}</div>
                   </div>
-                ))
-              }
+                </div>
+              ))}
             </div>
           </div>
 
-          <!-- Right: mock dashboard UI -->
-          <div style="position:relative;" class="scalloped-arch on-card antique-gold-border">
-            <div
-              style="background:var(--bg-secondary);overflow:hidden;"
-            >
-              <!-- Title bar -->
-              <div
-                style="background:linear-gradient(135deg,#1C1A17,#2D2520);padding:12px 18px;display:flex;align-items:center;gap:10px;"
-              >
-                <div style="display:flex;gap:6px;">
-                  <div
-                    style="width:7px;height:7px;border-radius:50%;background:#ef4444;"
-                  >
-                  </div><div
-                    style="width:7px;height:7px;border-radius:50%;background:#f59e0b;"
-                  >
-                  </div><div
-                    style="width:7px;height:7px;border-radius:50%;background:#22c55e;"
-                  >
-                  </div>
-                </div>
-                <div
-                  style="flex:1;text-align:center;font-family:var(--font-display);font-size:0.58rem;letter-spacing:0.15em;color:rgba(255,255,255,0.45);"
-                >
-                  OMJI SITE REGISTER — LIVE
-                </div>
+          <div class="antique-gold-border" style="background:var(--bg-card);border-radius:var(--radius-lg);overflow:hidden;">
+            <div style="background:linear-gradient(135deg,#1A1714,#2B2620);padding:12px 18px;display:flex;align-items:center;gap:10px;">
+              <div style="display:flex;gap:6px;">
+                <div style="width:7px;height:7px;border-radius:50%;background:#ef4444;"></div>
+                <div style="width:7px;height:7px;border-radius:50%;background:#f59e0b;"></div>
+                <div style="width:7px;height:7px;border-radius:50%;background:#22c55e;"></div>
               </div>
-              <!-- Project header -->
-              <div
-                style="padding:14px 18px;border-bottom:1px solid var(--border);background:var(--bg-card);"
-              >
-                <div
-                  style="font-family:var(--font-display);font-size:0.55rem;letter-spacing:0.2em;color:var(--gold);margin-bottom:3px;"
-                >
-                  ✦ BHAVYA GEMS AND JEWELS
+              <div style="flex:1;text-align:center;font-family:var(--font-display);font-size:0.6rem;letter-spacing:0.16em;color:rgba(255,255,255,0.65);">OMJI SITE REGISTER — ILLUSTRATIVE PROJECT VIEW</div>
+            </div>
+            <div style="padding:16px 18px;border-bottom:1px solid var(--border);background:var(--bg-elevated);">
+              <div style="font-family:var(--font-display);font-size:0.58rem;letter-spacing:0.2em;color:var(--gold);margin-bottom:3px;">✦ BHAVYA GEMS AND JEWELS</div>
+              <div style="font-family:var(--font-heading);font-size:1rem;font-weight:700;color:var(--text-primary);">Sitapura, Jaipur, Rajasthan</div>
+              <div style="margin-top:6px;"><a href="/projects/bhavya-gems-and-jewels-sitapura" style="font-size:0.76rem;color:var(--bronze);font-weight:600;">View Project Case Study →</a></div>
+            </div>
+            <div style="padding:16px;display:flex;flex-direction:column;gap:10px;">
+              {[
+                { phase: "Phase 1: Mobilization & Pre-Construction", status: "Tracked" },
+                { phase: "Phase 2: Excavation & Earthwork", status: "Tracked" },
+                { phase: "Phase 3: Foundation — PCC & Footing", status: "Tracked" },
+                { phase: "Phase 4: Plinth Level & DPC", status: "Tracked" },
+                { phase: "Phase 5: Ground Floor RCC Columns", status: "Tracked" },
+              ].map((p) => (
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;padding:8px 10px;background:var(--bg);border-radius:6px;">
+                  <span style="color:var(--text-primary);font-weight:600;">{p.phase}</span>
+                  <span style="color:var(--gold);font-weight:700;font-size:0.72rem;">{p.status}</span>
                 </div>
-                <div
-                  style="font-family:var(--font-heading);font-size:0.95rem;font-weight:700;color:var(--text-primary);"
-                >
-                  Sitapura, Jaipur, Rajasthan
-                </div>
-                <div style="display:flex;gap:10px;margin-top:6px;">
-                  <span style="font-size:0.62rem;color:var(--text-muted);"
-                    >📅 01 Jul 2026</span
-                  >
-                  <span style="font-size:0.62rem;color:var(--text-muted);"
-                    >🏁 31 Dec 2026</span
-                  >
-                </div>
-              </div>
-              <!-- Stats -->
-              <div
-                class="dashboard-stats-grid"
-                style="display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border);"
-              >
-                <div
-                  style="padding:12px;text-align:center;border-right:1px solid var(--border);"
-                >
-                  <div
-                    style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:#22c55e;"
-                  >
-                    5%
-                  </div>
-                  <div style="font-size:0.6rem;color:var(--text-muted);">
-                    Complete
-                  </div>
-                </div>
-                <div
-                  style="padding:12px;text-align:center;border-right:1px solid var(--border);"
-                >
-                  <div
-                    style="font-family:var(--font-display);font-size:0.8rem;font-weight:700;color:var(--gold);"
-                  >
-                    On Track
-                  </div>
-                  <div style="font-size:0.6rem;color:var(--text-muted);">
-                    Schedule
-                  </div>
-                </div>
-                <div style="padding:12px;text-align:center;">
-                  <div
-                    style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text-primary);"
-                  >
-                    0
-                  </div>
-                  <div style="font-size:0.6rem;color:var(--text-muted);">
-                    Delayed
-                  </div>
-                </div>
-              </div>
-              <!-- Tabs -->
-              <div
-                class="dashboard-tabs"
-                style="display:flex;overflow:hidden;background:var(--bg-elevated);border-bottom:1px solid var(--border);"
-              >
-                {
-                  [
-                    "Dashboard",
-                    "Building Hub",
-                    "Drawings",
-                    "Photo Log",
-                    "Curing Log",
-                  ].map((t, i) => (
-                    <div
-                      style={`padding:9px 10px;font-size:0.6rem;font-weight:600;white-space:nowrap;cursor:pointer;${i === 0 ? "color:var(--gold);border-bottom:2px solid var(--gold);" : "color:var(--text-muted);"}`}
-                    >
-                      {t}
-                    </div>
-                  ))
-                }
-                <div
-                  style="padding:9px 10px;font-size:0.6rem;font-weight:700;white-space:nowrap;cursor:pointer;color:#22c55e;display:flex;align-items:center;gap:4px;"
-                >
-                  <span
-                    style="width:5px;height:5px;border-radius:50%;background:#22c55e;flex-shrink:0;"
-                  ></span>CCTV Live
-                </div>
-              </div>
-              <!-- Phase list -->
-              <div
-                style="padding:15px;background:var(--bg-card);border-bottom-left-radius:8px;border-bottom-right-radius:8px;"
-              >
-                <div style="display:flex;flex-direction:column;gap:12px;">
-                  {
-                    [
-                      { phase: "Phase 1: Mobilization & Pre-Construction", pct: 100 },
-                      { phase: "Phase 2: Excavation & Earthwork", pct: 9 },
-                      { phase: "Phase 3: Foundation — PCC & Footing", pct: 0 },
-                      { phase: "Phase 4: Plinth Level & DPC", pct: 0 },
-                      { phase: "Phase 5: Ground Floor Columns", pct: 0 },
-                    ].map((p) => (
-                      <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.75rem;">
-                        <span style="color:var(--text-primary);font-weight:600;"
-                          >{p.phase}</span
-                        >
-                        <span style="color:var(--gold);font-weight:700;"
-                          >{p.pct}%</span
-                        >
-                      </div>
-                    ))
-                  }
-                  <div style="text-align:center;margin-top:5px;">
-                    <span
-                      style="font-size:0.6rem;color:var(--text-muted);background:var(--bg-elevated);padding:3px 8px;border-radius:20px;border:1px solid var(--border);"
-                      >+ 20 more phases tracked in real-time...</span
-                    >
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -773,352 +341,374 @@ const faqs = [
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════
-       HOW WE BUILD — SIMPLE 4-STEP PROCESS
-       ═══════════════════════════════════ -->
-  <section class="process-section" id="process" style="position:relative;">
-    <div class="jali-pattern-overlay" style="opacity: 0.15; z-index: 1;"></div>
-    <div class="container" style="position:relative;z-index:2;">
-      <div class="section-header reveal">
-        <div class="section-tag">Simple Process</div>
-        <div class="mandana-corners" style="padding: 1rem 2rem; display: inline-block;">
-          <h2 class="display-md" style="margin: 0;">
-            How We <span class="gold-text">Build Your Home</span>
-          </h2>
-        </div>
-        <p class="section-subtitle">
-          Building a home shouldn't be confusing. Here's our simple 4-step
-          process — you relax, we build.
-        </p>
-      </div>
-      <div class="process-grid">
-        {
-          processSteps.map((step, i) => (
-            <div class={`process-step reveal reveal-d${i + 1}`}>
-              <div class="process-step-num">{step.icon}</div>
-              <div class="process-step-title">{step.title}</div>
-              <div class="process-step-desc">{step.desc}</div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  <!-- 3D ARCHITECTURAL SHOWCASE -->
+  <Architecture3DShowcase />
 
-  <!-- ═══════════════════════════════════
-       COST ESTIMATOR CTA
-       ═══════════════════════════════════ -->
-  <section class="section section-alt" id="estimate" style="position:relative; padding-bottom: 2rem;">
-    <div class="jali-pattern-overlay" style="opacity: 0.15; z-index: 1;"></div>
-    <div class="container" style="position:relative;z-index:2;">
-      <div class="cost-cta reveal antique-gold-border mandana-corners" style="background:var(--bg-card);border-radius:var(--radius-xl);overflow:hidden; display:block;">
-        <div style="padding: clamp(20px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem; align-items: center;">
-          <div class="cost-cta-content">
-          <h3>
-            Get Your Free <span class="gold-text">Construction Estimate</span>
-          </h3>
-          <p>
-            Tell us about your plot and requirements. We'll give you a detailed
-            cost breakdown within 24 hours — absolutely free, no obligations.
-          </p>
-          <div class="cost-cta-features">
-            <div class="cost-cta-feature">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--bronze)"
-                stroke-width="3"
-                ><polyline points="20 6 9 17 4 12"></polyline></svg
-              >
-              Free Site Visit
-            </div>
-            <div class="cost-cta-feature">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--bronze)"
-                stroke-width="3"
-                ><polyline points="20 6 9 17 4 12"></polyline></svg
-              >
-              Detailed Quotation
-            </div>
-            <div class="cost-cta-feature">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--bronze)"
-                stroke-width="3"
-                ><polyline points="20 6 9 17 4 12"></polyline></svg
-              >
-              No Hidden Costs
-            </div>
-          </div>
-        </div>
-        <a href="/contact" class="btn btn-primary btn-lg">Get Free Estimate →</a
-        >
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════
-       SCROLL STORYTELLING — CONSTRUCTION PHASES
-       ═══════════════════════════════════ -->
-  <!-- ═══════════════════════════════════
-       INTERACTIVE CONSTRUCTION PHASES
-       ═══════════════════════════════════ -->
-  <section class="section section-alt" id="phases" style="padding-top: 2rem;">
+  <!-- SIMPLE 4-STEP PROCESS -->
+  <section class="process-section" id="process">
     <div class="container">
       <div class="section-header reveal">
-        <div class="section-tag">Construction Journey</div>
-        <h2 class="display-md">
-          Our Step-by-Step <span class="gold-text">Build Process</span>
-        </h2>
-        <p class="section-subtitle">
-          We follow a strict, engineering-first construction process to ensure
-          your structure lasts generations.
-        </p>
+        <div class="section-tag">How We Work</div>
+        <h2 class="display-md">From First Call to <span class="gold-text">Transparent Handover</span></h2>
+        <p class="section-subtitle">A structured engineering workflow designed to keep homeowners and commercial clients fully informed.</p>
+      </div>
+      <div class="process-grid">
+        {processSteps.map((step, i) => (
+          <div class={`process-step reveal reveal-d${i + 1}`}>
+            <div class="process-step-num">{step.icon}</div>
+            <div class="process-step-title">{step.title}</div>
+            <div class="process-step-desc">{step.desc}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE CONSTRUCTION TOOLS -->
+  <section class="section section-alt" id="free-tools">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Free Construction Tools</div>
+        <h2 class="display-md">Plan Budgets &amp; Materials <span class="gold-text">Before You Build</span></h2>
+        <p class="section-subtitle">8 interactive engineering calculators for Jaipur house costs, concrete, cement, steel rebar, bricks, paint, labour, and built-up area.</p>
+      </div>
+      <div class="tools-preview-grid reveal">
+        {toolPreviews.map((tool) => (
+          <a href={`/tools?tool=${tool.id}`} class="glass-card tool-mini-card">
+            <div style="font-size:1.6rem;margin-bottom:0.5rem;">{tool.icon}</div>
+            <h3 style="font-family:var(--font-heading);font-size:1.02rem;margin-bottom:0.35rem;color:var(--text-primary);">{tool.title}</h3>
+            <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.8rem;line-height:1.5;">{tool.desc}</p>
+            <span style="font-size:0.78rem;font-weight:600;color:var(--bronze);">Open Calculator →</span>
+          </a>
+        ))}
+      </div>
+      <div style="text-align:center;margin-top:2.25rem;">
+        <a href="/tools" class="btn btn-primary btn-lg">Launch All 8 Construction Calculators →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES OVERVIEW -->
+  <section class="section" id="services-overview">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Core Capabilities</div>
+        <h2 class="display-md">Construction Services in <span class="gold-text">Jaipur &amp; Rajasthan</span></h2>
+        <p class="section-subtitle">Specialized residential, commercial, industrial, RCC, foundation, and renovation contracting.</p>
+      </div>
+      <div class="svc-home-grid reveal">
+        {SERVICES_DATA.map((svc) => (
+          <a href={`/services/${svc.slug}`} class="glass-card" style="padding:1.75rem;display:flex;flex-direction:column;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+              <span style="font-size:1.6rem;">{svc.icon}</span>
+              <span style="font-family:var(--font-display);font-size:0.72rem;color:var(--gold);font-weight:700;">{svc.num}</span>
+            </div>
+            <h3 class="heading-sm" style="margin-bottom:0.5rem;">{svc.title}</h3>
+            <p class="body-sm" style="color:var(--text-secondary);margin-bottom:1rem;flex:1;">{svc.summary}</p>
+            <span style="font-size:0.82rem;font-weight:600;color:var(--bronze);">View Specifications →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 6-PHASE FIELD PROCESS -->
+  <section class="section section-alt" id="phases">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Field Execution</div>
+        <h2 class="display-md">Engineering Checkpoints <span class="gold-text">On Every Site</span></h2>
+        <p class="section-subtitle">Inspect our site discipline from excavation and foundation PCC to RCC casting, masonry, and handover.</p>
       </div>
 
       <div class="phases-interactive reveal">
-        <!-- Navigation Tabs (Left) -->
         <div class="phases-tabs">
-          {
-            phases.map((phase, idx) => (
-              <button
-                class={`phase-tab-btn ${idx === 0 ? "active" : ""}`}
-                data-phase-idx={idx}
-              >
-                <span class="phase-tab-num">{phase.num}</span>
-                <span class="phase-tab-title">{phase.title}</span>
-              </button>
-            ))
-          }
+          {phases.map((phase, idx) => (
+            <button type="button" class={`phase-tab-btn ${idx === 0 ? "active" : ""}`} data-phase-idx={idx}>
+              <span class="phase-tab-num">{phase.num}</span>
+              <span class="phase-tab-title">{phase.title}</span>
+            </button>
+          ))}
         </div>
 
-        <!-- Content Panes (Right) -->
         <div class="phases-content-wrapper">
-          {
-            phases.map((phase, idx) => (
-              <div
-                class={`phase-pane antique-gold-border ${idx === 0 ? "active" : ""}`}
-                data-phase-pane={idx}
-                style="background:var(--bg-card);"
-              >
-                <div class="phase-pane-grid" style="padding: clamp(1.5rem, 4vw, 3rem);">
-                  <div class="phase-pane-info">
-                    <span class="label">Phase {phase.num}</span>
-                    <h3
-                      class="heading-lg"
-                      style="margin: 0.5rem 0 1rem; color: var(--text-primary);"
-                    >
-                      {phase.headline}
-                    </h3>
-                    <p class="body-md" style="margin-bottom: 1.5rem;">
-                      {phase.desc}
-                    </p>
-
-                    <div class="phase-pane-steps-title">Key Checklist:</div>
-                    <div class="phase-pane-steps-grid">
-                      {phase.steps.map((step) => (
-                        <span class="phase-pane-step-tag">
-                          <svg
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="var(--bronze)"
-                            stroke-width="3"
-                          >
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                          {step}
-                        </span>
-                      ))}
-                    </div>
+          {phases.map((phase, idx) => (
+            <div class={`phase-pane antique-gold-border ${idx === 0 ? "active" : ""}`} data-phase-pane={idx} style="background:var(--bg-elevated);border-radius:var(--radius-xl);">
+              <div class="phase-pane-grid" style="padding: clamp(1.5rem, 4vw, 2.75rem);">
+                <div class="phase-pane-info">
+                  <span class="label">Phase {phase.num}</span>
+                  <h3 class="heading-lg" style="margin: 0.45rem 0 0.85rem; color: var(--text-primary);">{phase.headline}</h3>
+                  <p class="body-md" style="margin-bottom: 1.4rem;">{phase.desc}</p>
+                  <div class="phase-pane-steps-title">Key Checkpoints:</div>
+                  <div class="phase-pane-steps-grid">
+                    {phase.steps.map((step) => (
+                      <span class="phase-pane-step-tag">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--bronze)" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg>
+                        {step}
+                      </span>
+                    ))}
                   </div>
-
-                  <div class="phase-pane-visual">
-                    <div class="phase-visual phase-visual--img arch-frame">
-                      <Image
-                        src={staticImages[phase.image.replace('/images/', '../assets/images/')]()}
-                        alt={`${phase.title} — ${phase.headline} | OMJI Construction Jaipur`}
-                        class="phase-visual-img active"
-                        loading="lazy"
-                        width={600}
-                        height={600}
-                      />
-                      <div class="phase-visual-overlay" />
-                    </div>
+                </div>
+                <div class="phase-pane-visual">
+                  <div class="phase-visual phase-visual--img arch-frame">
+                    <Image
+                      src={staticImages[phase.image.replace('/images/', '../assets/images/')]()}
+                      alt={`${phase.title} — ${phase.headline} | OMJI Construction Jaipur`}
+                      class="phase-visual-img active"
+                      loading="lazy"
+                      width={600}
+                      height={600}
+                    />
+                    <div class="phase-visual-overlay" />
                   </div>
                 </div>
               </div>
-            ))
-          }
+            </div>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════
-       QUALITY SECTION
-       ═══════════════════════════════════ -->
+  <!-- QUALITY STANDARDS -->
   <section class="section" id="quality">
     <div class="container">
       <div class="section-header reveal">
-        <div class="section-tag">Our Standards</div>
-        <h2 class="display-md">
-          Why Jaipur Trusts <span class="gold-text">OMJI Construction</span>
-        </h2>
-        <p class="section-subtitle">
-          Every material is tested, every process is supervised, and every
-          standard is exceeded. That\'s why 250+ families trust us.
-        </p>
+        <div class="section-tag">Quality Discipline</div>
+        <h2 class="display-md">Engineering Standards <span class="gold-text">We Stand By</span></h2>
+        <p class="section-subtitle">Consistent execution, verified material grades, and documented site supervision across Jaipur.</p>
       </div>
       <div class="quality-grid">
-        {
-          qualityItems.map((item, i) => (
-            <div class={`quality-card reveal reveal-d${i + 1} antique-gold-border`} style="background:var(--bg-card);">
-              <div class="quality-icon">{item.icon}</div>
-              <div class="quality-title">{item.title}</div>
-              <div class="quality-desc">{item.desc}</div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-  <!-- ═══════════════════════════════════
-       FEATURED PROJECTS — JAIPUR
-       ═══════════════════════════════════ -->
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">Our Work in Jaipur</div>
-        <h2 class="display-md">
-          Featured <span class="gold-text">Jaipur Projects</span>
-        </h2>
-        <p class="section-subtitle">
-          Homes, offices, and warehouses built across Jaipur with detailed
-          engineering metrics.
-        </p>
-      </div>
-      <div class="projects-grid" id="homeProjectsGrid">
-        {serverProjects.slice(0, 6).map((p) => {
-           const photos = p.images || (p.imageData ? [p.imageData] : []);
-           const mainImg = photos.length > 0 ? photos[0] : null;
-           return (
-             <div class="project-card reveal visible antique-gold-border scalloped-arch on-card" onclick={`openHomeModal(${p.id})`}>
-               {mainImg ? (
-                 <img src={mainImg} class="project-card-image" alt={p.title} loading="lazy" />
-               ) : (
-                 <div class="project-card-placeholder">🏗️</div>
-               )}
-               <div class="project-card-body">
-                 <div class="project-card-type" style="text-transform:uppercase;font-size:0.75rem;color:var(--gold);letter-spacing:0.1em;margin-bottom:4px;">{p.category}</div>
-                 <div class="project-card-name" style="font-family:var(--font-heading);font-size:1.2rem;font-weight:700;margin-bottom:12px;">{p.title}</div>
-                 <div class="project-card-meta" style="display:flex;gap:8px;flex-wrap:wrap;">
-                   {p.area && <span class="project-meta-tag" style="font-size:0.8rem;background:var(--bg-glass);padding:4px 8px;border-radius:4px;border:1px solid var(--border);">📐 {p.area}</span>}
-                   {p.year && <span class="project-meta-tag" style="font-size:0.8rem;background:var(--bg-glass);padding:4px 8px;border-radius:4px;border:1px solid var(--border);">📅 {p.year}</span>}
-                 </div>
-               </div>
-             </div>
-           );
-        })}
-      </div>
-      {serverProjects.length === 0 && (
-        <div id="no-home-projects-msg" style="text-align:center; padding: 3rem; color: var(--text-muted); background: var(--bg-elevated); border-radius: var(--radius-lg); border: 1px dashed var(--border);">
-          No projects uploaded yet.
-        </div>
-      )}
-      <div style="text-align:center;margin-top:3rem;">
-        <a href="/projects" class="btn btn-outline">View All Projects →</a>
+        {qualityItems.map((item, i) => (
+          <div class={`quality-card reveal reveal-d${(i % 4) + 1} antique-gold-border`} style="background:var(--bg-elevated);">
+            <div class="quality-icon">{item.icon}</div>
+            <div class="quality-title">{item.title}</div>
+            <div class="quality-desc">{item.desc}</div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Lightbox Modal for Homepage -->
+  <!-- FEATURED PROJECTS -->
+  <section class="section section-alt" id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Project Portfolio</div>
+        <h2 class="display-md">Featured <span class="gold-text">Jaipur Case Studies</span></h2>
+        <p class="section-subtitle">Explore verified OMJI Construction builds and active project case studies across Jaipur.</p>
+      </div>
+      <div class="projects-grid" id="homeProjectsGrid">
+        {unifiedProjects.slice(0, 6).map((p) => {
+          const mainImg = p.images && p.images.length > 0 ? p.images[0] : null;
+          return (
+            <div class="project-card reveal visible antique-gold-border" style="background:var(--bg-elevated);border-radius:var(--radius-lg);overflow:hidden;">
+              <div onclick={p.isUploaded ? `openHomeModal(${p.id})` : `window.location.href='/projects/${p.slug}'`}>
+                {mainImg
+                  ? <img src={mainImg} class="project-card-image" alt={p.title} loading="lazy" />
+                  : <div class="project-card-placeholder">🏗️</div>}
+              </div>
+              <div class="project-card-body" style="padding:1.35rem;">
+                <div class="project-card-type" style="text-transform:uppercase;font-size:0.72rem;color:var(--gold);letter-spacing:0.1em;margin-bottom:4px;font-weight:700;">{p.category} · {p.location}</div>
+                <h3 class="project-card-name" style="font-family:var(--font-heading);font-size:1.15rem;font-weight:700;margin-bottom:8px;">
+                  <a href={`/projects/${p.slug}`}>{p.title}</a>
+                </h3>
+                <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.5;margin-bottom:12px;">{p.overview.slice(0, 110)}...</p>
+                <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+                  <a href={`/projects/${p.slug}`} class="btn btn-primary btn-sm">View Case Study →</a>
+                  {p.isUploaded && (
+                    <button type="button" class="btn btn-outline btn-sm" onclick={`openHomeModal(${p.id})`}>Gallery</button>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <a href="/projects" class="btn btn-outline">View All Case Studies →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM PORTFOLIO -->
+  <InstagramShowcase />
+
+  <!-- LATEST BLOG GUIDES -->
+  {latestBlogs.length > 0 && (
+    <section class="section" id="latest-blog">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Construction Knowledge</div>
+          <h2 class="display-md">Jaipur Building <span class="gold-text">Guides &amp; Insights</span></h2>
+          <p class="section-subtitle">Practical civil engineering and budgeting articles written for homeowners and developers.</p>
+        </div>
+        <div class="blog-grid reveal">
+          {latestBlogs.map((post) => (
+            <a href={`/blog/${post.slug}`} class="blog-card">
+              {post.image && (
+                <div style="width:100%;height:195px;overflow:hidden;">
+                  <img src={post.image} class="blog-card-img" style="width:100%;height:100%;object-fit:cover;" alt={post.title} loading="lazy" />
+                </div>
+              )}
+              <div class="blog-card-body">
+                <div class="blog-card-cat">{post.cat}</div>
+                <h3 class="blog-card-title">{post.title}</h3>
+                <p class="blog-card-excerpt">{post.excerpt}</p>
+                <span class="blog-card-link">Read Guide →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+        <div style="text-align:center;margin-top:2.25rem;">
+          <a href="/blog" class="btn btn-outline">Read All Construction Guides →</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- BRAND PARTNERS -->
+  <section class="section section-alt" id="partners">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Material Ecosystem</div>
+        <h2 class="display-md">Established <span class="gold-text">Material Brands</span></h2>
+        <p class="section-subtitle">Specified cement and TMT steel grades sourced through verified supply channels.</p>
+      </div>
+      <div class="partners-grid reveal">
+        {partnerBrands.map((brand) => <div class="partner-logo">{brand}</div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS WE SERVE -->
+  <section class="section" id="areas">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Where We Build</div>
+        <h2 class="display-md">Serving <span class="gold-text">Jaipur &amp; Rajasthan</span></h2>
+        <p class="section-subtitle">Primary focus across Jaipur urban colonies and industrial zones, plus selected commercial and residential execution across Rajasthan.</p>
+      </div>
+      <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr));gap:1.5rem;">
+        {serveRegions.map((region, i) => (
+          <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);position:relative;">
+            <div style={`height:3px;background:${i === 0 ? 'linear-gradient(90deg,var(--charcoal),var(--gold))' : 'linear-gradient(90deg,var(--gold),var(--gold-light))'};`}></div>
+            <div style="padding:22px 20px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                <span style="font-size:1.5rem;">{region.icon}</span>
+                <div>
+                  <div style="font-family:var(--font-display);font-size:0.95rem;font-weight:700;color:var(--text-primary);">{region.city}</div>
+                  <div style="font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);font-weight:600;">{region.type}</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                {region.areas.map((area) => (
+                  <span style="font-size:0.72rem;color:var(--text-secondary);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-full);padding:3px 10px;">{area}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Questions &amp; Answers</div>
+        <h2 class="display-md">Frequently Asked <span class="gold-text">Questions</span></h2>
+        <p class="section-subtitle">Clear answers on transparent construction, Jaipur coverage, and how to get started.</p>
+      </div>
+      <div class="faq-list reveal">
+        {faqs.map((faq, i) => (
+          <div class="faq-item antique-gold-border" id={`faq-${i}`} style="background:var(--bg-elevated);border-radius:var(--radius-md);margin-bottom:1rem;">
+            <button type="button" class="faq-question" data-faq={i}>
+              <span>{faq.question}</span>
+              <div class="faq-icon" />
+            </button>
+            <div class="faq-answer" id={`faq-answer-${i}`}>
+              <div class="faq-answer-inner">{faq.answer}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-section cta-dark" id="cta">
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="reveal antique-gold-border mandana-corners" style="background:#161411;color:#FAF6EE;border-radius:var(--radius-xl);">
+        <div style="padding: clamp(2.25rem, 5vw, 4rem); text-align:center;">
+          <div class="section-tag" style="margin:0 auto 1.25rem;color:#DFB460;border-color:rgba(223,180,96,0.45);background:rgba(223,180,96,0.1);">Start With Clarity</div>
+          <h2 class="display-lg" style="margin-bottom:1rem;color:#FAF6EE;">
+            Ready to Build Your Project in <span class="gold-text">Jaipur?</span>
+          </h2>
+          <p class="body-lg" style="max-width:540px;margin:0 auto 2.25rem;color:#D6CDC0;">
+            Book a free site visit, review our transparent BOQ process, or chat directly with an OMJI Construction engineer.
+          </p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="/contact" class="btn btn-primary btn-lg">Get Free Estimate</a>
+            <a href="/tools" class="btn btn-outline btn-lg">Free Calculators</a>
+            <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Modal & Lightbox for Uploaded Projects -->
   <style is:global>
+    .tools-preview-grid, .svc-home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    .tool-mini-card {
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+    }
     .project-card { cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; position: relative; }
     .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-    .project-card-image { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-md) var(--radius-md) 0 0; }
-    .project-card-placeholder { width: 100%; height: 220px; background: var(--bg-elevated); display: flex; align-items: center; justify-content: center; font-size: 3rem; border-radius: var(--radius-md) var(--radius-md) 0 0; }
-    
+    .project-card-image { width: 100%; height: 220px; object-fit: cover; }
+    .project-card-placeholder { width: 100%; height: 220px; background: var(--bg-elevated); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
     .modal-overlay {
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.85); z-index: 9999;
-      display: none; align-items: center; justify-content: center;
-      padding: 2rem; backdrop-filter: blur(8px);
-      opacity: 0; transition: opacity 0.3s;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999;
+      display: none; align-items: center; justify-content: center; padding: 2rem; backdrop-filter: blur(8px);
     }
-    .modal-overlay.open { display: flex; opacity: 1; }
+    .modal-overlay.open { display: flex; }
     .modal-content {
-      background: var(--bg-card); width: 95%; max-width: 1200px;
-      max-height: 90vh; border-radius: var(--radius-lg);
-      display: flex; flex-direction: column; overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4); border: 1px solid var(--border-ornament);
+      background: var(--bg-card); width: 95%; max-width: 1100px; max-height: 90vh;
+      border-radius: var(--radius-lg); display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid var(--border-ornament);
     }
-    .modal-header {
-      padding: 1.5rem 2rem; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .modal-title { font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-primary); font-weight: 700; margin: 0; }
-    .modal-close {
-      background: rgba(0,0,0,0.05); border: none; width: 36px; height: 36px;
-      border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: var(--text-primary);
-      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
-    }
-    .modal-close:hover { background: rgba(220,60,60,0.1); color: #c44; }
+    .modal-header { padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-title { font-family: var(--font-heading); font-size: 1.4rem; margin: 0; }
+    .modal-close { background: rgba(0,0,0,0.06); width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; }
     .modal-body { padding: 2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem; }
-    
     .gallery-grid { column-count: 3; column-gap: 1.5rem; }
-    .gallery-img { width: 100%; margin-bottom: 1.5rem; display: block; break-inside: avoid; border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: pointer; transition: transform 0.2s; }
-    .gallery-img:hover { transform: scale(1.02); }
+    .gallery-img { width: 100%; margin-bottom: 1.5rem; display: block; break-inside: avoid; border-radius: var(--radius-sm); cursor: pointer; }
     @media (max-width: 768px) { .gallery-grid { column-count: 2; } }
     @media (max-width: 480px) { .gallery-grid { column-count: 1; } }
-    .modal-meta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem; }
-    .modal-meta-tag { background: var(--bg-elevated); padding: 6px 12px; border-radius: var(--radius-full); font-size: 0.85rem; color: var(--text-secondary); border: 1px solid var(--border); font-weight: 500; }
-    
-    /* Fullscreen Image Lightbox */
-    .lightbox-overlay {
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.95); z-index: 10000;
-      display: none; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .lightbox-overlay.open { display: flex; opacity: 1; }
-    .lightbox-img { max-width: 90%; max-height: 90vh; object-fit: contain; border-radius: 4px; }
-    .lightbox-close {
-      position: absolute; top: 20px; right: 30px; background: none; border: none;
-      color: white; font-size: 2.5rem; cursor: pointer; padding: 10px; line-height: 1;
-    }
-    .lightbox-nav {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.3); color: white;
-      font-size: 2rem; padding: 1rem; cursor: pointer; border-radius: 50%;
-      transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-    }
-    .lightbox-nav:hover { background: rgba(0,0,0,0.9); border-color: var(--gold); color: var(--gold); transform: translateY(-50%) scale(1.1); }
+    .modal-meta { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .modal-meta-tag { background: var(--bg-elevated); padding: 6px 12px; border-radius: var(--radius-full); font-size: 0.84rem; border: 1px solid var(--border); }
+    .lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 10000; display: none; align-items: center; justify-content: center; }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-img { max-width: 90%; max-height: 90vh; object-fit: contain; }
+    .lightbox-close { position: absolute; top: 20px; right: 30px; color: white; font-size: 2.5rem; }
+    .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.3); color: white; font-size: 2rem; padding: 0.85rem 1.15rem; border-radius: 50%; }
     .lightbox-prev { left: 20px; }
     .lightbox-next { right: 20px; }
-    @media (max-width: 768px) {
-      .lightbox-nav { padding: 0.5rem; font-size: 1.5rem; }
-      .lightbox-prev { left: 10px; }
-      .lightbox-next { right: 10px; }
-    }
   </style>
 
   <div class="modal-overlay" id="homeProjectModal">
-    <div class="modal-content antique-gold-border mandana-corners">
+    <div class="modal-content antique-gold-border">
       <div class="modal-header">
         <h3 class="modal-title" id="homeModalTitle">Project Title</h3>
-        <button class="modal-close" id="homeModalClose">✕</button>
+        <button class="modal-close" id="homeModalClose" aria-label="Close modal">✕</button>
       </div>
       <div class="modal-body">
         <div class="modal-meta" id="homeModalMeta"></div>
@@ -1128,16 +718,14 @@ const faqs = [
     </div>
   </div>
 
-  <!-- Fullscreen Image Lightbox -->
   <div class="lightbox-overlay" id="lightboxOverlay">
-    <button class="lightbox-close" id="lightboxClose">✕</button>
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev">❮</button>
-    <img src="" class="lightbox-img" id="lightboxImg" />
-    <button class="lightbox-nav lightbox-next" id="lightboxNext">❯</button>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">❮</button>
+    <img src="" class="lightbox-img" id="lightboxImg" alt="Project detail view" />
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">❯</button>
   </div>
 
   <script is:inline define:vars={{ serverProjects }}>
-    // Lightbox Logic
     const lightboxOverlay = document.getElementById('lightboxOverlay');
     const lightboxImg = document.getElementById('lightboxImg');
     let currentGalleryPhotos = [];
@@ -1148,38 +736,22 @@ const faqs = [
       lightboxImg.src = currentGalleryPhotos[index];
       lightboxOverlay.classList.add('open');
     };
-
-    function closeLightbox() {
-      lightboxOverlay.classList.remove('open');
-    }
-
+    function closeLightbox() { lightboxOverlay.classList.remove('open'); }
     function showPrev() {
-      if (currentGalleryPhotos.length === 0) return;
+      if (!currentGalleryPhotos.length) return;
       currentPhotoIndex = (currentPhotoIndex - 1 + currentGalleryPhotos.length) % currentGalleryPhotos.length;
       lightboxImg.src = currentGalleryPhotos[currentPhotoIndex];
     }
-
     function showNext() {
-      if (currentGalleryPhotos.length === 0) return;
+      if (!currentGalleryPhotos.length) return;
       currentPhotoIndex = (currentPhotoIndex + 1) % currentGalleryPhotos.length;
       lightboxImg.src = currentGalleryPhotos[currentPhotoIndex];
     }
-
     document.getElementById('lightboxClose')?.addEventListener('click', closeLightbox);
     document.getElementById('lightboxPrev')?.addEventListener('click', showPrev);
     document.getElementById('lightboxNext')?.addEventListener('click', showNext);
-    lightboxOverlay?.addEventListener('click', (e) => {
-      if (e.target === lightboxOverlay) closeLightbox();
-    });
+    lightboxOverlay?.addEventListener('click', (e) => { if (e.target === lightboxOverlay) closeLightbox(); });
 
-    document.addEventListener('keydown', (e) => {
-      if (!lightboxOverlay?.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showPrev();
-      if (e.key === 'ArrowRight') showNext();
-    });
-
-    // Home Modal Logic
     const modal = document.getElementById('homeProjectModal');
     const modalClose = document.getElementById('homeModalClose');
     const modalTitle = document.getElementById('homeModalTitle');
@@ -1190,358 +762,168 @@ const faqs = [
     window.openHomeModal = function(id) {
       const p = serverProjects.find(x => x.id === id);
       if (!p) return;
-      
       modalTitle.textContent = p.title;
-      
       let metaHtml = `<span class="modal-meta-tag">${p.category}</span>`;
       if (p.area) metaHtml += `<span class="modal-meta-tag">📐 Area: ${p.area}</span>`;
       if (p.year) metaHtml += `<span class="modal-meta-tag">📅 Year: ${p.year}</span>`;
       modalMeta.innerHTML = metaHtml;
-      
-      modalDesc.textContent = p.description || 'No description provided.';
-      
-      let photos = [];
-      if (p.images) photos = p.images;
-      else if (p.imageData) photos = [p.imageData];
-      
+      modalDesc.textContent = p.description || '';
+      const photos = p.images || (p.imageData ? [p.imageData] : []);
       if (photos.length > 0) {
         currentGalleryPhotos = photos;
-        modalGallery.innerHTML = photos.map((src, idx) => `<div style="break-inside: avoid; margin-bottom: 1.5rem;"><img src="${src}" class="gallery-img" style="margin-bottom:0;" loading="lazy" onclick="openLightbox(${idx})" /></div>`).join('');
+        modalGallery.innerHTML = photos.map((src, idx) => `<div style="break-inside: avoid; margin-bottom: 1.5rem;"><img src="${src}" class="gallery-img" loading="lazy" onclick="openLightbox(${idx})" /></div>`).join('');
       } else {
         currentGalleryPhotos = [];
-        modalGallery.innerHTML = `<div style="padding:2rem;text-align:center;color:var(--text-muted);background:var(--bg-elevated);border-radius:8px;border:1px dashed var(--border);grid-column:1/-1;">No photos uploaded for this project.</div>`;
+        modalGallery.innerHTML = `<div style="padding:2rem;text-align:center;color:var(--text-muted);">No photos uploaded for this project yet.</div>`;
       }
-      
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
     };
-
-    if(modalClose) {
-      modalClose.addEventListener('click', () => {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-      });
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          modal.classList.remove('open');
-          document.body.style.overflow = '';
-        }
-      });
-    }
+    modalClose?.addEventListener('click', () => { modal.classList.remove('open'); document.body.style.overflow = ''; });
+    modal?.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.remove('open'); document.body.style.overflow = ''; } });
   </script>
 
-  <!-- ═══════════════════════════════════
-       MATERIAL PARTNERS
-       ═══════════════════════════════════ -->
-  <section class="section section-alt" id="partners">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">Materials We Use</div>
-        <h2 class="display-md">
-          Trusted <span class="gold-text">Brand Partners</span>
-        </h2>
-        <p class="section-subtitle">
-          We only use certified materials from India's top brands — no
-          compromises.
-        </p>
-      </div>
-      <div class="partners-grid reveal">
-        {partnerBrands.map((brand) => <div class="partner-logo">{brand}</div>)}
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════
-       AREAS WE SERVE — REGIONAL MAP
-       ═══════════════════════════════════ -->
-  <section class="section section-alt" id="areas" style="position:relative;overflow:hidden;">
-    <div class="jali-pattern-overlay" style="opacity: 0.15; z-index: 1;"></div>
-    <div class="container" style="position:relative;z-index:2;">
-      <div class="section-header reveal">
-        <div class="section-tag">Where We Build</div>
-        <h2 class="display-md">
-          Our Construction Reach Across
-          <span class="gold-text">Rajasthan</span>
-        </h2>
-        <p class="section-subtitle">
-          From the royal streets of Jaipur to the heritage heartlands of Sikar and Ajmer —
-          OMJI Construction serves urban colonies, industrial zones, and rural areas across Rajasthan.
-        </p>
-      </div>
-
-      <!-- Region cards in vintage scroll layout -->
-      <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr));gap:1.5rem;margin-bottom:3.5rem;">
-        {serveRegions.map((region, i) => (
-          <div style={`background:linear-gradient(145deg,var(--bg-card),var(--bg-elevated));border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);transition:all 0.3s;position:relative;`}>
-            <!-- Top accent bar with maroon for primary, gold for others -->
-            <div style={`height:3px;background:${i === 0 ? 'linear-gradient(90deg,var(--maroon),var(--gold))' : 'linear-gradient(90deg,var(--gold),var(--gold-light))'};`}></div>
-            <div style="padding:22px 20px;">
-              <!-- City header -->
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-                <span style="font-size:1.6rem;">{region.icon}</span>
-                <div>
-                  <div style="font-family:var(--font-display);font-size:0.95rem;font-weight:700;color:var(--text-primary);letter-spacing:0.04em;">{region.city}</div>
-                  <div style="font-family:var(--font-display);font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-top:1px;">{region.type}</div>
-                </div>
-              </div>
-              <!-- Ornamental rule -->
-              <div style="height:1px;background:linear-gradient(90deg,var(--border-ornament),transparent);margin-bottom:12px;"></div>
-              <!-- Area pills -->
-              <div style="display:flex;flex-wrap:wrap;gap:5px;">
-                {region.areas.map(area => (
-                  <span style="font-size:0.68rem;color:var(--text-muted);background:var(--bg-glass);border:1px solid var(--border);border-radius:var(--radius-full);padding:3px 9px;font-weight:500;">{area}</span>
-                ))}
-              </div>
-            </div>
-            <!-- Primary badge for Jaipur -->
-            {i === 0 && (
-              <div style="position:absolute;top:10px;right:10px;background:linear-gradient(135deg,var(--maroon),#8B2626);color:var(--bg);font-family:var(--font-display);font-size:0.52rem;letter-spacing:0.15em;font-weight:700;padding:3px 8px;border-radius:4px;">HQ</div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      <!-- Bottom vintage banner -->
-      <div class="reveal antique-gold-border mandana-corners" style="text-align:center;padding:2.5rem;background:linear-gradient(135deg,var(--bg-card),var(--bg-elevated));border-radius:var(--radius-xl);position:relative;overflow:hidden;">
-        <!-- Top ornament -->
-        <div style="position:absolute;top:0;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);"></div>
-        <!-- Diamond pattern -->
-        <div style="position:absolute;inset:0;background-image:url(&quot;data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0 L40 20 L20 40 L0 20 Z' fill='%238A6A44' fill-opacity='0.03'/%3E%3C/svg%3E&quot;);pointer-events:none;"></div>
-        <!-- Ornamental diamonds -->
-        <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1rem;">
-          <div style="flex:1;max-width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--border-ornament));"></div>
-          <span style="color:var(--gold);font-size:0.9rem;">✦</span>
-          <span style="color:var(--gold);font-size:0.7rem;">✦</span>
-          <span style="color:var(--gold);font-size:0.9rem;">✦</span>
-          <div style="flex:1;max-width:100px;height:1px;background:linear-gradient(90deg,var(--border-ornament),transparent);"></div>
-        </div>
-        <p style="font-family:var(--font-serif);font-size:1.05rem;font-style:italic;color:var(--text-secondary);max-width:600px;margin:0 auto 1.2rem;line-height:1.8;position:relative;z-index:1;">
-          "Not sure if we serve your area? Call or WhatsApp us — if you're anywhere in Jaipur, Sikar, or Ajmer districts, we'll be there."
-        </p>
-        <a href="https://wa.me/919929398279" target="_blank" rel="noopener" class="btn btn-primary" style="gap:10px;position:relative;z-index:1;">
-          📞 Check Your Area — WhatsApp Us
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════
-       FAQ SECTION (SEO POWERHOUSE)
-       ═══════════════════════════════════ -->
-  <section class="section" id="faq">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">Common Questions</div>
-        <h2 class="display-md">
-          Frequently Asked <span class="gold-text">Questions</span>
-        </h2>
-        <p class="section-subtitle">
-          Everything you need to know about building a home or commercial
-          property in Jaipur.
-        </p>
-      </div>
-      <div class="faq-list reveal">
-        {
-          faqs.map((faq, i) => (
-            <div class="faq-item antique-gold-border" id={`faq-${i}`} style="background:var(--bg-card);border-radius:var(--radius-md);margin-bottom:1rem;">
-              <button class="faq-question" data-faq={i}>
-                <span>{faq.question}</span>
-                <div class="faq-icon" />
-              </button>
-              <div class="faq-answer" id={`faq-answer-${i}`}>
-                <div class="faq-answer-inner">{faq.answer}</div>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════
-       FINAL CTA
-       ═══════════════════════════════════ -->
-  <section class="cta-section" id="cta" style="position:relative;">
-    <div class="jali-pattern-overlay" style="opacity: 0.15; z-index: 1;"></div>
-    <div class="container" style="position:relative;z-index:2;">
-      <div class="reveal antique-gold-border mandana-corners" style="position:relative;z-index:2;background:var(--bg-card);border-radius:var(--radius-xl);">
-        <div style="padding: 4rem;">
-          <div class="section-tag" style="margin:0 auto 1.5rem;">Let's Build</div>
-          <h2 class="display-lg" style="margin-bottom:1rem;">
-            Ready to Build Your<br />
-            <span class="gold-text">Dream Home in Jaipur?</span>
-          </h2>
-        <p class="body-lg" style="max-width:520px;margin:0 auto 2.5rem;">
-          Free consultation. No commitment. Just tell us your vision — we'll
-          make it real with engineering excellence.
-        </p>
-        <div
-          style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;"
-        >
-          <a href="/contact" class="btn btn-primary btn-lg">Get Free Estimate</a
-          >
-          <a
-            href="https://wa.me/919929398279"
-            target="_blank"
-            class="btn btn-outline btn-lg">WhatsApp Us</a
-          >
-        </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════
-       PAGE SCRIPTS
-       ═══════════════════════════════════ -->
   <script>
-    // ── Hero Canvas: Architectural Grid Network ──
+    // Hero 3D Architectural Building Pavilion (Three.js, non-blocking async import)
     (function () {
-      const canvas = document.getElementById("heroCanvas");
+      const canvas = document.getElementById("heroCanvas") as HTMLCanvasElement | null;
       if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let W,
-        H,
-        particles = [],
-        mouse = { x: -1000, y: -1000 };
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const mouse = { x: 0, y: 0 };
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouse.y = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
 
-      function resize() {
-        W = canvas.width = canvas.offsetWidth;
-        H = canvas.height = canvas.offsetHeight;
-      }
-      resize();
-      window.addEventListener("resize", resize);
-      canvas.addEventListener("mousemove", (e) => {
-        const r = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - r.left;
-        mouse.y = e.clientY - r.top;
-      });
-      canvas.addEventListener("mouseleave", () => {
-        mouse.x = -1000;
-        mouse.y = -1000;
-      });
+      import("three").then((THREE) => {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, canvas.clientWidth / (canvas.clientHeight || 1), 0.1, 100);
+        camera.position.set(0, 3.4, 13.5);
+        camera.lookAt(0, 1.4, 0);
 
-      const count = Math.min(100, Math.floor((W * H) / 8000));
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
-          size: Math.random() * 1.5 + 0.5,
+        const resize = () => {
+          const w = canvas.clientWidth || window.innerWidth;
+          const h = canvas.clientHeight || window.innerHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        };
+        resize();
+        window.addEventListener("resize", resize);
+
+        scene.add(new THREE.AmbientLight(0xffe9c7, 0.7));
+        const keyLight = new THREE.DirectionalLight(0xf3ce7b, 1.4);
+        keyLight.position.set(8, 12, 10);
+        scene.add(keyLight);
+
+        const heroGroup = new THREE.Group();
+        heroGroup.position.set(0, -0.45, 0);
+        scene.add(heroGroup);
+
+        const grid = new THREE.GridHelper(26, 26, 0xdfb460, 0x2b251e);
+        grid.position.y = -0.6;
+        heroGroup.add(grid);
+
+        // Rotating architectural datum ring
+        const datumRing = new THREE.Mesh(
+          new THREE.RingGeometry(5.6, 5.72, 64),
+          new THREE.MeshBasicMaterial({ color: 0xdfb460, side: THREE.DoubleSide, transparent: true, opacity: 0.25 })
+        );
+        datumRing.rotation.x = Math.PI / 2;
+        datumRing.position.y = -0.58;
+        heroGroup.add(datumRing);
+
+        const wireBronze = new THREE.MeshBasicMaterial({ color: 0xdfb460, wireframe: true, transparent: true, opacity: 0.34 });
+        const solidDark = new THREE.MeshStandardMaterial({ color: 0x24201c, roughness: 0.65, metalness: 0.25, transparent: true, opacity: 0.56 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0xf3ce7b, transparent: true, opacity: 0.16, roughness: 0.2 });
+
+        // Three-tier architectural tower + rising RCC structural frame animation
+        const tiers = [
+          { w: 7.4, h: 1.5, d: 5.0, y: 0.2 },
+          { w: 6.2, h: 1.5, d: 4.2, y: 1.8 },
+          { w: 4.4, h: 1.3, d: 3.2, y: 3.3 },
+        ];
+        const tierGroups: any[] = [];
+        tiers.forEach((t, idx) => {
+          const tg = new THREE.Group();
+          const box = new THREE.BoxGeometry(t.w, t.h, t.d);
+          const solid = new THREE.Mesh(box, solidDark);
+          solid.position.y = t.y;
+          const wire = new THREE.Mesh(box, wireBronze);
+          wire.position.y = t.y;
+          const slab = new THREE.Mesh(new THREE.BoxGeometry(t.w + 0.55, 0.12, t.d + 0.55), glassMat);
+          slab.position.y = t.y + t.h / 2 + 0.06;
+          tg.add(solid, wire, slab);
+          tg.userData.baseY = 0;
+          tg.userData.phase = idx * 0.9;
+          heroGroup.add(tg);
+          tierGroups.push(tg);
         });
-      }
 
-      function animate() {
-        ctx.clearRect(0, 0, W, H);
-
-        // Grid lines
-        ctx.strokeStyle = "rgba(156,119,83,0.06)";
-        ctx.lineWidth = 0.5;
-        const gridSize = 60;
-        for (let x = 0; x < W; x += gridSize) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, H);
-          ctx.stroke();
-        }
-        for (let y = 0; y < H; y += gridSize) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(W, y);
-          ctx.stroke();
-        }
-
-        // Particles + connections
-        particles.forEach((p) => {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > W) p.vx *= -1;
-          if (p.y < 0 || p.y > H) p.vy *= -1;
-
-          const dm = Math.hypot(mouse.x - p.x, mouse.y - p.y);
-          if (dm < 150) {
-            p.x += (p.x - mouse.x) * 0.01;
-            p.y += (p.y - mouse.y) * 0.01;
-          }
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(156,119,83,${dm < 150 ? 0.6 : 0.2})`;
-          ctx.fill();
+        // Perimeter structural columns & architectural beacon spire
+        const colMat = new THREE.MeshStandardMaterial({ color: 0xdfb460, metalness: 0.6, roughness: 0.3 });
+        [[-3.4, -2.2], [3.4, -2.2], [-3.4, 2.2], [3.4, 2.2]].forEach(([cx, cz]) => {
+          const col = new THREE.Mesh(new THREE.BoxGeometry(0.16, 4.4, 0.16), colMat);
+          col.position.set(cx, 1.65, cz);
+          heroGroup.add(col);
         });
 
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 120) {
-              ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.strokeStyle = `rgba(156,119,83,${(1 - dist / 120) * 0.2})`;
-              ctx.lineWidth = 0.5;
-              ctx.stroke();
-            }
+        let rotY = 0.45;
+        let tClock = 0;
+        function animate() {
+          if (!prefersReduced) {
+            rotY += 0.0022;
+            tClock += 0.02;
+            datumRing.rotation.z -= 0.003;
+            tierGroups.forEach((tg) => {
+              tg.position.y = Math.sin(tClock + tg.userData.phase) * 0.055;
+            });
           }
+          const scrollTilt = Math.min(0.28, window.scrollY * 0.0004);
+          heroGroup.rotation.y = rotY + mouse.x * 0.26;
+          heroGroup.rotation.x = mouse.y * 0.07 + scrollTilt;
+          renderer.render(scene, camera);
+          if (!prefersReduced) requestAnimationFrame(animate);
         }
-        
-        requestAnimationFrame(animate);
-      }
-      animate();
-
-      // Home Modal logic is now inline with define:vars to get serverProjects
+        animate();
+      }).catch(() => {});
     })();
 
-    // ── Interactive Phases Tabs ──
-    (function () {
-      const tabs = document.querySelectorAll(".phase-tab-btn");
-      const panes = document.querySelectorAll(".phase-pane");
-
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const idx = tab.getAttribute("data-phase-idx");
-
-          tabs.forEach((t) => t.classList.remove("active"));
-          panes.forEach((p) => p.classList.remove("active"));
-
-          tab.classList.add("active");
-          const targetPane = document.querySelector(
-            `[data-phase-pane="${idx}"]`,
-          );
-          if (targetPane) targetPane.classList.add("active");
-        });
+    // Phase Tabs
+    document.querySelectorAll(".phase-tab-btn").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = tab.getAttribute("data-phase-idx");
+        document.querySelectorAll(".phase-tab-btn").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".phase-pane").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.querySelector(`[data-phase-pane="${idx}"]`)?.classList.add("active");
       });
-    })();
+    });
 
-    // ── FAQ Accordion ──
-    (function () {
-      const faqButtons = document.querySelectorAll(".faq-question");
-      faqButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const faqItem = btn.closest(".faq-item");
-          const answer = faqItem.querySelector(".faq-answer");
-          const isOpen = faqItem.classList.contains("open");
-
-          // Close all others
-          document.querySelectorAll(".faq-item.open").forEach((item) => {
-            if (item !== faqItem) {
-              item.classList.remove("open");
-              item.querySelector(".faq-answer").style.maxHeight = "0";
-            }
-          });
-
-          // Toggle current
-          if (isOpen) {
-            faqItem.classList.remove("open");
-            answer.style.maxHeight = "0";
-          } else {
-            faqItem.classList.add("open");
-            answer.style.maxHeight = answer.scrollHeight + "px";
+    // FAQ Accordion
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const faqItem = btn.closest(".faq-item");
+        const answer = faqItem?.querySelector(".faq-answer") as HTMLElement | null;
+        if (!faqItem || !answer) return;
+        const isOpen = faqItem.classList.contains("open");
+        document.querySelectorAll(".faq-item.open").forEach((item) => {
+          if (item !== faqItem) {
+            item.classList.remove("open");
+            const ans = item.querySelector(".faq-answer") as HTMLElement | null;
+            if (ans) ans.style.maxHeight = "0";
           }
         });
+        if (isOpen) {
+          faqItem.classList.remove("open");
+          answer.style.maxHeight = "0";
+        } else {
+          faqItem.classList.add("open");
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
       });
-    })();
+    });
   </script>
 </BaseLayout>

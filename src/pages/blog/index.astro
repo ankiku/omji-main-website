@@ -1,88 +1,186 @@
 ---
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import fs from 'fs';
-import path from 'path';
+import { getAllPublishedBlogs } from '../../lib/blog-store';
+import { absoluteUrl, SITE_CONFIG } from '../../lib/site-config';
 
-import { getDataPath } from '../../lib/data-store.js';
+const publishedBlogs = await getAllPublishedBlogs();
+const catCounts: Record<string, number> = { All: publishedBlogs.length };
+for (const p of publishedBlogs) {
+  catCounts[p.cat] = (catCounts[p.cat] || 0) + 1;
+}
 
-let savedBlogs = [];
-try {
-  const DATA_FILE = getDataPath('blogs.json');
-  if (fs.existsSync(DATA_FILE)) {
-    savedBlogs = JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
-  }
-} catch(e) {}
+const blogListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'OMJI Construction Blog & Jaipur Building Guides',
+  url: absoluteUrl('/blog'),
+  publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: publishedBlogs.slice(0, 20).map((p, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      url: absoluteUrl(`/blog/${p.slug}`),
+      name: p.title,
+    })),
+  },
+};
 
-const now = new Date().getTime();
-const publishedBlogs = savedBlogs.filter(p => new Date(p.publishDate).getTime() <= now).sort((a,b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
+const categories = [
+  'All',
+  'House Construction',
+  'Construction Cost',
+  'Civil Engineering',
+  'RCC and Foundation',
+  'Construction Materials',
+  'Commercial Construction',
+  'Construction Technology',
+  'Jaipur Real Estate and Construction',
+];
 
-
-const categories = ['All', 'Foundation', 'RCC Construction', 'Concrete Technology', 'Site Management', 'Structural Safety', 'Civil Engineering'];
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog' },
+];
 ---
 <BaseLayout
-  title="Blog — Civil Construction Insights | OMJI Construction"
-  description="Expert articles on foundation techniques, RCC construction, concrete technology, and civil engineering best practices."
+  title="Construction Blog & Jaipur Building Guides | OMJI Construction"
+  description="Original engineering articles on house construction cost in Jaipur, RCC foundations, M20 vs M25 concrete, material checklists, remote site monitoring, and commercial planning."
+  canonicalPath="/blog"
+  breadcrumbs={breadcrumbs}
+  extraSchema={blogListSchema}
 >
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:var(--bronze)">Blog</span></div>
-      <div class="section-tag">Engineering Insights</div>
-      <h1 class="page-hero-title">Construction <span class="gold-text">Blog</span></h1>
-      <p class="page-hero-sub">Expert articles on civil construction, structural engineering, concrete technology, and site management.</p>
+      <div class="section-tag">Engineering Knowledge Hub</div>
+      <h1 class="page-hero-title">Construction <span class="gold-text">Blog &amp; Guides</span></h1>
+      <p class="page-hero-sub">Practical, engineering-backed guides on Jaipur construction costs, RCC framing, concrete technology, material quality checks, and transparent site management.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="filter-bar reveal" id="blogFilterBar" style="justify-content:center;">
-        {categories.map(cat => (
-          <button class={`filter-btn ${cat === 'All' ? 'active' : ''}`} data-blogfilter={cat}>{cat}</button>
-        ))}
+      <!-- Search + Category Filters -->
+      <div class="blog-controls reveal">
+        <div class="blog-search-wrap">
+          <input
+            type="search"
+            id="blogSearchInput"
+            class="form-input"
+            placeholder="Search guides (e.g. Jaipur cost, M25, foundation, CCTV)..."
+            aria-label="Search blog articles"
+          />
+        </div>
+        <div class="filter-bar" id="blogFilterBar" style="justify-content:center;">
+          {categories.map((cat) => (
+            <button
+              type="button"
+              class={`filter-btn ${cat === 'All' ? 'active' : ''}`}
+              data-blogfilter={cat}
+            >
+              {cat} ({catCounts[cat] || 0})
+            </button>
+          ))}
+        </div>
       </div>
+
       <div class="blog-grid" id="blogGrid" style={publishedBlogs.length === 0 ? 'display:none;' : ''}>
         {publishedBlogs.map((post, i) => (
-          <a href={`/blog/${post.slug}`} class={`blog-card reveal reveal-d${(i % 3) + 1}`} data-blogcat={post.cat}>
-            {post.image 
-              ? (
-                <div style="position:relative; width:100%; height:100%;">
-                  <img src={post.image} class="blog-card-img" style="object-fit:cover; width:100%; height:100%; border-radius: 0; display:block;" alt={post.title} />
-                  <div style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.65); color:white; padding:3px 8px; border-radius:3px; font-size:0.65rem; font-weight:700; letter-spacing:0.5px; pointer-events:none; border: 1px solid rgba(255,255,255,0.2);">OMJI CONSTRUCTION</div>
-                </div>
-              )
-              : <div class="blog-card-img" style="font-size: 3rem; display:flex; align-items:center; justify-content:center;">{post.emoji || '📰'}</div>
-            }
+          <a
+            href={`/blog/${post.slug}`}
+            class={`blog-card reveal reveal-d${(i % 3) + 1}`}
+            data-blogcat={post.cat}
+            data-searchtext={`${post.title} ${post.excerpt} ${post.cat} ${(post.tags || []).join(' ')}`.toLowerCase()}
+          >
+            {post.image ? (
+              <div style="position:relative; width:100%; height:210px; overflow:hidden;">
+                <img src={post.image} class="blog-card-img" style="object-fit:cover; width:100%; height:100%; border-radius:0; display:block;" alt={post.title} loading="lazy" />
+              </div>
+            ) : (
+              <div class="blog-card-img" style="font-size: 3rem; display:flex; align-items:center; justify-content:center; height:210px;">{post.emoji || '📰'}</div>
+            )}
             <div class="blog-card-body">
               <div class="blog-card-cat">{post.cat}</div>
-              <div class="blog-card-title">{post.title}</div>
+              <h2 class="blog-card-title">{post.title}</h2>
               <p class="blog-card-excerpt">{post.excerpt}</p>
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="blog-card-link">Read Article →</span>
-                <span style="font-size:0.72rem;color:var(--text-muted);">{new Date(post.publishDate).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'})} · {post.readTime || '5 min'}</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
+                <span class="blog-card-link">Read Guide →</span>
+                <span style="font-size:0.74rem;color:var(--text-muted);">
+                  {new Date(post.publishDate).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })} · {post.readTime}
+                </span>
               </div>
             </div>
           </a>
         ))}
       </div>
-      <div id="no-blogs-msg" style={publishedBlogs.length === 0 ? 'display:block; text-align:center; padding: 4rem; color: var(--text-muted); font-size: 1.1rem; background: var(--bg-elevated); border-radius: var(--radius-lg); border: 1px dashed var(--border); margin-top: 2rem;' : 'display:none;'}>
-        No blog posts have been published yet.
+
+      <div id="no-blogs-msg" style={publishedBlogs.length === 0 ? 'display:block;' : 'display:none;'}>
+        <div style="text-align:center; padding: 3.5rem; color: var(--text-muted); font-size: 1rem; background: var(--bg-elevated); border-radius: var(--radius-lg); border: 1px dashed var(--border); margin-top: 2rem;">
+          No articles match your selected category or search query.
+        </div>
+      </div>
+
+      <!-- Planning Tools Banner -->
+      <div class="glass-card" style="margin-top:4rem;padding:2.25rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+        <div>
+          <div class="label" style="margin-bottom:0.35rem;">Interactive Planning</div>
+          <h2 class="heading-md" style="margin-bottom:0.35rem;">Estimate Cement, Steel, Concrete &amp; Budget Instantly</h2>
+          <p class="body-sm" style="color:var(--text-secondary);margin:0;">Use our 8 free civil engineering calculators tailored for Jaipur homeowners and builders.</p>
+        </div>
+        <a href="/tools" class="btn btn-primary">Open Free Calculators →</a>
       </div>
     </div>
   </section>
 
   <script is:inline>
+    (function() {
+      const filterBtns = document.querySelectorAll('#blogFilterBar .filter-btn');
+      const cards = document.querySelectorAll('#blogGrid .blog-card');
+      const searchInput = document.getElementById('blogSearchInput');
+      const emptyMsg = document.getElementById('no-blogs-msg');
+      let activeCat = 'All';
 
-    const filterBtns = document.querySelectorAll('#blogFilterBar .filter-btn');
-    const cards = document.querySelectorAll('#blogGrid .blog-card');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.getAttribute('data-blogfilter');
-        cards.forEach(card => {
-          card.style.display = (filter === 'All' || card.getAttribute('data-blogcat') === filter) ? '' : 'none';
+      function applyFilters() {
+        const q = (searchInput && searchInput.value ? searchInput.value.trim().toLowerCase() : '');
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const cat = (card.getAttribute('data-blogcat') || '').toLowerCase();
+          const text = card.getAttribute('data-searchtext') || '';
+          const matchCat = activeCat === 'All' || cat === activeCat.toLowerCase();
+          const matchQ = !q || text.includes(q);
+          const show = matchCat && matchQ;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        if (emptyMsg) emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCat = btn.getAttribute('data-blogfilter') || 'All';
+          applyFilters();
         });
       });
-    });
+
+      searchInput?.addEventListener('input', applyFilters);
+    })();
   </script>
+
+  <style>
+    .blog-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .blog-search-wrap {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  </style>
 </BaseLayout>

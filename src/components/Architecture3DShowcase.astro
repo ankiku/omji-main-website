@@ -1,0 +1,908 @@
+---
+const stages = [
+  {
+    id: 1,
+    code: '01',
+    name: 'Excavation',
+    subtitle: 'Site Layout & Earthwork',
+    summary: 'Center-line burji marking, controlled pit excavation to design depth, and level dressing for stable bearing strata.',
+    specs: ['Total-station grid alignment', 'Safety berms & pit dressing', 'Anti-termite base prep'],
+  },
+  {
+    id: 2,
+    code: '02',
+    name: 'Foundation',
+    subtitle: 'PCC, Footings & Steel Starters',
+    summary: 'Lean concrete PCC bed, stepped RCC footings with Fe 500D steel meshes, cover blocks, and plumb neck column starters.',
+    specs: ['M10/M15 PCC leveling bed', 'Stepped RCC footings & rebar', 'Plumb neck column starters'],
+  },
+  {
+    id: 3,
+    code: '03',
+    name: 'RCC Columns',
+    subtitle: 'Plinth Beam & Structural Frame',
+    summary: 'Foundation masonry, compacted backfilling, plinth tie beam, DPC moisture barrier, and multi-floor RCC columns with stirrup cages.',
+    specs: ['Moisture-blocking DPC', 'Seismic 135° stirrup hooks', 'Column plumb verification'],
+  },
+  {
+    id: 4,
+    code: '04',
+    name: 'Slab Casting',
+    subtitle: 'Beams, Staircase & Roof Slabs',
+    summary: 'Main & secondary RCC beams, cantilevered balconies, internal staircase flight, machine-mixed concrete, and pond curing.',
+    specs: ['Pre-pour BBS sign-off', 'Needle vibrator compaction', '14–28 day wet curing'],
+  },
+  {
+    id: 5,
+    code: '05',
+    name: 'Brickwork',
+    subtitle: 'Masonry, Openings & Lintels',
+    summary: 'Precision AAC block or fly-ash brick walls, framed window/door openings, RCC sill & lintel bands, and stairwell core.',
+    specs: ['Line & plumb laser check', 'Sill & lintel bands', 'Racked mortar joints'],
+  },
+  {
+    id: 6,
+    code: '06',
+    name: 'Plaster',
+    subtitle: 'Internal & External Rendering',
+    summary: 'Chicken-mesh at RCC-masonry junctions, level bull-marks, architectural elevation bands, and smooth exterior/interior plaster.',
+    specs: ['Crack-control fiber/mesh', 'Right-angle corner checks', 'Weatherproof exterior coat'],
+  },
+  {
+    id: 7,
+    code: '07',
+    name: 'Finishing',
+    subtitle: 'Jharokha Bronze Fins & Glazing',
+    summary: 'Architectural bronze louvers, subtle Rajasthani jharokha screens, warm glazing, glass balcony railings, and facade lighting.',
+    specs: ['Terrace waterproofing test', 'Bronze architectural facade', 'MEP fixture commissioning'],
+  },
+  {
+    id: 8,
+    code: '08',
+    name: 'Handover',
+    subtitle: 'Pergola, Boundary & Key Delivery',
+    summary: 'Rooftop bronze pergola, landscaped courtyard, compound boundary wall & gate, final snag closure, and Site Register archive.',
+    specs: ['Final snag closure', 'Test reports archive', 'As-built documentation'],
+  },
+];
+---
+<section class="section arch3d-section" id="interactive-3d" aria-labelledby="arch3d-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Interactive 3D Architecture</div>
+      <h2 class="display-md" id="arch3d-heading" style="color:#FAF6EE;">
+        Explore the <span class="gold-text">8-Stage Build Journey</span> in 3D
+      </h2>
+      <p class="section-subtitle" style="color:#CFC6B8;">
+        Inspect every structural layer from excavation to handover. Switch between Solid, X-Ray Structural, and Blueprint Wireframe modes, adjust lighting, or focus on individual floors.
+      </p>
+    </div>
+
+    <div class="arch3d-shell reveal">
+      <!-- Left: 3D Viewport + Controls -->
+      <div class="arch3d-viewport-wrap">
+        <div class="arch3d-toolbar">
+          <div class="arch3d-floor-group" role="group" aria-label="Floor focus">
+            <button type="button" class="arch3d-chip active" data-floor="all">Full Building</button>
+            <button type="button" class="arch3d-chip" data-floor="sub">Foundation</button>
+            <button type="button" class="arch3d-chip" data-floor="ground">Ground</button>
+            <button type="button" class="arch3d-chip" data-floor="first">First</button>
+            <button type="button" class="arch3d-chip" data-floor="terrace">Terrace</button>
+          </div>
+          <div class="arch3d-action-group">
+            <button type="button" class="arch3d-mode-btn active" data-viewmode="solid">Solid</button>
+            <button type="button" class="arch3d-mode-btn" data-viewmode="xray">X-Ray</button>
+            <button type="button" class="arch3d-mode-btn" data-viewmode="wire">Blueprint</button>
+            <button type="button" class="arch3d-icon-btn" id="arch3dLightBtn" title="Toggle Daylight / Golden Dusk">☀ Dusk</button>
+            <button type="button" class="arch3d-icon-btn" id="arch3dZoomIn" title="Zoom In">+</button>
+            <button type="button" class="arch3d-icon-btn" id="arch3dZoomOut" title="Zoom Out">−</button>
+            <button type="button" class="arch3d-icon-btn" id="arch3dPlayBtn" title="Auto-step construction stages">▶ Play</button>
+            <button type="button" class="arch3d-icon-btn" id="arch3dResetBtn" title="Reset 3D view">↺</button>
+          </div>
+        </div>
+
+        <div class="arch3d-canvas-box" id="arch3dContainer">
+          <div class="arch3d-fallback" id="arch3dFallback">
+            <svg viewBox="0 0 420 280" width="100%" height="100%" aria-hidden="true">
+              <rect x="60" y="215" width="300" height="22" rx="3" fill="#2A241E" />
+              <rect x="90" y="155" width="240" height="60" fill="rgba(223,180,96,0.12)" stroke="#DFB460" stroke-width="1.5" />
+              <rect x="95" y="95" width="230" height="60" fill="rgba(223,180,96,0.12)" stroke="#DFB460" stroke-width="1.5" />
+              <rect x="120" y="55" width="180" height="40" fill="rgba(223,180,96,0.12)" stroke="#DFB460" stroke-width="1.5" />
+              <text x="210" y="260" text-anchor="middle" fill="#CFC6B8" font-size="11" font-family="Poppins, sans-serif">Interactive 3D Architectural Model · Drag to Orbit</text>
+            </svg>
+          </div>
+          <canvas id="arch3dCanvas" class="arch3d-canvas" aria-label="Interactive 3D construction stages model"></canvas>
+
+          <div class="arch3d-hud-bottom">
+            <span class="arch3d-hud-pill" id="arch3dHudStage">Stage 08 / 08 · Handover</span>
+            <span class="arch3d-hud-hint">Drag to rotate · Scroll or +/− to zoom</span>
+          </div>
+        </div>
+
+        <!-- 8-Stage Scrubber -->
+        <div class="arch3d-stages-bar" role="tablist" aria-label="Construction stages">
+          {stages.map((st, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 7 ? 'true' : 'false'}
+              class={`arch3d-stage-pill ${idx === 7 ? 'active' : ''}`}
+              data-stage={st.id}
+            >
+              <span class="arch3d-stage-code">{st.code}</span>
+              <span class="arch3d-stage-label">{st.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: Stage Details Panel -->
+      <aside class="arch3d-panel" aria-live="polite">
+        <div class="arch3d-panel-tag" id="arch3dStageNum">STAGE 08 OF 08</div>
+        <h3 class="heading-lg" id="arch3dStageTitle" style="margin-bottom:0.35rem;color:#FAF6EE;">Handover</h3>
+        <div class="arch3d-panel-sub" id="arch3dStageSub">Pergola, Boundary &amp; Key Delivery</div>
+        <p class="body-md" id="arch3dStageDesc" style="margin:1rem 0 1.4rem;color:#D5CCC0;">
+          Rooftop bronze pergola, landscaped courtyard, compound boundary wall &amp; gate, final snag closure, and Site Register archive.
+        </p>
+
+        <div class="label" style="margin-bottom:0.7rem;color:#DFB460;">Engineering Checkpoints</div>
+        <ul class="arch3d-spec-list" id="arch3dStageSpecs">
+          <li>✓ Final snag closure</li>
+          <li>✓ Test reports archive</li>
+          <li>✓ As-built documentation</li>
+        </ul>
+
+        <div class="arch3d-progress-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#CFC6B8;margin-bottom:6px;">
+            <span>Structural Completion</span>
+            <strong id="arch3dPct" style="color:#DFB460;">100%</strong>
+          </div>
+          <div class="arch3d-progress-track">
+            <div class="arch3d-progress-fill" id="arch3dProgressBar" style="width:100%;"></div>
+          </div>
+        </div>
+
+        <div class="arch3d-panel-cta">
+          <a href="/contact" class="btn btn-primary" style="width:100%;justify-content:center;">Discuss Your Build Stage →</a>
+          <a href="/tools" class="btn btn-outline" style="width:100%;justify-content:center;margin-top:0.65rem;">Estimate Cost &amp; Materials</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ stagesData: stages }}>
+  window.__OMJI_3D_STAGES = stagesData;
+</script>
+
+<script>
+  (function () {
+    const section = document.getElementById('interactive-3d');
+    const container = document.getElementById('arch3dContainer');
+    const canvas = document.getElementById('arch3dCanvas') as HTMLCanvasElement | null;
+    const fallback = document.getElementById('arch3dFallback');
+    if (!section || !container || !canvas) return;
+
+    const stages = (window as any).__OMJI_3D_STAGES || [];
+    let currentStage = 8;
+    let currentFloor = 'all';
+    let currentMode: 'solid' | 'xray' | 'wire' = 'solid';
+    let isDusk = true;
+    let isPlaying = false;
+    let playTimer: number | null = null;
+    let threeReady = false;
+    let sceneApi: {
+      setStage: (n: number) => void;
+      setFloor: (f: string) => void;
+      setViewMode: (m: 'solid' | 'xray' | 'wire') => void;
+      setLighting: (dusk: boolean) => void;
+      zoomBy: (delta: number) => void;
+      resetView: () => void;
+    } | null = null;
+
+    const stageNumEl = document.getElementById('arch3dStageNum');
+    const stageTitleEl = document.getElementById('arch3dStageTitle');
+    const stageSubEl = document.getElementById('arch3dStageSub');
+    const stageDescEl = document.getElementById('arch3dStageDesc');
+    const stageSpecsEl = document.getElementById('arch3dStageSpecs');
+    const hudStageEl = document.getElementById('arch3dHudStage');
+    const pctEl = document.getElementById('arch3dPct');
+    const progressEl = document.getElementById('arch3dProgressBar');
+    const playBtn = document.getElementById('arch3dPlayBtn');
+    const resetBtn = document.getElementById('arch3dResetBtn');
+    const lightBtn = document.getElementById('arch3dLightBtn');
+
+    function updateStageUI(stageId: number) {
+      currentStage = stageId;
+      const st = stages.find((s: any) => s.id === stageId) || stages[stages.length - 1];
+      if (!st) return;
+
+      document.querySelectorAll('.arch3d-stage-pill').forEach((btn) => {
+        const active = Number((btn as HTMLElement).dataset.stage) === stageId;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      if (stageNumEl) stageNumEl.textContent = `STAGE ${st.code} OF 08`;
+      if (stageTitleEl) stageTitleEl.textContent = st.name;
+      if (stageSubEl) stageSubEl.textContent = st.subtitle;
+      if (stageDescEl) stageDescEl.textContent = st.summary;
+      if (hudStageEl) hudStageEl.textContent = `Stage ${st.code} / 08 · ${st.name}`;
+      if (stageSpecsEl) {
+        stageSpecsEl.innerHTML = (st.specs || []).map((sp: string) => `<li>✓ ${sp}</li>`).join('');
+      }
+      const pct = Math.round((stageId / 8) * 100);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (progressEl) progressEl.style.width = `${pct}%`;
+
+      if (sceneApi) sceneApi.setStage(stageId);
+    }
+
+    document.querySelectorAll('.arch3d-stage-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopAutoPlay();
+        updateStageUI(Number((btn as HTMLElement).dataset.stage || 8));
+      });
+    });
+
+    document.querySelectorAll('.arch3d-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.arch3d-chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFloor = (btn as HTMLElement).dataset.floor || 'all';
+        if (sceneApi) sceneApi.setFloor(currentFloor);
+      });
+    });
+
+    document.querySelectorAll('.arch3d-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.arch3d-mode-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = ((btn as HTMLElement).dataset.viewmode as 'solid' | 'xray' | 'wire') || 'solid';
+        if (sceneApi) sceneApi.setViewMode(currentMode);
+      });
+    });
+
+    lightBtn?.addEventListener('click', () => {
+      isDusk = !isDusk;
+      lightBtn.textContent = isDusk ? '☀ Dusk' : '☀ Day';
+      if (sceneApi) sceneApi.setLighting(isDusk);
+    });
+
+    document.getElementById('arch3dZoomIn')?.addEventListener('click', () => sceneApi?.zoomBy(-2.0));
+    document.getElementById('arch3dZoomOut')?.addEventListener('click', () => sceneApi?.zoomBy(2.0));
+
+    function stopAutoPlay() {
+      isPlaying = false;
+      if (playTimer) {
+        window.clearInterval(playTimer);
+        playTimer = null;
+      }
+      if (playBtn) playBtn.textContent = '▶ Play';
+    }
+
+    playBtn?.addEventListener('click', () => {
+      if (isPlaying) {
+        stopAutoPlay();
+        return;
+      }
+      isPlaying = true;
+      if (playBtn) playBtn.textContent = '❚❚ Pause';
+      let next = currentStage >= 8 ? 1 : currentStage + 1;
+      updateStageUI(next);
+      playTimer = window.setInterval(() => {
+        next = next >= 8 ? 1 : next + 1;
+        updateStageUI(next);
+      }, 1700);
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      stopAutoPlay();
+      currentFloor = 'all';
+      currentMode = 'solid';
+      document.querySelectorAll('.arch3d-chip').forEach((b) => {
+        b.classList.toggle('active', (b as HTMLElement).dataset.floor === 'all');
+      });
+      document.querySelectorAll('.arch3d-mode-btn').forEach((b) => {
+        b.classList.toggle('active', (b as HTMLElement).dataset.viewmode === 'solid');
+      });
+      if (sceneApi) {
+        sceneApi.setFloor('all');
+        sceneApi.setViewMode('solid');
+        sceneApi.resetView();
+      }
+    });
+
+    async function initThree() {
+      if (threeReady) return;
+      threeReady = true;
+      try {
+        const THREE = await import('three');
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const scene = new THREE.Scene();
+        const width = container.clientWidth || 720;
+        const height = container.clientHeight || 450;
+        renderer.setSize(width, height, false);
+
+        const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 140);
+        let theta = 0.72;
+        let phi = 1.05;
+        let radius = 16.2;
+        let targetTheta = theta;
+        let targetPhi = phi;
+        let targetRadius = radius;
+        let targetLookY = 1.85;
+        let currentLookY = 1.85;
+
+        const ambient = new THREE.AmbientLight(0xffeed6, 0.85);
+        scene.add(ambient);
+        const sun = new THREE.DirectionalLight(0xffdca8, 1.55);
+        sun.position.set(11, 17, 11);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024);
+        scene.add(sun);
+        const rim = new THREE.DirectionalLight(0x9fb8d8, 0.55);
+        rim.position.set(-10, 7, -9);
+        scene.add(rim);
+        const interiorPoint = new THREE.PointLight(0xffb85c, 1.8, 10);
+        interiorPoint.position.set(0, 2.2, 1.2);
+        scene.add(interiorPoint);
+
+        // Materials
+        const matPlot = new THREE.MeshStandardMaterial({ color: 0x2a2520, roughness: 0.95 });
+        const matExcav = new THREE.MeshStandardMaterial({ color: 0x5c4a38, roughness: 1 });
+        const matConcrete = new THREE.MeshStandardMaterial({ color: 0xa8a196, roughness: 0.82 });
+        const matDarkConcrete = new THREE.MeshStandardMaterial({ color: 0x3b3530, roughness: 0.75 });
+        const matSteel = new THREE.MeshStandardMaterial({ color: 0x8f9aa3, metalness: 0.75, roughness: 0.32 });
+        const matBrick = new THREE.MeshStandardMaterial({ color: 0xa4543c, roughness: 0.86 });
+        const matPlaster = new THREE.MeshStandardMaterial({ color: 0xede4d4, roughness: 0.6 });
+        const matWallAccent = new THREE.MeshStandardMaterial({ color: 0x38322c, roughness: 0.7 });
+        const matBronze = new THREE.MeshStandardMaterial({ color: 0xd4a34a, metalness: 0.65, roughness: 0.28 });
+        const matGlass = new THREE.MeshPhysicalMaterial({
+          color: 0x8dc2d9,
+          transparent: true,
+          opacity: 0.45,
+          roughness: 0.08,
+          metalness: 0.15,
+        });
+        const matWarmGlow = new THREE.MeshStandardMaterial({
+          color: 0xffd794,
+          emissive: 0xe39b32,
+          emissiveIntensity: 0.85,
+        });
+        const matGreen = new THREE.MeshStandardMaterial({ color: 0x4b6e3f, roughness: 0.88 });
+
+        const structuralMats = [matPlaster, matBrick, matWallAccent];
+        const allMaterials = [matPlot, matExcav, matConcrete, matDarkConcrete, matSteel, matBrick, matPlaster, matWallAccent, matBronze, matGlass, matWarmGlow, matGreen];
+
+        const root = new THREE.Group();
+        scene.add(root);
+
+        // Plot Base + Architectural Grid
+        const ground = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.28, 10.2), matPlot);
+        ground.position.y = -0.56;
+        ground.receiveShadow = true;
+        root.add(ground);
+
+        const gridHelper = new THREE.GridHelper(12, 12, 0xc49343, 0x3d362f);
+        gridHelper.position.y = -0.41;
+        root.add(gridHelper);
+
+        // Stage Groups
+        const gExcav = new THREE.Group();
+        const gFound = new THREE.Group();
+        const gCols = new THREE.Group();
+        const gSlabs = new THREE.Group();
+        const gBrick = new THREE.Group();
+        const gPlaster = new THREE.Group();
+        const gFinish = new THREE.Group();
+        const gHandover = new THREE.Group();
+        root.add(gExcav, gFound, gCols, gSlabs, gBrick, gPlaster, gFinish, gHandover);
+
+        const colPositions: [number, number][] = [
+          [-2.8, -2.0], [0, -2.0], [2.8, -2.0],
+          [-2.8, 0],    [0, 0],    [2.8, 0],
+          [-2.8, 2.0],  [0, 2.0],  [2.8, 2.0],
+        ];
+
+        // Stage 1: Stepped Excavation Pit + Corner Survey Stakes
+        const pitMesh = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.36, 5.6), matExcav);
+        pitMesh.position.y = -0.36;
+        gExcav.add(pitMesh);
+        [[-3.8, -3.0], [3.8, -3.0], [-3.8, 3.0], [3.8, 3.0]].forEach(([x, z]) => {
+          const stake = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.7, 8), matBronze);
+          stake.position.set(x, -0.1, z);
+          gExcav.add(stake);
+        });
+
+        // Stage 2: PCC Beds + Stepped RCC Footings + Steel Dowel Rods
+        colPositions.forEach(([x, z]) => {
+          const pcc = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.12, 1.15), matDarkConcrete);
+          pcc.position.set(x, -0.22, z);
+          const pad = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.24, 0.92), matConcrete);
+          pad.position.set(x, -0.05, z);
+          pad.castShadow = true;
+          const cap = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.16, 0.56), matConcrete);
+          cap.position.set(x, 0.12, z);
+          gFound.add(pcc, pad, cap);
+
+          // 4 protruding steel starter dowels per footing
+          [[-0.08, -0.08], [0.08, -0.08], [-0.08, 0.08], [0.08, 0.08]].forEach(([dx, dz]) => {
+            const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.65, 6), matSteel);
+            bar.position.set(x + dx, 0.38, z + dz);
+            gFound.add(bar);
+          });
+        });
+
+        // Stage 3: Plinth Tie Beams + Ground & First Floor RCC Columns + Stirrup Ties
+        const plinthPerimeter = new THREE.Mesh(new THREE.BoxGeometry(6.1, 0.32, 4.5), matDarkConcrete);
+        plinthPerimeter.position.y = 0.22;
+        plinthPerimeter.castShadow = true;
+        gCols.add(plinthPerimeter);
+
+        colPositions.forEach(([x, z]) => {
+          const colG = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.88, 0.28), matConcrete);
+          colG.position.set(x, 1.28, z);
+          colG.castShadow = true;
+          const colF = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.88, 0.26), matConcrete);
+          colF.position.set(x, 3.18, z);
+          colF.castShadow = true;
+          gCols.add(colG, colF);
+        });
+
+        // Stage 4: Slabs, Structural Beams, Cantilever Balconies & Staircase
+        const slab1 = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.22, 5.2), matDarkConcrete);
+        slab1.position.set(0, 2.24, 0.15);
+        slab1.castShadow = true;
+        slab1.receiveShadow = true;
+        const slab2 = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.22, 4.9), matDarkConcrete);
+        slab2.position.set(0, 4.14, 0);
+        slab2.castShadow = true;
+        slab2.receiveShadow = true;
+        const mumtySlab = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.18, 2.2), matDarkConcrete);
+        mumtySlab.position.set(-1.5, 5.3, -0.8);
+        gSlabs.add(slab1, slab2, mumtySlab);
+
+        // Perimeter & cross beams
+        [-2.0, 0, 2.0].forEach((z) => {
+          const beamG = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.26, 0.24), matConcrete);
+          beamG.position.set(0, 2.02, z);
+          const beamF = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.26, 0.24), matConcrete);
+          beamF.position.set(0, 3.92, z);
+          gSlabs.add(beamG, beamF);
+        });
+
+        // Staircase flight visible between floors
+        for (let s = 0; s < 8; s++) {
+          const step = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.14, 0.26), matConcrete);
+          step.position.set(-1.6, 0.45 + s * 0.21, -0.4 - s * 0.18);
+          gSlabs.add(step);
+        }
+
+        // Stage 5: Brick Masonry Enclosure + Mumty Walls
+        function addWallBlock(group: any, w: number, h: number, d: number, x: number, y: number, z: number, mat: any) {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+          m.position.set(x, y, z);
+          m.castShadow = true;
+          m.receiveShadow = true;
+          group.add(m);
+        }
+        addWallBlock(gBrick, 5.75, 1.72, 4.15, 0, 1.26, 0, matBrick);
+        addWallBlock(gBrick, 5.55, 1.72, 3.95, 0, 3.16, 0, matBrick);
+        addWallBlock(gBrick, 2.05, 1.02, 1.95, -1.5, 4.72, -0.8, matBrick);
+
+        // Stage 6: Plaster Skin & Charcoal Architectural Frame Bands
+        addWallBlock(gPlaster, 5.84, 1.74, 4.24, 0, 1.26, 0, matPlaster);
+        addWallBlock(gPlaster, 5.64, 1.74, 4.04, 0, 3.16, 0, matPlaster);
+        addWallBlock(gPlaster, 2.12, 1.04, 2.02, -1.5, 4.72, -0.8, matPlaster);
+        const portFrame = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.05, 0.65), matWallAccent);
+        portFrame.position.set(1.5, 1.32, 2.12);
+        gPlaster.add(portFrame);
+
+        // Stage 7: Bronze Jharokha Fins, Glazing, Glass Railings & Warm Lighting
+        for (let i = -2.25; i <= 2.25; i += 0.45) {
+          const fin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.76, 0.3), matBronze);
+          fin.position.set(i, 3.16, 2.12);
+          gFinish.add(fin);
+        }
+        const winG = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.15, 0.12), matGlass);
+        winG.position.set(-1.1, 1.28, 2.14);
+        const glowG = new THREE.Mesh(new THREE.BoxGeometry(2.35, 1.02, 0.06), matWarmGlow);
+        glowG.position.set(-1.1, 1.28, 2.08);
+        const doorG = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.65, 0.12), matWarmGlow);
+        doorG.position.set(1.5, 1.12, 2.42);
+        const winF = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.15, 0.12), matGlass);
+        winF.position.set(0, 3.18, 2.04);
+        const glowF = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.0, 0.06), matWarmGlow);
+        glowF.position.set(0, 3.18, 1.98);
+        const railF = new THREE.Mesh(new THREE.BoxGeometry(6.55, 0.46, 0.07), matGlass);
+        railF.position.set(0, 2.56, 2.68);
+        const parapetFront = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.48, 0.15), matPlaster);
+        parapetFront.position.set(0, 4.48, 2.38);
+        const parapetBack = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.48, 0.15), matPlaster);
+        parapetBack.position.set(0, 4.48, -2.38);
+        gFinish.add(winG, glowG, doorG, winF, glowF, railF, parapetFront, parapetBack);
+
+        // Stage 8: Rooftop Bronze Pergola, Compound Boundary Wall, Entrance Gate & Landscaping
+        for (let i = -1.2; i <= 2.4; i += 0.55) {
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 2.4), matBronze);
+          beam.position.set(i, 5.18, 0.6);
+          gHandover.add(beam);
+        }
+        const pergolaTop = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.08, 0.14), matBronze);
+        pergolaTop.position.set(0.6, 5.18, 1.75);
+        gHandover.add(pergolaTop);
+
+        // Compound Boundary Wall & Bronze Gate
+        const wallL = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.72, 0.16), matPlaster);
+        wallL.position.set(-4.3, -0.05, 4.2);
+        const wallR = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.72, 0.16), matPlaster);
+        wallR.position.set(4.3, -0.05, 4.2);
+        const gate = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.68, 0.1), matBronze);
+        gate.position.set(0, -0.05, 4.2);
+        const planterL = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.35, 0.75), matGreen);
+        planterL.position.set(-4.1, -0.24, 2.4);
+        const planterR = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.35, 0.75), matGreen);
+        planterR.position.set(4.1, -0.24, 2.4);
+        gHandover.add(wallL, wallR, gate, planterL, planterR);
+
+        function applyStage(n: number) {
+          const groups = [gExcav, gFound, gCols, gSlabs, gBrick, gPlaster, gFinish, gHandover];
+          groups.forEach((grp, idx) => {
+            const stageIdx = idx + 1;
+            const shouldShow = stageIdx === 5 ? n === 5 : n >= stageIdx;
+            if (shouldShow && !grp.visible) {
+              grp.userData.animProgress = 0.01;
+            }
+            grp.visible = shouldShow;
+          });
+        }
+
+        function applyViewMode(mode: 'solid' | 'xray' | 'wire') {
+          allMaterials.forEach((m) => {
+            m.wireframe = mode === 'wire';
+          });
+          structuralMats.forEach((m) => {
+            if (mode === 'xray') {
+              m.transparent = true;
+              m.opacity = 0.25;
+            } else {
+              m.transparent = false;
+              m.opacity = 1;
+            }
+          });
+        }
+
+        function applyLighting(dusk: boolean) {
+          if (dusk) {
+            ambient.intensity = 0.85;
+            sun.intensity = 1.45;
+            sun.color.setHex(0xffdca8);
+            interiorPoint.intensity = 2.1;
+            container.style.background = 'radial-gradient(circle at 50% 35%, #2a241d 0%, #161310 75%, #0e0c0a 100%)';
+          } else {
+            ambient.intensity = 1.25;
+            sun.intensity = 1.8;
+            sun.color.setHex(0xffffff);
+            interiorPoint.intensity = 0.6;
+            container.style.background = 'radial-gradient(circle at 50% 35%, #463e34 0%, #26211c 75%, #171411 100%)';
+          }
+        }
+
+        function applyFloor(f: string) {
+          if (f === 'sub') { targetLookY = 0.0; targetRadius = 11.5; }
+          else if (f === 'ground') { targetLookY = 1.28; targetRadius = 12.2; }
+          else if (f === 'first') { targetLookY = 3.15; targetRadius = 12.2; }
+          else if (f === 'terrace') { targetLookY = 4.65; targetRadius = 12.0; }
+          else { targetLookY = 1.85; targetRadius = 16.2; }
+        }
+
+        sceneApi = {
+          setStage: applyStage,
+          setFloor: applyFloor,
+          setViewMode: applyViewMode,
+          setLighting: applyLighting,
+          zoomBy: (d) => { targetRadius = Math.max(8.5, Math.min(24, targetRadius + d)); },
+          resetView: () => {
+            targetTheta = 0.72;
+            targetPhi = 1.05;
+            targetRadius = 16.2;
+            targetLookY = 1.85;
+          },
+        };
+
+        applyStage(currentStage);
+        applyLighting(isDusk);
+        if (fallback) fallback.style.display = 'none';
+
+        let dragging = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        canvas.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          canvas.setPointerCapture(e.pointerId);
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          targetTheta -= dx * 0.008;
+          targetPhi = Math.max(0.45, Math.min(1.42, targetPhi - dy * 0.006));
+        });
+        canvas.addEventListener('pointerup', () => { dragging = false; });
+        canvas.addEventListener('pointercancel', () => { dragging = false; });
+        canvas.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          targetRadius = Math.max(8.5, Math.min(24, targetRadius + e.deltaY * 0.01));
+        }, { passive: false });
+
+        const ro = new ResizeObserver(() => {
+          const w = container.clientWidth || 720;
+          const h = container.clientHeight || 450;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        });
+        ro.observe(container);
+
+        let clockT = 0;
+        function tick() {
+          clockT += 0.03;
+          if (!dragging && !prefersReduced && !isPlaying) {
+            targetTheta += 0.0022;
+          }
+          theta += (targetTheta - theta) * 0.09;
+          phi += (targetPhi - phi) * 0.09;
+          radius += (targetRadius - radius) * 0.09;
+          currentLookY += (targetLookY - currentLookY) * 0.09;
+
+          // Smooth 3D spring rise-in animation for newly activated construction layers
+          [gExcav, gFound, gCols, gSlabs, gBrick, gPlaster, gFinish, gHandover].forEach((grp) => {
+            if (!grp.visible) return;
+            const p = grp.userData.animProgress;
+            if (typeof p === 'number' && p < 1) {
+              const nextP = Math.min(1, p + (prefersReduced ? 1 : 0.08));
+              grp.userData.animProgress = nextP;
+              const ease = 1 - Math.pow(1 - nextP, 3);
+              grp.scale.y = 0.25 + 0.75 * ease;
+              grp.position.y = (1 - ease) * 0.45;
+            } else {
+              grp.scale.y = 1;
+              grp.position.y = 0;
+            }
+          });
+
+          // Subtle architectural glow pulse on finishing stage
+          if (gFinish.visible && !prefersReduced) {
+            interiorPoint.intensity = (isDusk ? 1.9 : 0.6) + Math.sin(clockT) * 0.35;
+          }
+
+          camera.position.x = radius * Math.sin(phi) * Math.sin(theta);
+          camera.position.y = currentLookY + radius * Math.cos(phi);
+          camera.position.z = radius * Math.sin(phi) * Math.cos(theta);
+          camera.lookAt(0, currentLookY, 0);
+
+          renderer.render(scene, camera);
+          requestAnimationFrame(tick);
+        }
+        tick();
+      } catch (err) {}
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        initThree();
+        io.disconnect();
+      }
+    }, { rootMargin: '300px' });
+    io.observe(section);
+  })();
+</script>
+
+<style>
+  .arch3d-section {
+    background: linear-gradient(170deg, #24140A 0%, #331C0E 55%, #1B0F07 100%);
+    color: #F6E7C8;
+    border-top: 3px double rgba(216, 164, 72, 0.45);
+    border-bottom: 3px double rgba(216, 164, 72, 0.45);
+  }
+  .arch3d-section .section-tag {
+    color: #DFB460;
+    border-color: rgba(223, 180, 96, 0.45);
+    background: rgba(223, 180, 96, 0.1);
+  }
+  .arch3d-shell {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2rem;
+    align-items: stretch;
+  }
+  .arch3d-viewport-wrap {
+    display: flex;
+    flex-direction: column;
+    background: #23140A;
+    border: 2px solid rgba(216, 164, 72, 0.5);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 3px #23140A, inset 0 0 0 4px rgba(216, 164, 72, 0.25), 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+  .arch3d-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid rgba(216, 164, 72, 0.22);
+    background: #1A0E06;
+  }
+  .arch3d-floor-group, .arch3d-action-group {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .arch3d-chip, .arch3d-mode-btn, .arch3d-icon-btn {
+    padding: 5px 11px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #D8CFC0;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+  }
+  .arch3d-chip.active, .arch3d-chip:hover,
+  .arch3d-mode-btn.active, .arch3d-mode-btn:hover {
+    background: #DFB460;
+    color: #141210;
+    border-color: #DFB460;
+  }
+  .arch3d-icon-btn {
+    border-color: rgba(223, 180, 96, 0.45);
+    color: #DFB460;
+  }
+  .arch3d-icon-btn:hover {
+    background: rgba(223, 180, 96, 0.16);
+  }
+  .arch3d-canvas-box {
+    position: relative;
+    height: 450px;
+    background: radial-gradient(circle at 50% 35%, #2a241d 0%, #161310 75%, #0e0c0a 100%);
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .arch3d-canvas-box:active { cursor: grabbing; }
+  .arch3d-canvas, .arch3d-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .arch3d-hud-bottom {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+  .arch3d-hud-pill {
+    background: rgba(20, 18, 16, 0.88);
+    color: #DFB460;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.72rem;
+    font-weight: 600;
+    border: 1px solid rgba(223, 180, 96, 0.35);
+  }
+  .arch3d-hud-hint {
+    background: rgba(20, 18, 16, 0.78);
+    color: #CFC6B8;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .arch3d-stages-bar {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    padding: 0.75rem;
+    background: #141210;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .arch3d-stage-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 4px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    color: #CFC6B8;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+  .arch3d-stage-pill:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+  .arch3d-stage-pill.active {
+    background: linear-gradient(135deg, #8B5E21, #B88635);
+    color: #FAF6EE;
+    border-color: #DFB460;
+  }
+  .arch3d-stage-code {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #DFB460;
+  }
+  .arch3d-stage-pill.active .arch3d-stage-code { color: #FAF6EE; }
+  .arch3d-stage-label { font-size: 0.68rem; font-weight: 600; line-height: 1.15; }
+  .arch3d-panel {
+    display: flex;
+    flex-direction: column;
+    background: #1C1915;
+    border: 1px solid rgba(223, 180, 96, 0.35);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  .arch3d-panel-tag {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    font-weight: 700;
+    color: #DFB460;
+    margin-bottom: 0.5rem;
+  }
+  .arch3d-panel-sub { font-size: 0.88rem; font-weight: 600; color: #DFB460; }
+  .arch3d-spec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-bottom: 1.5rem;
+  }
+  .arch3d-spec-list li {
+    padding: 9px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    color: #F4EDE2;
+    font-weight: 500;
+  }
+  .arch3d-progress-wrap { margin-top: auto; margin-bottom: 1.5rem; }
+  .arch3d-progress-track {
+    height: 7px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+  .arch3d-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #B88635, #F2CF7E);
+    transition: width 0.35s ease;
+  }
+  @media (max-width: 1024px) {
+    .arch3d-shell { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .arch3d-canvas-box { height: 340px; }
+    .arch3d-hud-hint { display: none; }
+    .arch3d-stages-bar { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

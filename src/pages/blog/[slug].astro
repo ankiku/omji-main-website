@@ -1,69 +1,308 @@
 ---
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import fs from 'fs';
-import { getDataPath } from '../../lib/data-store.js';
+import { getAllPublishedBlogs, getPublishedBlogBySlug } from '../../lib/blog-store';
+import { SITE_CONFIG } from '../../lib/site-config';
 
-let post = null;
 const { slug } = Astro.params;
+const post = slug ? await getPublishedBlogBySlug(slug) : undefined;
+const allPosts = await getAllPublishedBlogs();
 
-if (slug) {
-  try {
-    const DATA_FILE = getDataPath('blogs.json');
-    if (fs.existsSync(DATA_FILE)) {
-      const savedBlogs = JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
-      const now = new Date().getTime();
-      const found = savedBlogs.find((p: any) => p.slug === slug);
-      if (found && new Date(found.publishDate).getTime() <= now) {
-        post = found;
-      }
-    }
-  } catch(e) {}
+if (!post) {
+  Astro.response.status = 404;
 }
+
+const relatedPosts = post
+  ? allPosts
+      .filter((p) => p.slug !== post.slug)
+      .sort((a, b) => (a.cat === post.cat ? -1 : 1) - (b.cat === post.cat ? -1 : 1))
+      .slice(0, 3)
+  : [];
+
+const breadcrumbs = post
+  ? [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog' },
+      { name: post.title, url: `/blog/${post.slug}` },
+    ]
+  : [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog' },
+    ];
 ---
-<BaseLayout 
-  title={post ? `${post.title} — OMJI Construction` : "Post Not Found"} 
-  description={post ? post.excerpt : "Blog post not found."}
+<BaseLayout
+  title={post ? `${post.title} | OMJI Construction` : 'Article Not Found | OMJI Construction'}
+  description={post ? post.excerpt : 'The requested construction guide was not found.'}
+  canonicalPath={post ? `/blog/${post.slug}` : '/blog'}
+  ogType={post ? 'article' : 'website'}
+  ogImage={post?.image || '/images/og-omji.png'}
+  noindex={!post}
+  breadcrumbs={breadcrumbs}
+  articleSchema={post ? {
+    headline: post.title,
+    description: post.excerpt,
+    url: `/blog/${post.slug}`,
+    datePublished: new Date(post.publishDate).toISOString(),
+    authorName: post.author,
+    image: post.image,
+    section: post.cat,
+  } : undefined}
 >
   {post ? (
-    <div id="blog-content-wrapper">
+    <article id="blog-content-wrapper">
       <section class="page-hero">
         <div class="container">
-          <div style="max-width: 800px; margin: 0 auto; text-align: left;">
-            <div class="breadcrumb" style="justify-content: flex-start; margin-left: 0;"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span><span style="color:var(--bronze)">{post.title.length > 30 ? post.title.substring(0, 30) + '...' : post.title}</span></div>
+          <div style="max-width: 860px; margin: 0 auto; text-align: left;">
+            <div class="breadcrumb" style="justify-content: flex-start; margin-left: 0;">
+              <a href="/">Home</a><span>/</span>
+              <a href="/blog">Blog</a><span>/</span>
+              <span style="color:var(--bronze)">{post.cat}</span>
+            </div>
             <div class="section-tag" style="margin-left: 0;">{post.cat}</div>
-            <h1 class="page-hero-title" style="margin-left: 0; text-align: left;">{post.title}</h1>
-            <div style="display:flex;gap:1.5rem;align-items:center;margin-top:1.5rem;color:var(--text-muted);font-size:0.9rem;">
+            <h1 class="page-hero-title" style="margin-left: 0; text-align: left; font-size: clamp(1.9rem, 3.8vw, 3rem);">{post.title}</h1>
+            <p class="body-lg" style="margin-top:0.85rem;color:var(--text-secondary);">{post.excerpt}</p>
+            <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;margin-top:1.4rem;color:var(--text-muted);font-size:0.88rem;">
               <div style="display:flex;align-items:center;gap:8px;">
-                <div style="width:32px;height:32px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">OM</div>
-                <span style="color:var(--text-primary);font-weight:600;">{post.author || 'Admin'}</span>
+                <div style="width:34px;height:34px;border-radius:50%;background:var(--charcoal);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.75rem;">OM</div>
+                <div>
+                  <span style="color:var(--text-primary);font-weight:600;display:block;line-height:1.2;">{post.author}</span>
+                  <span style="font-size:0.72rem;">{SITE_CONFIG.legalName} · Jaipur</span>
+                </div>
               </div>
-              <span>{new Date(post.publishDate).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'})}</span>
-              <span>{post.readTime || '5 min read'}</span>
+              <span>Published: {new Date(post.publishDate).toLocaleDateString('en-IN', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+              <span>{post.readTime}</span>
             </div>
           </div>
         </div>
       </section>
 
       <section class="section" style="padding-top:2rem;">
-        <div class="container" style="max-width: 800px; margin: 0 auto;">
-          {post.image && (
-            <div style="position:relative; width:100%; border-radius:var(--radius-lg); margin-bottom:3rem; overflow:hidden; border: 1px solid var(--border);">
-              <img src={post.image} alt={post.title} style="width:100%; height:450px; object-fit:cover; display:block;" />
-              <div style="position:absolute; bottom:15px; right:15px; background:rgba(0,0,0,0.65); color:white; padding:6px 14px; border-radius:4px; font-weight:700; font-size:1.1rem; letter-spacing:1px; backdrop-filter:blur(4px); pointer-events:none; border: 1px solid rgba(255,255,255,0.2);">
-                OMJI CONSTRUCTION
+        <div class="container article-layout">
+          <div class="article-main">
+            {post.image && (
+              <div style="position:relative; width:100%; border-radius:var(--radius-lg); margin-bottom:2.2rem; overflow:hidden; border: 1px solid var(--border);">
+                <img src={post.image} alt={post.title} style="width:100%; max-height:430px; object-fit:cover; display:block;" />
+              </div>
+            )}
+
+            {post.toc && post.toc.length > 0 && (
+              <nav class="article-toc-mobile" aria-label="Table of contents">
+                <div class="label" style="margin-bottom:0.65rem;">In This Guide</div>
+                <ul>
+                  {post.toc.map((item) => (
+                    <li class={item.level === 3 ? 'toc-sub' : ''}>
+                      <a href={`#${item.id}`}>{item.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+
+            <div class="article-body" set:html={post.content}></div>
+
+            <!-- Author & Transparency Box -->
+            <div class="glass-card" style="margin-top:3rem;padding:1.75rem;display:flex;gap:1.25rem;align-items:flex-start;">
+              <img src="/logo.jpg" alt="OMJI Construction" width="52" height="52" style="border-radius:50%;object-fit:cover;flex-shrink:0;" />
+              <div>
+                <div class="label" style="margin-bottom:0.25rem;">Written &amp; Reviewed By</div>
+                <div style="font-family:var(--font-heading);font-weight:700;font-size:1.05rem;margin-bottom:0.35rem;">{post.author} — {SITE_CONFIG.brandName} ({SITE_CONFIG.legalName})</div>
+                <p class="body-sm" style="color:var(--text-secondary);margin:0;">Civil construction and structural transparency team serving Jaipur &amp; Rajasthan. Philosophy: <strong>"{SITE_CONFIG.tagline}"</strong></p>
               </div>
             </div>
+
+            <!-- Conversion CTA -->
+            <div class="glass-card" style="margin-top:1.75rem;padding:2rem;background:var(--charcoal);color:#fff;border-color:var(--gold);">
+              <div style="font-family:var(--font-display);font-size:0.68rem;letter-spacing:0.22em;color:var(--gold-light);margin-bottom:0.4rem;">PLANNING A BUILD IN JAIPUR?</div>
+              <h2 class="heading-md" style="color:#fff;margin-bottom:0.6rem;">Get a Transparent Estimate &amp; Engineering Consultation</h2>
+              <p style="font-size:0.9rem;color:rgba(255,255,255,0.78);margin-bottom:1.25rem;">Explore our free construction calculators or speak with an OMJI civil engineer about your plot in Jaipur.</p>
+              <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+                <a href="/contact" class="btn btn-primary">Book Free Site Visit</a>
+                <a href="/tools" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Free Calculators</a>
+                <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Sticky TOC Sidebar -->
+          {post.toc && post.toc.length > 0 && (
+            <aside class="article-sidebar">
+              <div class="article-toc-card">
+                <div class="label" style="margin-bottom:0.75rem;">Table of Contents</div>
+                <ul>
+                  {post.toc.map((item) => (
+                    <li class={item.level === 3 ? 'toc-sub' : ''}>
+                      <a href={`#${item.id}`}>{item.text}</a>
+                    </li>
+                  ))}
+                </ul>
+                <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border);">
+                  <a href="/tools" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-bottom:0.6rem;">Free Cost Calculators</a>
+                  <a href="/contact" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Request Consultation</a>
+                </div>
+              </div>
+            </aside>
           )}
-          <div class="article-body" set:html={post.content}></div>
         </div>
       </section>
-    </div>
+
+      {relatedPosts.length > 0 && (
+        <section class="section section-alt">
+          <div class="container">
+            <div class="section-header">
+              <div class="section-tag">Keep Reading</div>
+              <h2 class="display-md">Related <span class="gold-text">Guides</span></h2>
+            </div>
+            <div class="blog-grid">
+              {relatedPosts.map((rp) => (
+                <a href={`/blog/${rp.slug}`} class="blog-card">
+                  {rp.image && (
+                    <div style="width:100%;height:190px;overflow:hidden;">
+                      <img src={rp.image} class="blog-card-img" style="width:100%;height:100%;object-fit:cover;" alt={rp.title} loading="lazy" />
+                    </div>
+                  )}
+                  <div class="blog-card-body">
+                    <div class="blog-card-cat">{rp.cat}</div>
+                    <h3 class="blog-card-title">{rp.title}</h3>
+                    <p class="blog-card-excerpt">{rp.excerpt}</p>
+                    <span class="blog-card-link">Read Guide →</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </article>
   ) : (
     <div id="not-found" style="text-align:center; padding: 10rem 2rem;">
-      <h1 class="display-lg">Post Not Found</h1>
-      <p class="body-lg" style="margin: 1rem 0 2rem;">This post may have been removed or is not yet published.</p>
-      <a href="/blog" class="btn btn-primary">Back to Blog</a>
+      <h1 class="display-lg">Article Not Found</h1>
+      <p class="body-lg" style="margin: 1rem 0 2rem;">This article may have been moved or is not yet published.</p>
+      <a href="/blog" class="btn btn-primary">Back to Construction Blog</a>
     </div>
   )}
 </BaseLayout>
+
+<style is:global>
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 3rem;
+    align-items: start;
+    max-width: 1140px;
+  }
+  .article-sidebar {
+    position: sticky;
+    top: 96px;
+  }
+  .article-toc-card, .article-toc-mobile {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-ornament);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+  }
+  .article-toc-mobile {
+    display: none;
+    margin-bottom: 2rem;
+  }
+  .article-toc-card ul, .article-toc-mobile ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .article-toc-card li a, .article-toc-mobile li a {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    display: block;
+    transition: color 0.18s;
+  }
+  .article-toc-card li a:hover, .article-toc-mobile li a:hover {
+    color: var(--gold);
+  }
+  .article-toc-card li.toc-sub, .article-toc-mobile li.toc-sub {
+    padding-left: 0.85rem;
+    font-size: 0.78rem;
+  }
+  .article-body {
+    font-size: 1.02rem;
+    line-height: 1.82;
+    color: var(--text-secondary);
+  }
+  .article-body h2 {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    color: var(--text-primary);
+    margin: 2.2rem 0 0.85rem;
+    scroll-margin-top: 96px;
+  }
+  .article-body h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin: 1.6rem 0 0.65rem;
+    scroll-margin-top: 96px;
+  }
+  .article-body p {
+    margin-bottom: 1.1rem;
+  }
+  .article-body ul, .article-body ol {
+    margin: 0 0 1.25rem 1.35rem;
+    list-style: disc;
+  }
+  .article-body ol {
+    list-style: decimal;
+  }
+  .article-body li {
+    margin-bottom: 0.45rem;
+  }
+  .article-body a {
+    color: var(--bronze);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .article-body blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--bg-elevated);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  .article-body blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .article-table-wrap {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+  .article-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .article-table th, .article-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 0.9rem;
+  }
+  .article-table th {
+    background: var(--charcoal);
+    color: #fff;
+    font-weight: 600;
+  }
+  @media (max-width: 960px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+    .article-sidebar {
+      display: none;
+    }
+    .article-toc-mobile {
+      display: block;
+    }
+  }
+</style>

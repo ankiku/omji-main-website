@@ -1,103 +1,125 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
+import { SERVICES_DATA } from '../lib/services-data';
+import { SITE_CONFIG, absoluteUrl } from '../lib/site-config';
+
 const staticImages = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{jpeg,jpg,png,gif}');
-const services = [
-  {
-    icon: '📐', num: '01', title: 'Home Construction in Jaipur',
-    desc: 'Want to build your dream home? We handle everything from start to finish — plot survey, design coordination, foundation, structure, walls, and roof. Just tell us your vision, we make it real.',
-    features: ['Free site visit & soil testing', 'Complete design coordination', 'Foundation to roof construction', 'Daily WhatsApp updates', 'Fixed price — no surprises', 'On-time delivery guarantee'],
-    ideal: 'Families building their dream home in Jaipur',
-  },
-  {
-    icon: '🏗️', num: '02', title: 'Foundation & Structural Work',
-    desc: 'The foundation is the most important part of any building. We use the right foundation type for your soil — isolated footing, raft, pile, or strip. Our RCC work uses premium steel and machine-mixed concrete.',
-    features: ['Soil testing & foundation design', 'PCC & footing reinforcement', 'Column, beam & slab casting', 'Machine-mixed M25/M30 concrete', '28-day proper curing', 'Cube test & quality reports'],
-    ideal: 'Any construction project needing strong foundations',
-  },
-  {
-    icon: '🏢', num: '03', title: 'Commercial Building Construction',
-    desc: 'Offices, showrooms, shops, and commercial complexes built to your specifications. We understand commercial deadlines and deliver on time with the same premium quality as our residential work.',
-    features: ['Office & showroom construction', 'Multi-storey commercial buildings', 'Warehouse & factory structures', 'RIICO plot construction', 'Fast-track project execution', 'All permits & approvals handled'],
-    ideal: 'Business owners & developers in Jaipur',
-  },
-  {
-    icon: '🔨', num: '04', title: 'Renovation & Repair Work',
-    desc: 'Old building needs repair? Cracks in walls? Waterproofing issues? We handle all types of renovation — from structural strengthening to adding extra floors on existing buildings.',
-    features: ['Structural assessment & repair', 'Additional floor construction', 'Waterproofing solutions', 'Wall crack repair', 'Bathroom & kitchen renovation', 'Terrace waterproofing'],
-    ideal: 'Homeowners with existing properties',
-  },
-  {
-    icon: '🧱', num: '05', title: 'Masonry & Brickwork',
-    desc: 'Our skilled masons build walls with precision using AAC blocks or fly ash bricks. Every wall is perfectly aligned, every lintel is properly cast, and every opening is precisely formed.',
-    features: ['AAC block / fly ash bricks', 'Lintel casting above openings', 'Staircase construction', 'Boundary & compound walls', 'Parapet & sunshade work', 'Proper mortar & curing'],
-    ideal: 'All building types in Jaipur',
-  },
-  {
-    icon: '📋', num: '06', title: 'Construction Consulting',
-    desc: 'Not sure where to start? Our senior engineers provide free advice on your project — cost estimation, material selection, structural design review, and construction planning. No commitment needed.',
-    features: ['Free cost estimation', 'Structural design review', 'Material selection guidance', 'Construction planning', 'Quality audit of ongoing work', 'Second opinion on quotes'],
-    ideal: 'Anyone planning to build in Jaipur',
-  },
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services' },
 ];
+
+const servicesCollectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Construction Services in Jaipur — OMJI Construction',
+  url: absoluteUrl('/services'),
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: SERVICES_DATA.map((s, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: s.title,
+      url: absoluteUrl(`/services/${s.slug}`),
+    })),
+  },
+};
 ---
 <BaseLayout
-  title="Construction Services in Jaipur — Home, Commercial & Industrial | OMJI Construction"
-  description="OMJI Construction offers home construction, commercial building, foundation work, RCC structure, renovation & consulting services in Jaipur. Free consultation — call now!"
+  title="Construction Services in Jaipur — Residential, Commercial, Industrial & RCC | OMJI Construction"
+  description="Explore engineering-driven construction services in Jaipur by OMJI INFRA LLP: house construction, commercial buildings, industrial RIICO civil works, RCC framing, foundations & renovation."
+  canonicalPath="/services"
+  breadcrumbs={breadcrumbs}
+  extraSchema={servicesCollectionSchema}
 >
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:var(--bronze)">Services</span></div>
-      <div class="section-tag">What We Do</div>
+      <div class="section-tag">What We Build</div>
       <h1 class="page-hero-title">Construction <span class="gold-text">Services in Jaipur</span></h1>
-      <p class="page-hero-sub">From building your dream home to constructing commercial complexes — we do it all with premium quality and fixed pricing. No hidden costs, ever.</p>
+      <p class="page-hero-sub">From residential homes and commercial showrooms to RIICO industrial civil works — executed with documented transparency, daily site photos, and live progress tracking.</p>
+    </div>
+  </section>
+
+  <!-- 3D Typology Explorer -->
+  <section class="section" style="padding-bottom:2rem;">
+    <div class="container">
+      <div class="svc-3d-explorer">
+        <div>
+          <div class="label" style="color:#DFB460;margin-bottom:0.4rem;">Interactive 3D Typologies</div>
+          <h2 class="heading-lg" style="color:#FAF6EE;margin-bottom:0.6rem;">Compare What We Build in 3D</h2>
+          <p style="font-size:0.9rem;color:#D6CDC0;margin-bottom:1.25rem;">Switch between Residential Homes, Commercial Showrooms, and Industrial RIICO Sheds to inspect structural framing and footprints.</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;" id="svc3dButtons">
+            <button type="button" class="arch3d-chip active" data-typology="residential">Residential Home</button>
+            <button type="button" class="arch3d-chip" data-typology="commercial">Commercial Complex</button>
+            <button type="button" class="arch3d-chip" data-typology="industrial">Industrial PEB Shed</button>
+          </div>
+        </div>
+        <div class="svc-3d-vp" id="svc3dVp">
+          <canvas id="svc3dCanvas" aria-label="Interactive 3D structural typology viewer"></canvas>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div style="display:flex;flex-direction:column;gap:6rem;">
-        {services.map((svc, i) => (
-          <article class="reveal" style={`display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;`}>
-            <div style={i % 2 !== 0 ? 'order:2' : ''}>
-              <div class="phase-visual phase-visual--img arch-frame" style="aspect-ratio:4/3;">
-                <Image 
-                  src={staticImages[`../assets/images/phase-0${Math.min(i + 1, 6)}.png`]()} 
-                  alt={`${svc.title} | OMJI Construction Jaipur`} 
-                  class="phase-visual-img active" 
-                  loading="lazy"
-                  width={600}
-                  height={600}
-                />
-                <div class="phase-visual-overlay"></div>
-                <div class="phase-visual-badge" style="transform:translateY(0);opacity:1;">
-                  <span style="font-size:1.5rem;">{svc.icon}</span>
-                  <span class="phase-visual-badge-num">{svc.num}</span>
-                </div>
-              </div>
-            </div>
-            <div style={i % 2 !== 0 ? 'order:1' : ''}>
-              <div class="label" style="margin-bottom:1rem;">Service {svc.num}</div>
-              <h2 class="heading-lg" style="margin-bottom:1rem;">{svc.title}</h2>
-              <p class="body-md" style="margin-bottom:1.5rem;">{svc.desc}</p>
-              <div style="margin-bottom:1.5rem;">
-                <div class="label" style="margin-bottom:0.8rem;">What's Included</div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                  {svc.features.map(f => (
-                    <div style="display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--text-secondary);">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--bronze)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                      {f}
+      <div style="display:flex;flex-direction:column;gap:5.5rem;">
+        {SERVICES_DATA.map((svc, i) => {
+          const imgLoader = staticImages[`../assets/images/${svc.imageKey}.png`];
+          return (
+            <article class="reveal svc-row">
+              <div style={i % 2 !== 0 ? 'order:2' : ''}>
+                <a href={`/services/${svc.slug}`} style="display:block;">
+                  <div class="phase-visual phase-visual--img arch-frame" style="aspect-ratio:4/3;">
+                    {imgLoader && (
+                      <Image
+                        src={imgLoader()}
+                        alt={`${svc.title} | OMJI Construction Jaipur`}
+                        class="phase-visual-img active"
+                        loading="lazy"
+                        width={640}
+                        height={480}
+                      />
+                    )}
+                    <div class="phase-visual-overlay"></div>
+                    <div class="phase-visual-badge" style="transform:translateY(0);opacity:1;">
+                      <span style="font-size:1.5rem;">{svc.icon}</span>
+                      <span class="phase-visual-badge-num">{svc.num}</span>
                     </div>
-                  ))}
+                  </div>
+                </a>
+              </div>
+              <div style={i % 2 !== 0 ? 'order:1' : ''}>
+                <div class="label" style="margin-bottom:0.75rem;">Service {svc.num}</div>
+                <h2 class="heading-lg" style="margin-bottom:1rem;">
+                  <a href={`/services/${svc.slug}`}>{svc.title}</a>
+                </h2>
+                <p class="body-md" style="margin-bottom:1.5rem;">{svc.summary}</p>
+                <div style="margin-bottom:1.5rem;">
+                  <div class="label" style="margin-bottom:0.8rem;">Scope Highlights</div>
+                  <div class="svc-feat-grid">
+                    {svc.deliverables.map((f) => (
+                      <div style="display:flex;align-items:flex-start;gap:8px;font-size:0.84rem;color:var(--text-secondary);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--bronze)" stroke-width="3" style="margin-top:4px;flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>{f}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div style="padding:10px 16px;background:var(--bronze-pale);border:1px solid var(--border-bronze);border-radius:var(--radius-sm);font-size:0.82rem;color:var(--bronze);margin-bottom:1.5rem;">
+                  <strong>Ideal for:</strong> {svc.idealFor}
+                </div>
+                <div style="display:flex;gap:0.9rem;flex-wrap:wrap;">
+                  <a href={`/services/${svc.slug}`} class="btn btn-primary">Explore {svc.shortTitle} →</a>
+                  <a href="/contact" class="btn btn-outline">Get Quote</a>
                 </div>
               </div>
-              <div style="padding:10px 16px;background:var(--bronze-pale);border:1px solid var(--border-bronze);border-radius:var(--radius-sm);font-size:0.78rem;color:var(--bronze);margin-bottom:1.5rem;">
-                <strong>Best for:</strong> {svc.ideal}
-              </div>
-              <a href="/contact" class="btn btn-primary">Get Free Quote →</a>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -105,20 +127,191 @@ const services = [
   <section class="cta-section">
     <div class="container">
       <div class="reveal" style="position:relative;z-index:2;">
-        <h2 class="display-md" style="margin-bottom:1rem;">Not sure which<br/><span class="gold-text">service you need?</span></h2>
-        <p class="body-lg" style="max-width:440px;margin:0 auto 2rem;">Call us for a free 30-minute consultation. We'll guide you to the right solution for your project in Jaipur.</p>
+        <h2 class="display-md" style="margin-bottom:1rem;">Planning a Build in <span class="gold-text">Jaipur?</span></h2>
+        <p class="body-lg" style="max-width:480px;margin:0 auto 2rem;">Try our free construction calculators or schedule a site consultation with our engineering team.</p>
         <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-          <a href="/contact" class="btn btn-primary btn-lg">Book Free Call</a>
-          <a href="https://wa.me/919929398279" target="_blank" class="btn btn-outline btn-lg">WhatsApp Now</a>
+          <a href="/tools" class="btn btn-outline btn-lg">Free Cost & Material Tools</a>
+          <a href="/contact" class="btn btn-primary btn-lg">Book Free Consultation</a>
+          <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Now</a>
         </div>
       </div>
     </div>
   </section>
 
   <style>
+    .svc-3d-explorer {
+      background: linear-gradient(155deg, #24140A 0%, #361E10 100%);
+      border: 2px solid rgba(216, 164, 72, 0.5);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 2rem;
+      align-items: center;
+      box-shadow: inset 0 0 0 3px #24140A, inset 0 0 0 4px rgba(216, 164, 72, 0.28), var(--shadow-lg);
+    }
+    .svc-3d-vp {
+      height: 250px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #2a241d 0%, #13110e 85%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: grab;
+    }
+    .svc-3d-vp canvas { width: 100%; height: 100%; display: block; }
+    .svc-3d-explorer .arch3d-chip {
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #D8CFC0;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .svc-3d-explorer .arch3d-chip.active {
+      background: #DFB460;
+      color: #141210;
+      border-color: #DFB460;
+    }
+    .svc-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+    .svc-feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+    }
     @media (max-width: 900px) {
-      article[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
-      article > div { order: unset !important; }
+      .svc-3d-explorer { grid-template-columns: 1fr; }
+      .svc-row { grid-template-columns: 1fr; gap: 2rem; }
+      .svc-row > div { order: unset !important; }
+      .svc-feat-grid { grid-template-columns: 1fr; }
     }
   </style>
+
+  <script>
+    (function () {
+      const vp = document.getElementById('svc3dVp');
+      const canvas = document.getElementById('svc3dCanvas') as HTMLCanvasElement | null;
+      if (!vp || !canvas) return;
+
+      let typology = 'residential';
+      let threeMod: any = null;
+      let group: any = null;
+      let theta = 0.7;
+      let dragging = false;
+      let lastX = 0;
+
+      function buildTypology() {
+        if (!threeMod || !group) return;
+        const THREE = threeMod;
+        while (group.children.length > 0) group.remove(group.children[0]);
+
+        const matStone = new THREE.MeshStandardMaterial({ color: 0xede4d4, roughness: 0.65 });
+        const matDark = new THREE.MeshStandardMaterial({ color: 0x38322c, roughness: 0.7 });
+        const matBronze = new THREE.MeshStandardMaterial({ color: 0xdfb460, metalness: 0.6, roughness: 0.3 });
+        const matGlass = new THREE.MeshPhysicalMaterial({ color: 0x8dc2d9, transparent: true, opacity: 0.5, roughness: 0.1 });
+
+        if (typology === 'residential') {
+          for (let f = 0; f < 2; f++) {
+            const body = new THREE.Mesh(new THREE.BoxGeometry(3.4 - f * 0.2, 1.1, 2.8), matStone);
+            body.position.y = 0.6 + f * 1.25;
+            const slab = new THREE.Mesh(new THREE.BoxGeometry(3.8 - f * 0.2, 0.15, 3.2), matDark);
+            slab.position.y = 1.2 + f * 1.25;
+            const win = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.6, 2.86), matGlass);
+            win.position.y = 0.6 + f * 1.25;
+            group.add(body, slab, win);
+          }
+          const pergola = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.1, 1.4), matBronze);
+          pergola.position.y = 2.95;
+          group.add(pergola);
+        } else if (typology === 'commercial') {
+          for (let f = 0; f < 4; f++) {
+            const body = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.82, 3.0), matDark);
+            body.position.y = 0.45 + f * 0.92;
+            const glassBand = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.58, 3.06), matGlass);
+            glassBand.position.y = 0.45 + f * 0.92;
+            const fin = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.08, 3.15), matBronze);
+            fin.position.y = 0.9 + f * 0.92;
+            group.add(body, glassBand, fin);
+          }
+        } else {
+          // Industrial PEB Shed + Concrete Pedestals
+          const floor = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.22, 3.4), matDark);
+          floor.position.y = 0.1;
+          const shed = new THREE.Mesh(new THREE.BoxGeometry(4.8, 1.75, 3.0), matStone);
+          shed.position.y = 1.1;
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(3.2, 0.85, 4), matBronze);
+          roof.rotation.y = Math.PI / 4;
+          roof.scale.set(1.25, 1, 0.85);
+          roof.position.y = 2.4;
+          group.add(floor, shed, roof);
+        }
+      }
+
+      import('three').then((THREE) => {
+        threeMod = THREE;
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        const scene = new THREE.Scene();
+        const w = vp.clientWidth || 500;
+        const h = vp.clientHeight || 250;
+        renderer.setSize(w, h, false);
+        const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 80);
+
+        scene.add(new THREE.AmbientLight(0xffeed6, 0.95));
+        const dir = new THREE.DirectionalLight(0xffdca8, 1.45);
+        dir.position.set(7, 11, 9);
+        scene.add(dir);
+
+        const grid = new THREE.GridHelper(10, 10, 0xdfb460, 0x38322c);
+        grid.position.y = -0.05;
+        scene.add(grid);
+
+        group = new THREE.Group();
+        scene.add(group);
+        buildTypology();
+
+        canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; });
+        window.addEventListener('pointerup', () => { dragging = false; });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          theta -= (e.clientX - lastX) * 0.01;
+          lastX = e.clientX;
+        });
+
+        const ro = new ResizeObserver(() => {
+          const nw = vp.clientWidth || 500;
+          const nh = vp.clientHeight || 250;
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh, false);
+        });
+        ro.observe(vp);
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function loop() {
+          if (!dragging && !prefersReduced) theta += 0.004;
+          const r = 9.0;
+          camera.position.set(r * Math.sin(theta), 3.4, r * Math.cos(theta));
+          camera.lookAt(0, 1.4, 0);
+          renderer.render(scene, camera);
+          requestAnimationFrame(loop);
+        }
+        loop();
+      }).catch(() => {});
+
+      document.querySelectorAll('#svc3dButtons [data-typology]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#svc3dButtons [data-typology]').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          typology = b.getAttribute('data-typology') || 'residential';
+          buildTypology();
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

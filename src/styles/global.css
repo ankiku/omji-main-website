@@ -12,42 +12,44 @@ html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-fo
    DESIGN TOKENS — ROYAL JAIPUR PALETTE
    ═══════════════════════════════════════ */
 :root {
-  /* ── Backgrounds (Deep Vintage Heritage Sandstone) ── */
-  --bg:             #DECA9E;   /* Deep aged sandstone */
-  --bg-secondary:   #D2BC8B;   /* Darker heritage amber */
-  --bg-card:        #EFE3C9;   /* Antique parchment */
-  --bg-elevated:    #F6EDE0;   /* Light parchment */
-  --bg-glass:       rgba(138,90,40,0.09);
-  --bg-glass-hover: rgba(138,90,40,0.16);
+  /* ── Backgrounds (Deep Vintage Rajasthani Sandstone & Antique Parchment) ── */
+  --charcoal:       #1E1208;
+  --charcoal-soft:  #2D1B0E;
+  --arch-grey:      #5C4024;
+  --bg:             #D8C296;   /* Deep aged Amer sandstone */
+  --bg-secondary:   #C9B080;   /* Darker heritage sandstone amber */
+  --bg-card:        #E8D7B2;   /* Warm antique parchment */
+  --bg-elevated:    #F1E3C4;   /* Light royal parchment */
+  --bg-glass:       rgba(120, 78, 30, 0.10);
+  --bg-glass-hover: rgba(120, 78, 30, 0.18);
 
-  /* ── Accent Colors ── */
-  --gold:           #9A6F28;   /* Deep antique gold */
-  --gold-light:     #C09040;   /* Bright gold */
-  --gold-pale:      rgba(154,111,40,0.14);
-  --gold-glow:      rgba(154,111,40,0.22);
-  --bronze:         #7A5530;   /* Deep bronze */
-  --bronze-dark:    #5A3D1E;   /* Dark mahogany */
-  --bronze-light:   #A07840;   /* Brass */
-  --maroon:         #5C1818;   /* Deep royal maroon */
-  --maroon-pale:    rgba(92,24,24,0.09);
-  --jaipur-pink:    #C06060;   /* Jaipur pink */
+  /* ── Accent Colors (Burnished Brass, Antique Gold & Royal Maroon) ── */
+  --gold:           #946318;   /* Deep antique brass-gold */
+  --gold-light:     #D8A448;   /* Luminous burnished gold */
+  --gold-pale:      rgba(148, 99, 24, 0.15);
+  --gold-glow:      rgba(216, 164, 72, 0.25);
+  --bronze:         #724A1A;   /* Deep vintage bronze */
+  --bronze-dark:    #4C2E0D;   /* Dark carved mahogany */
+  --bronze-light:   #BA8838;   /* Antique brass */
+  --maroon:         #5E1616;   /* Royal Rajputana maroon */
+  --maroon-pale:    rgba(94, 22, 22, 0.10);
+  --jaipur-pink:    #B85650;
 
-  /* Keep --bronze-* aliases for backward compat */
-  --bronze-pale:    rgba(154,111,40,0.1);
-  --border-bronze:  rgba(154,111,40,0.4);
+  --bronze-pale:    rgba(148, 99, 24, 0.12);
+  --border-bronze:  rgba(148, 99, 24, 0.48);
 
-  /* ── Text Colors (Strong Contrast) ── */
-  --white:          #1A1208;
-  --text-primary:   #1A1208;   /* Near black — strong readable */
-  --text-secondary: #3D2E18;   /* Dark mahogany */
-  --text-muted:     #6B5030;   /* Medium warm brown */
-  --text-dim:       #8A6840;   /* Faded bronze */
+  /* ── Text Colors (High-Contrast Espresso Ink & Mahogany) ── */
+  --white:          #1A1006;
+  --text-primary:   #1A1006;   /* Deep espresso ink — crisp & legible */
+  --text-secondary: #382310;   /* Dark royal mahogany */
+  --text-muted:     #5C3E20;   /* Warm vintage brown */
+  --text-dim:       #7A5632;
 
   /* ── Borders ── */
-  --border:         rgba(100,72,40,0.28);
-  --border-hover:   rgba(100,72,40,0.45);
-  --border-ornament: rgba(154,111,40,0.42);
-  --border-card:     rgba(100,72,40,0.18);
+  --border:         rgba(92, 62, 32, 0.28);
+  --border-hover:   rgba(148, 99, 24, 0.62);
+  --border-ornament: rgba(148, 99, 24, 0.52);
+  --border-card:     rgba(92, 62, 32, 0.22);
 
   /* ── Status Colors ── */
   --success:        #2D7A3A;
@@ -95,15 +97,15 @@ body {
   font-family: var(--font-body);
   background: var(--bg);
   color: var(--text-primary);
-  line-height: 1.65;
+  line-height: 1.68;
   overflow-x: hidden;
   min-height: 100vh;
-  /* Heavy Vintage paper / sandstone texture */
+  /* Authentic vintage parchment & aged Rajasthani sandstone grain */
   background-image:
-    radial-gradient(ellipse at 20% 10%, rgba(183,138,60,0.1) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 90%, rgba(107,31,31,0.08) 0%, transparent 50%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
-  background-size: auto, auto, 150px 150px;
+    radial-gradient(ellipse at 20% 10%, rgba(183,138,60,0.14) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(94,22,22,0.10) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.065'/%3E%3C/svg%3E");
+  background-size: auto, auto, 160px 160px;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -406,10 +408,19 @@ ul, ol { list-style: none; }
   color: var(--gold);
 }
 
-/* Gold gradient text */
+/* Gold gradient text — adapts cleanly on light sandstone vs dark charcoal surfaces */
 .gold-text {
-  /* Darker, richer gold gradient for vintage contrast */
-  background: linear-gradient(135deg, #9A6F28, #7A5530, #5A3D1E);
+  background: linear-gradient(135deg, #8B5C1E, #6A4312, #4E2F0A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero .gold-text,
+.page-hero .gold-text,
+.arch3d-section .gold-text,
+.cta-dark .gold-text,
+[style*="var(--charcoal)"] .gold-text {
+  background: linear-gradient(135deg, #F6DA92, #DFAF52, #F3CE7B);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -522,16 +533,16 @@ ul, ol { list-style: none; }
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--bronze-dark), var(--gold), var(--bronze-dark));
+  background: linear-gradient(135deg, #7A4F17, #A87628, #7A4F17);
   background-size: 200% 100%;
-  color: var(--bg);
-  box-shadow: 0 4px 20px rgba(183,138,60,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
-  border: 1px solid rgba(183,138,60,0.4);
+  color: #FAF6EE;
+  box-shadow: 0 4px 20px rgba(20, 18, 16, 0.28), inset 0 1px 0 rgba(255,255,255,0.2);
+  border: 1px solid rgba(223, 180, 96, 0.45);
 }
 .btn-primary:hover {
   background-position: right center;
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(183,138,60,0.4);
+  box-shadow: 0 8px 28px rgba(154, 106, 34, 0.42);
 }
 
 .btn-outline {
@@ -541,9 +552,24 @@ ul, ol { list-style: none; }
 }
 .btn-outline:hover {
   border-color: var(--gold);
-  color: var(--gold);
+  color: var(--bronze);
   background: var(--gold-pale);
   transform: translateY(-2px);
+}
+.hero .btn-outline,
+.page-hero .btn-outline,
+.arch3d-section .btn-outline,
+.cta-dark .btn-outline {
+  color: #F2EBE0;
+  border-color: rgba(223, 180, 96, 0.55);
+}
+.hero .btn-outline:hover,
+.page-hero .btn-outline:hover,
+.arch3d-section .btn-outline:hover,
+.cta-dark .btn-outline:hover {
+  color: #F6DA92;
+  background: rgba(223, 180, 96, 0.14);
+  border-color: #DFB460;
 }
 
 .btn-glass {
@@ -610,12 +636,11 @@ ul, ol { list-style: none; }
   height: 76px;
   display: flex;
   align-items: center;
-  /* Use a lighter parchment color so it contrasts strongly against the sandstone hero */
-  background: rgba(246, 237, 224, 0.97);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1.5px solid rgba(154,111,40,0.35);
-  box-shadow: 0 4px 30px rgba(92,50,10,0.12);
+  background: linear-gradient(90deg, rgba(28, 16, 8, 0.96), rgba(44, 24, 12, 0.96), rgba(28, 16, 8, 0.96));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 2px solid rgba(216, 164, 72, 0.45);
+  box-shadow: 0 6px 28px rgba(20, 10, 4, 0.4);
   transition: all var(--dur-med) var(--ease-out);
 }
 .navbar::after {
@@ -630,12 +655,12 @@ ul, ol { list-style: none; }
   transition: opacity var(--dur-med);
 }
 .navbar.scrolled {
-  background: rgba(246, 237, 224, 0.99);
+  background: rgba(18, 16, 14, 0.98);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
-  border-bottom: 1.5px solid rgba(154,111,40,0.5);
+  border-bottom: 1px solid rgba(223, 180, 96, 0.42);
   height: 66px;
-  box-shadow: 0 4px 30px rgba(92,50,10,0.18);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
 }
 .navbar.scrolled::after {
   opacity: 1;
@@ -653,10 +678,13 @@ ul, ol { list-style: none; }
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--text-primary);
+  color: #F4EDE2;
   display: flex;
   align-items: center;
   gap: 12px;
+}
+.footer .navbar-logo {
+  color: var(--text-primary);
 }
 .navbar-logo-icon {
   width: 36px;
@@ -685,13 +713,13 @@ ul, ol { list-style: none; }
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: var(--text-secondary);
+  color: #D8CFC0;
   transition: color var(--dur-fast);
   position: relative;
   text-transform: uppercase;
 }
 .navbar-link:hover,
-.navbar-link.active { color: var(--gold); }
+.navbar-link.active { color: #DFB460; }
 .navbar-link::after {
   content: '';
   position: absolute;
@@ -720,7 +748,7 @@ ul, ol { list-style: none; }
   display: block;
   width: 100%;
   height: 1.5px;
-  background: var(--text-primary);
+  background: #F4EDE2;
   transition: all var(--dur-med) var(--ease-out);
   border-radius: 2px;
 }
@@ -869,30 +897,23 @@ ul, ol { list-style: none; }
   opacity: 0.9; /* much more visible */
 }
 
-/* Vintage sandstone color-wash layer on top of photos */
 .hero-vintage-wash {
   position: absolute;
   inset: 0;
   z-index: 2;
-  /* Warm sandstone wash — reduced opacity so photos breathe through */
   background:
-    linear-gradient(160deg, rgba(232,213,176,0.62) 0%, rgba(222,201,158,0.55) 50%, rgba(232,213,176,0.65) 100%);
-  /* Scratched aged-paper grain on top */
-  background-image:
-    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(100,72,40,0.02) 2px, rgba(100,72,40,0.02) 3px),
-    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(100,72,40,0.015) 2px, rgba(100,72,40,0.015) 3px),
-    linear-gradient(160deg, rgba(232,213,176,0.62) 0%, rgba(222,201,158,0.55) 50%, rgba(232,213,176,0.65) 100%);
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(216,164,72,0.02) 2px, rgba(216,164,72,0.02) 3px),
+    linear-gradient(160deg, rgba(32,18,9,0.68) 0%, rgba(48,26,13,0.52) 50%, rgba(24,13,6,0.78) 100%);
   pointer-events: none;
 }
-/* Radial vignette — dark at edges, bright center */
 .hero-vignette {
   position: absolute;
   inset: 0;
   z-index: 2;
   background:
-    radial-gradient(ellipse 80% 75% at 50% 40%, transparent 20%, rgba(107,79,47,0.45) 100%),
-    radial-gradient(ellipse at top left, rgba(107,31,31,0.18) 0%, transparent 50%),
-    radial-gradient(ellipse at bottom right, rgba(107,31,31,0.15) 0%, transparent 50%);
+    radial-gradient(ellipse 78% 68% at 50% 44%, transparent 20%, rgba(16,8,3,0.72) 100%),
+    radial-gradient(ellipse at top left, rgba(94,22,22,0.28) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(94,22,22,0.24) 0%, transparent 50%);
   pointer-events: none;
 }
 /* Cracked/faded photo edges inside each tile */
@@ -1055,9 +1076,10 @@ ul, ol { list-style: none; }
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* Push content below fixed navbar (76px) + extra breathing room */
   padding-top: 76px;
-  background: linear-gradient(160deg, var(--bg) 0%, var(--bg-secondary) 60%, var(--bg) 100%);
+  background: radial-gradient(circle at 50% 35%, #3B2312 0%, #221309 58%, #120A04 100%);
+  color: #F6E7C8;
+  border-bottom: 3px double rgba(216, 164, 72, 0.55);
 }
 
 /* Hero base — no jaali::before, photos handle the bg texture */
@@ -1083,10 +1105,9 @@ ul, ol { list-style: none; }
 .hero-overlay {
   position: absolute;
   inset: 0;
-  /* Central bright zone to make text area pop, dark vintage edges */
-  background:
-    radial-gradient(ellipse 70% 65% at 50% 45%, rgba(232,213,176,0.35) 0%, rgba(92,24,24,0.12) 100%);
+  background: radial-gradient(ellipse 68% 60% at 50% 46%, rgba(20,18,16,0.22) 0%, rgba(10,9,8,0.52) 100%);
   z-index: 3;
+  pointer-events: none;
 }
 .hero-content {
   position: relative;
@@ -1138,24 +1159,24 @@ ul, ol { list-style: none; }
 }
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 6.5vw, 5.2rem);
+  font-size: clamp(2.4rem, 6.2vw, 5rem);
   font-weight: 800;
-  line-height: 1.0;
+  line-height: 1.04;
   letter-spacing: 0.02em;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.4rem;
   animation: fadeUp 1s var(--ease-out) 0.4s both;
-  color: #130D04;  /* Near-black for maximum contrast */
-  /* Subtle warm shadow for depth on the photo background */
-  text-shadow: 0 2px 12px rgba(92,50,10,0.18), 0 1px 3px rgba(0,0,0,0.12);
+  color: #FAF6EE;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
 }
 .hero-sub {
-  font-size: clamp(0.92rem, 1.3vw, 1.1rem);
-  color: #3D2E18;  /* Dark mahogany for strong legibility */
-  font-weight: 500;
-  line-height: 1.85;
-  max-width: 560px;
-  margin: 0 auto 2.5rem;
+  font-size: clamp(0.96rem, 1.35vw, 1.14rem);
+  color: #DED5C6;
+  font-weight: 400;
+  line-height: 1.82;
+  max-width: 600px;
+  margin: 0 auto 2.35rem;
   animation: fadeUp 1s var(--ease-out) 0.6s both;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 .hero-cta {
   display: flex;
@@ -1210,7 +1231,7 @@ ul, ol { list-style: none; }
   font-size: 0.58rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: #DFB460;
 }
 .scroll-line {
   width: 1px;
@@ -2124,43 +2145,51 @@ ul, ol { list-style: none; }
    PAGE HERO (Inner Pages) — HERITAGE STYLE
    ═══════════════════════════════════════ */
 .page-hero {
-  padding: 150px 0 70px;
+  padding: 146px 0 70px;
   text-align: center;
   position: relative;
-  background: linear-gradient(160deg, var(--bg) 0%, var(--bg-secondary) 100%);
+  background: linear-gradient(160deg, #24140A 0%, #381F10 50%, #1C0F07 100%);
+  color: #F6E7C8;
+  border-bottom: 3px double rgba(216, 164, 72, 0.5);
 }
 .page-hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%238A6A44' fill-opacity='0.04' fill-rule='evenodd'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23DFB460' fill-opacity='0.04' fill-rule='evenodd'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3C/g%3E%3C/svg%3E");
   pointer-events: none;
 }
 .page-hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 30%, var(--gold-glow), transparent 55%);
+  background: radial-gradient(ellipse at 50% 30%, rgba(223, 180, 96, 0.16), transparent 60%);
   pointer-events: none;
 }
 .page-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-size: clamp(2.1rem, 4.8vw, 3.35rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.03em;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
   margin-bottom: 1rem;
   position: relative;
   z-index: 1;
+  color: #FAF6EE;
 }
 .page-hero-sub {
-  font-size: clamp(0.88rem, 1.2vw, 1.02rem);
-  color: var(--text-secondary);
-  max-width: 560px;
+  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+  color: #D6CDC0;
+  max-width: 600px;
   margin: 0 auto;
-  line-height: 1.85;
+  line-height: 1.82;
   position: relative;
   z-index: 1;
+}
+.page-hero .section-tag {
+  color: #DFB460;
+  border-color: rgba(223, 180, 96, 0.45);
+  background: rgba(223, 180, 96, 0.1);
 }
 .breadcrumb {
   display: flex;
@@ -2170,11 +2199,14 @@ ul, ol { list-style: none; }
   font-family: var(--font-display);
   font-size: 0.66rem;
   letter-spacing: 0.12em;
-  color: var(--text-muted);
+  color: #BFB5A6;
   margin-bottom: 1.5rem;
   text-transform: uppercase;
   position: relative;
   z-index: 1;
+}
+.page-hero .breadcrumb span[style*="bronze"] {
+  color: #DFB460 !important;
 }
 .breadcrumb a:hover { color: var(--gold); }
 
@@ -3177,4 +3209,104 @@ ul, ol { list-style: none; }
   border-radius: 115px 115px 10px 10px !important;
   pointer-events: none !important;
   z-index: 10 !important;
+}
+
+
+/* ═══════════════════════════════════════
+   CROSS-DEVICE (MOBILE, MAC/SAFARI, DESKTOP) & PERFORMANCE POLISH
+   ═══════════════════════════════════════ */
+/* Vintage warm sepia-sandstone grading on site photos & cards */
+.blog-card-img,
+.project-card-image,
+.ig-media-wrap img,
+.case-photo {
+  filter: sepia(22%) contrast(1.04) saturate(0.9);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+.blog-card:hover .blog-card-img,
+.project-card:hover .project-card-image,
+.ig-card:hover .ig-media-wrap img,
+.case-photo:hover {
+  filter: sepia(6%) contrast(1.02) saturate(1);
+}
+.glass-card,
+.blog-card {
+  border: 1.5px solid rgba(148, 99, 24, 0.42);
+  box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px rgba(148, 99, 24, 0.28), var(--shadow-card);
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+html, body {
+  overflow-x: clip;
+}
+button, a, .btn, .filter-btn, .arch3d-chip, .arch3d-stage-pill, .tools-nav-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero {
+  min-height: 100dvh;
+}
+.mobile-menu {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+}
+.whatsapp-float {
+  bottom: max(20px, calc(16px + env(safe-area-inset-bottom)));
+  right: max(18px, calc(14px + env(safe-area-inset-right)));
+}
+.back-to-top {
+  bottom: max(90px, calc(84px + env(safe-area-inset-bottom)));
+  right: max(22px, calc(18px + env(safe-area-inset-right)));
+}
+
+/* Offscreen layout/paint skipping for faster initial load & scroll */
+.section:not(.hero):not(.page-hero):not(.arch3d-section),
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
+}
+
+/* Subtle GPU-composited 3D architectural card depth on hover (desktop pointers) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glass-card,
+  .blog-card,
+  .project-card,
+  .tool-mini-card,
+  .quality-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .glass-card:hover,
+  .blog-card:hover,
+  .project-card:hover,
+  .tool-mini-card:hover,
+  .quality-card:hover {
+    transform: perspective(1000px) rotateX(1.6deg) rotateY(-1.6deg) translateY(-5px);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .hero-content {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .hero-cta .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+  .page-hero {
+    padding: 118px 0 48px;
+  }
+  .section {
+    padding: clamp(48px, 7vh, 80px) 0;
+  }
+  .mobile-menu a:not(.btn) {
+    font-size: 1.55rem;
+  }
 }

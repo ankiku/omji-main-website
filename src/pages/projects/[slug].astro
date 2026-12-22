@@ -1,0 +1,164 @@
+---
+export const prerender = false;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjectBySlug, getAllProjectsUnified } from '../../lib/projects-store';
+import { SITE_CONFIG } from '../../lib/site-config';
+
+const { slug } = Astro.params;
+const project = slug ? getProjectBySlug(slug) : undefined;
+
+if (!project) {
+  return Astro.redirect('/projects', 302);
+}
+
+const otherProjects = getAllProjectsUnified().filter((p) => p.slug !== project.slug).slice(0, 2);
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Projects', url: '/projects' },
+  { name: project.title, url: `/projects/${project.slug}` },
+];
+---
+<BaseLayout
+  title={`${project.title} — Case Study | OMJI Construction`}
+  description={project.overview.slice(0, 158)}
+  canonicalPath={`/projects/${project.slug}`}
+  ogImage={project.images[0] || '/images/og-omji.png'}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/projects">Projects</a><span>/</span>
+        <span style="color:var(--bronze)">Case Study</span>
+      </div>
+      <div class="section-tag">{project.category} · {project.location}</div>
+      <h1 class="page-hero-title">{project.title}</h1>
+      <p class="page-hero-sub">{project.overview}</p>
+      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem;">
+        <span class="modal-meta-tag">📍 {project.location}</span>
+        <span class="modal-meta-tag">🏗️ {project.category}</span>
+        {project.area && <span class="modal-meta-tag">📐 {project.area}</span>}
+        {project.year && <span class="modal-meta-tag">📅 {project.year}</span>}
+        <span class="modal-meta-tag">✓ {project.status}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="case-grid">
+        <div>
+          <h2 class="heading-lg" style="margin-bottom:1rem;">Project <span class="gold-text">Gallery</span></h2>
+          <div class="case-gallery">
+            {project.images.length > 0 ? (
+              project.images.map((src, i) => (
+                <img src={src} alt={`${project.title} — construction photo ${i + 1}`} class="case-photo" loading={i === 0 ? 'eager' : 'lazy'} />
+              ))
+            ) : (
+              <div class="glass-card" style="padding:3rem;text-align:center;color:var(--text-muted);">Site photography is managed via OMJI Site Register.</div>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <div class="glass-card" style="padding:2rem;margin-bottom:1.5rem;">
+            <div class="label" style="margin-bottom:0.5rem;">Engineering Highlights</div>
+            <h2 class="heading-md" style="margin-bottom:1rem;">Execution &amp; Quality Standards</h2>
+            <ul class="case-list">
+              {project.engineeringHighlights.map((h) => (
+                <li>✓ {h}</li>
+              ))}
+            </ul>
+            <div style="margin-top:1.25rem;padding:12px 14px;background:var(--bg);border-radius:var(--radius-sm);font-size:0.84rem;color:var(--text-secondary);">
+              <strong>Transparency Note:</strong> {project.transparencyNote}
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:2rem;">
+            <div class="label" style="margin-bottom:0.5rem;">Construction Timeline</div>
+            <h2 class="heading-md" style="margin-bottom:1rem;">Key Build Stages</h2>
+            <div style="display:flex;flex-direction:column;gap:0.85rem;">
+              {project.stages.map((st, idx) => (
+                <div style="padding:12px 14px;background:var(--bg);border-left:3px solid var(--gold);border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+                  <div style="font-weight:700;font-size:0.9rem;color:var(--text-primary);">0{idx + 1}. {st.stage}</div>
+                  <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:2px;">{st.detail}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-top:3rem;padding:2.5rem;text-align:center;background:var(--charcoal);color:#fff;border-color:var(--gold);">
+        <h2 class="heading-lg" style="color:#fff;margin-bottom:0.6rem;">Want This Level of Transparency on Your Plot?</h2>
+        <p style="color:rgba(255,255,255,0.78);max-width:540px;margin:0 auto 1.5rem;">Schedule a free site visit or request an engineering consultation for your Jaipur residential, commercial, or industrial project.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="/contact" class="btn btn-primary">Book Site Consultation</a>
+          <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">WhatsApp Engineer</a>
+        </div>
+      </div>
+
+      {otherProjects.length > 0 && (
+        <div style="margin-top:3.5rem;">
+          <h2 class="heading-md" style="margin-bottom:1.25rem;">More Jaipur Case Studies</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+            {otherProjects.map((op) => (
+              <a href={`/projects/${op.slug}`} class="glass-card" style="padding:1.5rem;display:block;">
+                <div class="label" style="margin-bottom:0.35rem;">{op.category} · {op.location}</div>
+                <h3 class="heading-sm" style="margin-bottom:0.4rem;">{op.title}</h3>
+                <p class="body-sm" style="color:var(--text-secondary);margin-bottom:0.8rem;">{op.overview.slice(0, 120)}...</p>
+                <span style="color:var(--bronze);font-weight:600;font-size:0.84rem;">Read Case Study →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <style>
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .case-gallery {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .case-photo {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      object-fit: cover;
+      max-height: 380px;
+    }
+    .case-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .case-list li {
+      padding: 8px 12px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+    .modal-meta-tag {
+      background: var(--bg-elevated);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+    @media (max-width: 900px) {
+      .case-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</BaseLayout>

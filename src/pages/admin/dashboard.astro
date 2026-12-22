@@ -380,6 +380,10 @@ import '../../styles/global.css';
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;vertical-align:middle;"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
         Site Tracker
       </button>
+      <button class="sidebar-link" data-tab="growth">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;vertical-align:middle;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Growth &amp; Instagram
+      </button>
       <button class="sidebar-link" data-tab="settings">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;vertical-align:middle;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         Site Settings
@@ -971,6 +975,59 @@ import '../../styles/global.css';
         </div>
       </div>
 
+      <!-- GROWTH & INSTAGRAM TAB -->
+      <div class="tab-content" id="tab-growth">
+        <div class="admin-panel" style="margin-bottom:24px;">
+          <div class="admin-panel-title">Conversion &amp; Engagement Telemetry (Live Server Events)</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Real-time interaction counts recorded from your website. Connect Google Analytics 4 &amp; Search Console in Site Settings for full search query, impression, and CTR reports.</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px;" id="growth-stats-grid">
+            <div class="stat-mini"><div class="stat-mini-num" id="ev-lead">0</div><div class="stat-mini-lbl">Lead Submits</div></div>
+            <div class="stat-mini"><div class="stat-mini-num" id="ev-wa">0</div><div class="stat-mini-lbl">WhatsApp Clicks</div></div>
+            <div class="stat-mini"><div class="stat-mini-num" id="ev-phone">0</div><div class="stat-mini-lbl">Phone Clicks</div></div>
+            <div class="stat-mini"><div class="stat-mini-num" id="ev-calc">0</div><div class="stat-mini-lbl">Calculator Uses</div></div>
+            <div class="stat-mini"><div class="stat-mini-num" id="ev-ig">0</div><div class="stat-mini-lbl">Instagram Clicks</div></div>
+          </div>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;font-size:0.82rem;color:var(--text-secondary);">
+            <strong>Search Console Sitemaps Ready:</strong> <code>/sitemap.xml</code>, <code>/sitemap-static.xml</code>, <code>/sitemap-blog.xml</code>, <code>/robots.txt</code>.
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-title">Instagram Portfolio Gallery Manager (@omjiconstruction)</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Add posts, reels, or project highlights to the homepage Instagram gallery without editing code. (If <code>INSTAGRAM_ACCESS_TOKEN</code> is configured on the server, live Graph API media is fetched automatically.)</p>
+          <div class="form-row" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label class="form-label" for="ig-title">Title</label>
+              <input type="text" class="form-input" id="ig-title" placeholder="e.g. Slab Casting — Sitapura" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ig-type">Type</label>
+              <select class="form-input form-select" id="ig-type">
+                <option value="POST">Site Update (Post)</option>
+                <option value="REEL">Reel</option>
+                <option value="HIGHLIGHT">Project Highlight</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label class="form-label" for="ig-link">Instagram Post / Reel URL</label>
+              <input type="url" class="form-input" id="ig-link" placeholder="https://www.instagram.com/p/..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ig-img">Image URL (e.g. /uploads/... or /images/phase-04.png)</label>
+              <input type="text" class="form-input" id="ig-img" value="/images/phase-04.png" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label" for="ig-caption">Caption</label>
+            <input type="text" class="form-input" id="ig-caption" placeholder="Short engineering note or site progress caption..." />
+          </div>
+          <button type="button" class="btn btn-primary" id="ig-add-btn">Add to Instagram Gallery</button>
+          <div id="ig-admin-list" style="margin-top:20px;display:grid;gap:10px;"></div>
+        </div>
+      </div>
+
       <!-- SETTINGS TAB -->
       <div class="tab-content" id="tab-settings">
         <div class="admin-panel">
@@ -989,9 +1046,14 @@ import '../../styles/global.css';
             <div class="form-group">
               <label class="form-label" for="settings-ga">Google Analytics Measurement ID</label>
               <input type="text" class="form-input" id="settings-ga" placeholder="e.g. G-XXXXXXXXXX">
-              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:5px;">This will automatically inject the Google Analytics tracking script into the head of all pages.</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:5px;">Automatically injects GA4 tracking into all public pages.</div>
             </div>
-            <div style="display:flex; gap:10px;">
+            <div class="form-group" style="margin-top:12px;">
+              <label class="form-label" for="settings-gsc">Google Search Console Verification Code</label>
+              <input type="text" class="form-input" id="settings-gsc" placeholder="Paste google-site-verification content token">
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:5px;">Adds the <code>google-site-verification</code> meta tag to the homepage and all site pages.</div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:14px;">
               <button class="btn btn-primary" id="save-settings-btn">Save Settings</button>
               <button class="btn btn-ghost" id="cancel-ga-edit-btn" style="display:none;">Cancel</button>
             </div>
@@ -1033,8 +1095,12 @@ import '../../styles/global.css';
       if (sRes.ok) {
         const settings = await sRes.json();
         updateGAUIState(settings.googleAnalyticsId);
+        const gscInput = document.getElementById('settings-gsc');
+        if (gscInput && settings.googleSiteVerification) gscInput.value = settings.googleSiteVerification;
       }
     } catch(e) {}
+    loadGrowthAnalytics();
+    loadInstagramAdmin();
     
     // Re-render active tabs once data loads
     updateOverviewStats();
@@ -1105,13 +1171,14 @@ import '../../styles/global.css';
   if (saveSettingsBtn) {
     saveSettingsBtn.addEventListener('click', async () => {
       const gaId = document.getElementById('settings-ga').value.trim();
+      const gscCode = (document.getElementById('settings-gsc')?.value || '').trim();
       
       saveSettingsBtn.innerText = 'Saving...';
       try {
         const res = await fetch('/api/settings', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({ googleAnalyticsId: gaId || null })
+          body: JSON.stringify({ googleAnalyticsId: gaId || null, googleSiteVerification: gscCode || null })
         });
         if (res.ok) {
           saveSettingsBtn.innerText = 'Saved!';
@@ -1129,6 +1196,64 @@ import '../../styles/global.css';
       }
     });
   }
+
+  async function loadGrowthAnalytics() {
+    try {
+      const res = await fetch('/api/analytics');
+      if (!res.ok) return;
+      const data = await res.json();
+      const c = data.counts || {};
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v || 0); };
+      setTxt('ev-lead', c.lead_submit);
+      setTxt('ev-wa', c.whatsapp_click);
+      setTxt('ev-phone', c.phone_click);
+      setTxt('ev-calc', c.calculator_used);
+      setTxt('ev-ig', c.instagram_follow_click);
+    } catch(e) {}
+  }
+
+  async function loadInstagramAdmin() {
+    const list = document.getElementById('ig-admin-list');
+    if (!list) return;
+    try {
+      const res = await fetch('/api/instagram');
+      if (!res.ok) return;
+      const items = await res.json();
+      list.innerHTML = items.map(item => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;">[${item.mediaType}] ${item.title}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">${item.caption}</div>
+          </div>
+          <button type="button" class="btn btn-ghost" style="color:#b03030;padding:6px 12px;font-size:0.78rem;" onclick="deleteIgItem('${item.id}')">Remove</button>
+        </div>
+      `).join('');
+    } catch(e) {}
+  }
+
+  window.deleteIgItem = async function(id) {
+    await fetch('/api/instagram', { method: 'DELETE', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ id }) });
+    loadInstagramAdmin();
+  };
+
+  document.getElementById('ig-add-btn')?.addEventListener('click', async () => {
+    const title = document.getElementById('ig-title')?.value.trim();
+    const mediaType = document.getElementById('ig-type')?.value || 'POST';
+    const permalink = document.getElementById('ig-link')?.value.trim();
+    const imageUrl = document.getElementById('ig-img')?.value.trim();
+    const caption = document.getElementById('ig-caption')?.value.trim();
+    if (!title) { alert('Please enter a title'); return; }
+    const res = await fetch('/api/instagram', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ title, mediaType, permalink, imageUrl, caption })
+    });
+    if (res.ok) {
+      document.getElementById('ig-title').value = '';
+      document.getElementById('ig-caption').value = '';
+      loadInstagramAdmin();
+    }
+  });
 
   // Sidebar Tabs Switching
   const tabs = document.querySelectorAll('.sidebar-link[data-tab]');
