@@ -1,0 +1,216 @@
+{
+  "mobile": [
+    {
+      "date": "2026-12-30T18:00:56.092Z",
+      "version": "13.9.1",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "scores": {
+        "performance": 78,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 859.9991,
+        "first-contentful-paint": 859.9991,
+        "total-blocking-time": 1021,
+        "cumulative-layout-shift": 0,
+        "speed-index": 2560.820355528849,
+        "total-byte-weight": 146600
+      },
+      "issues": [
+        [
+          "total-blocking-time",
+          "1,020 ms"
+        ],
+        [
+          "max-potential-fid",
+          "460 ms"
+        ],
+        [
+          "mainthread-work-breakdown",
+          "2.8 s"
+        ],
+        [
+          "image-delivery-insight",
+          "Est savings of 36 KiB"
+        ],
+        [
+          "network-dependency-tree-insight",
+          null
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-30T18:01:41.523Z",
+      "version": "13.9.1",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "scores": {
+        "performance": 89,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 836.614,
+        "first-contentful-paint": 836.614,
+        "total-blocking-time": 449.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": 2075.4837521350482,
+        "total-byte-weight": 146600
+      },
+      "issues": [
+        [
+          "total-blocking-time",
+          "450 ms"
+        ],
+        [
+          "max-potential-fid",
+          "460 ms"
+        ],
+        [
+          "image-delivery-insight",
+          "Est savings of 36 KiB"
+        ],
+        [
+          "network-dependency-tree-insight",
+          null
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-30T18:02:21.482Z",
+      "version": "13.9.1",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "scores": {
+        "performance": 90,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1216.1057,
+        "first-contentful-paint": 1216.1057,
+        "total-blocking-time": 414.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": 2111.4773224866285,
+        "total-byte-weight": 146600
+      },
+      "issues": [
+        [
+          "total-blocking-time",
+          "410 ms"
+        ],
+        [
+          "max-potential-fid",
+          "370 ms"
+        ],
+        [
+          "mainthread-work-breakdown",
+          "2.2 s"
+        ],
+        [
+          "image-delivery-insight",
+          "Est savings of 36 KiB"
+        ],
+        [
+          "network-dependency-tree-insight",
+          null
+        ]
+      ]
+    }
+  ],
+  "desktop": [
+    {
+      "date": "2026-12-30T18:01:15.214Z",
+      "version": "13.9.1",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 305.6895,
+        "first-contentful-paint": 305.6895,
+        "total-blocking-time": 10,
+        "cumulative-layout-shift": 0,
+        "speed-index": 619.2209824916434,
+        "total-byte-weight": 479527
+      },
+      "issues": [
+        [
+          "image-delivery-insight",
+          "Est savings of 57 KiB"
+        ],
+        [
+          "network-dependency-tree-insight",
+          null
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-30T18:01:59.265Z",
+      "version": "13.9.1",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 258.76545,
+        "first-contentful-paint": 258.76545,
+        "total-blocking-time": 93.5,
+        "cumulative-layout-shift": 0.009444327757661875,
+        "speed-index": 714.5136137123882,
+        "total-byte-weight": 479527
+      },
+      "issues": [
+        [
+          "max-potential-fid",
+          "140 ms"
+        ],
+        [
+          "image-delivery-insight",
+          "Est savings of 57 KiB"
+        ],
+        [
+          "network-dependency-tree-insight",
+          null
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-30T18:02:36.019Z",
+      "version": "13.9.1",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 254.32575,
+        "first-contentful-paint": 254.32575,
+        "total-blocking-time": 39.49999999999997,
+        "cumulative-layout-shift": 0.005585577233872434,
+        "speed-index": 607.0084281791607,
+        "total-byte-weight": 479527
+      },
+      "issues": [
+        [
+          "image-delivery-insight",
+          "Est savings of 57 KiB"
+        ],
+        [
+          "network-dependency-tree-insight",
+          null
+        ]
+      ]
+    }
+  ]
+}

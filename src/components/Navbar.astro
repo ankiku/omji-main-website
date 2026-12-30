@@ -1,81 +1,64 @@
 ---
-import { SITE_CONFIG } from '../lib/site-config';
-
+import Brand from './Brand.astro'
+import Icon from './Icon.astro'
+import { SITE_CONFIG as company } from '../lib/site-config'
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/services', label: 'Services' },
-  { href: '/tools', label: 'Tools' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/contact', label: 'Contact' },
-];
-const currentPath = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href + '/');
+  ['/', 'Home'],
+  ['/about', 'About'],
+  ['/services', 'Services'],
+  ['/projects', 'Projects'],
+  ['/tools', 'Calculators'],
+  ['/blog', 'Blog'],
+  ['/contact', 'Contact'],
+]
+const active = (s: string) => (s === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(s))
 ---
-<nav class="navbar" id="navbar" aria-label="Main navigation">
-  <div class="navbar-inner">
-    <a href="/" class="navbar-logo">
-      <div class="navbar-logo-icon" style="background: transparent; box-shadow: none;">
-        <img src="/images/webp/logo.webp" alt="OMJI Construction Logo" width="36" height="36" style="border-radius: 50%; object-fit: cover;" />
-      </div>
-      <span>{SITE_CONFIG.brandName}</span>
-    </a>
 
-    <div class="navbar-links">
-      {links.map((link) => (
-        <a
-          href={link.href}
-          class={`navbar-link ${isActive(link.href) ? 'active' : ''}`}
-        >
-          {link.label}
+<header id="navbar" class:list={['mast', { over: Astro.url.pathname === '/' }]}>
+  <div class="wrap mast-row">
+    <Brand />
+    <nav class="nav-wide" aria-label="Main">
+      {links.map(([href, label]) => (
+        <a href={href} aria-current={active(href) ? 'page' : undefined}>
+          {label}
         </a>
       ))}
-    </div>
-
-    <div class="navbar-actions">
-      <a href="/contact" class="btn btn-primary btn-sm" id="navCta">
-        Free Estimate
-      </a>
-    </div>
-
-    <button
-      type="button"
-      class="navbar-toggle"
-      id="navToggle"
-      aria-label="Toggle navigation menu"
-      aria-expanded="false"
-      aria-controls="mobileMenu"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    </nav>
+    <a class="mast-call" href={'tel:' + company.phone}>
+      <Icon name="phone" size={18} />
+      {company.phoneDisplay}
+    </a>
+    <details class="nav-small">
+      <summary aria-label="Navigation menu">
+        <Icon name="menu" size={26} />
+        <Icon name="close" size={26} />
+      </summary>
+      <nav aria-label="Mobile">
+        {links.map(([href, label]) => (
+          <a href={href} aria-current={active(href) ? 'page' : undefined}>
+            {label}
+            <Icon name="up" />
+          </a>
+        ))}
+        <a href="/contact" class="action">
+          Get Free Estimate
+        </a>
+      </nav>
+    </details>
   </div>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-  {links.map((link) => (
-    <a href={link.href} class={isActive(link.href) ? 'active' : ''}>{link.label}</a>
-  ))}
-  <div style="display:flex;gap:0.8rem;margin-top:1.5rem;flex-wrap:wrap;justify-content:center;">
-    <a href="/contact" class="btn btn-primary">Get Free Estimate</a>
-    <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp</a>
-  </div>
-</div>
-
-<style>
-  .navbar-actions {
-    display: none;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  @media (min-width: 960px) {
-    .navbar-actions { display: flex; }
-  }
-  @media (max-width: 959px) {
-    .navbar-links { display: none; }
-    .navbar-toggle { display: flex; }
-  }
-</style>
+</header>
+<script>
+  const nav = document.querySelector<HTMLDetailsElement>('.nav-small')!
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.open) {
+      nav.open = false
+      nav.querySelector('summary')?.focus()
+    }
+  })
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.nav-small summary')) nav.open = false
+  })
+  document.addEventListener('focusin', (e) => {
+    if (!nav.contains(e.target as Node)) nav.open = false
+  })
+</script>

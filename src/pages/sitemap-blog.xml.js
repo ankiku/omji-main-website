@@ -6,7 +6,7 @@ export async function GET() {
   const site = SITE_CONFIG.siteUrl;
   let blogs = [];
   try {
-    blogs = await getAllPublishedBlogs();
+    blogs = await getAllPublishedBlogs({ bodyFor: null });
   } catch (e) {
     console.error('Sitemap blog error:', e);
   }
@@ -30,8 +30,8 @@ export async function GET() {
         : '';
       return `
     <url>
-      <loc>${site}/blog/${post.slug}</loc>
-      <lastmod>${new Date(post.publishDate || Date.now()).toISOString()}</lastmod>
+      <loc>${site}/blog/${encodeURIComponent(post.slug)}</loc>
+      <lastmod>${new Date(post.updatedDate || post.publishDate).toISOString()}</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.75</priority>${
         imgUrl

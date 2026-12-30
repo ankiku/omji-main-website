@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+Astro.response.status = 404
+---
+
+<BaseLayout
+  title="Page not found | OMJI Construction"
+  description="Find OMJI construction services, projects and calculators."
+  noindex
+>
+  <div class="wrap space">
+    <p class="kicker">404</p>
+    <h1>Page not found</h1>
+    <div class="buttons">
+      <a href="/" class="action">
+        Return home
+      </a>
+      <a class="link" href="/projects">
+        Explore projects
+      </a>
+    </div>
+  </div>
+</BaseLayout>

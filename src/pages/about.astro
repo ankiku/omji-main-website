@@ -1,38 +1,23 @@
 ---
 export const prerender = false;
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
-import phase01 from '../assets/images/phase-01.png';
 import { SITE_CONFIG } from '../lib/site-config';
-import { getProjects } from '../lib/data-store.js';
+import { getAllProjectsUnified } from '../lib/projects-store';
 
-const liveProjects = getProjects();
+const liveProjects = getAllProjectsUnified();
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'About OMJI Construction', url: '/about' },
 ];
 
-const aboutFaqs = [
-  {
-    question: 'Who is OMJI Construction (OMJI INFRA LLP)?',
-    answer: 'OMJI Construction, operated by OMJI INFRA LLP in Jaipur, Rajasthan, is an engineering-led residential, commercial, and industrial construction company built around radical site transparency — "Nothing Hidden. Everything Shared."',
-  },
-  {
-    question: 'How does OMJI Construction provide transparency during a build?',
-    answer: 'Projects use the OMJI Site Register workflow featuring daily site progress photographs, stage-wise engineering checklists, documented material logs, and live CCTV access where site connectivity is available.',
-  },
-  {
-    question: 'Where does OMJI Construction operate?',
-    answer: 'Our primary market is Jaipur (including Murlipura, VKI Area, Sitapura, Mansarovar, Vaishali Nagar, Jagatpura, Malviya Nagar, Shyam Nagar, and Tonk Road), with secondary civil construction coverage across Rajasthan.',
-  },
-];
+
 ---
 <BaseLayout
   title="About OMJI Construction (OMJI INFRA LLP) — Transparent Builders in Jaipur"
   description="Meet OMJI Construction (OMJI INFRA LLP) in Jaipur, Rajasthan. Combining traditional civil engineering expertise with live CCTV access, daily site photos, and transparent construction reporting."
   canonicalPath="/about"
   breadcrumbs={breadcrumbs}
-  faqSchema={aboutFaqs}
+
 >
   <section class="page-hero">
     <div class="container">
@@ -48,15 +33,7 @@ const aboutFaqs = [
       <div class="about-split">
         <div class="reveal-left">
           <div class="phase-visual phase-visual--img arch-frame" style="aspect-ratio:4/3;">
-            <Image
-              src={phase01}
-              alt="OMJI Construction Civil Engineering Site Execution in Jaipur"
-              class="phase-visual-img active"
-              loading="eager"
-              decoding="async"
-              width={640}
-              height={480}
-            />
+            <img src="/images/portfolio/bhavya-3.webp" width="720" height="540" alt="Foundation reinforcement and excavation at the Sitapura project" class="phase-visual-img"/>
             <div class="phase-visual-overlay"></div>
           </div>
         </div>
@@ -81,21 +58,21 @@ const aboutFaqs = [
       <div class="section-header reveal">
         <div class="section-tag">Our Core Differentiator</div>
         <h2 class="display-md">How We Deliver <span class="gold-text">Construction Transparency</span></h2>
-        <p class="section-subtitle">Technology should empower the homeowner and investor — not sit behind closed doors.</p>
+        <p class="section-subtitle">Check the work, the materials and the next milestone from wherever you are.</p>
       </div>
       <div class="quality-grid">
         {[
-          { icon: '📹', title: 'Live CCTV Site Access', desc: 'Where site power and internet are provisioned, clients receive direct live camera visibility to monitor site activity remotely.' },
-          { icon: '📸', title: 'Daily Site Photographs', desc: 'Visual progress logs shared consistently so you see steel tying, concreting, curing, and masonry stage by stage.' },
-          { icon: '📊', title: 'Project Progress Tracking', desc: 'Clear phase-by-phase schedule tracking from excavation and foundation through RCC slabs, masonry, and handover.' },
-          { icon: '🧱', title: 'Material & Work Updates', desc: 'Documented material specifications, curing schedules, and structural stage sign-offs shared openly.' },
-          { icon: '📋', title: 'Clear Scope & BOQ', desc: 'Line-by-line scope clarity before mobilization so material brands, concrete grades, and inclusions are understood upfront.' },
-          { icon: '🏗️', title: 'Full Civil Capabilities', desc: 'Residential homes, commercial complexes, RIICO industrial works, RCC contracting, foundations, and structural renovation.' },
-          { icon: '🧮', title: 'Open Planning Tools', desc: 'Free online calculators for Jaipur house budgets, concrete, cement, steel, bricks, and labour to help you plan accurately.' },
-          { icon: '🎓', title: 'Verified Credentials', desc: 'Structured engineering operations with verifiable internship and project documentation through our online verification portal.' },
+          { title: 'Live CCTV Site Access', desc: 'Where site power and internet are provisioned, clients receive direct live camera visibility to monitor site activity remotely.' },
+          { title: 'Daily Site Photographs', desc: 'Visual progress logs shared consistently so you see steel tying, concreting, curing, and masonry stage by stage.' },
+          { title: 'Project Progress Tracking', desc: 'Clear phase-by-phase schedule tracking from excavation and foundation through RCC slabs, masonry, and handover.' },
+          { title: 'Material & Work Updates', desc: 'Documented material specifications, curing schedules, and structural stage sign-offs shared openly.' },
+          { title: 'Clear Scope & BOQ', desc: 'Line-by-line scope clarity before mobilization so material brands, concrete grades, and inclusions are understood upfront.' },
+          { title: 'Full Civil Capabilities', desc: 'Residential homes, commercial complexes, RIICO industrial works, RCC contracting, foundations, and structural renovation.' },
+          { title: 'Open Planning Tools', desc: 'Free online calculators for Jaipur house budgets, concrete, cement, steel, bricks, and labour to help you plan accurately.' },
+          { title: 'Verified Credentials', desc: 'Structured engineering operations with verifiable internship and project documentation through our online verification portal.' },
         ].map((item, i) => (
           <div class={`quality-card reveal reveal-d${(i % 4) + 1}`}>
-            <div class="quality-icon">{item.icon}</div>
+            <div class="quality-icon">{String(i+1).padStart(2,"0")}</div>
             <div class="quality-title">{item.title}</div>
             <div class="quality-desc">{item.desc}</div>
           </div>
@@ -118,7 +95,7 @@ const aboutFaqs = [
           <div><div class="label">Core Promise</div><p>{SITE_CONFIG.tagline}</p></div>
           <div><div class="label">Primary Market</div><p>Jaipur, Rajasthan</p></div>
           <div><div class="label">Secondary Market</div><p>Rajasthan (Sikar, Ajmer &amp; Jaipur Rural belts)</p></div>
-          <div><div class="label">Active Portfolio Records</div><p>{liveProjects.length > 0 ? `${liveProjects.length} uploaded project(s) + verified featured case studies` : 'Featured case studies: Bhavya Gems & Jewels (Sitapura), Shyam Nagar Project (Jaipur)'}</p></div>
+          <div><div class="label">Portfolio</div><p><a href="/projects">{liveProjects.length} project records ↗</a></p></div>
           <div style="grid-column:1 / -1;"><div class="label">Jaipur Office Address</div><p>{SITE_CONFIG.address.full}</p></div>
         </div>
       </div>

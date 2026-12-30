@@ -1,0 +1,1 @@
+interface Window { omjiTrack?: (event:string,meta?:Record<string,unknown>)=>void }

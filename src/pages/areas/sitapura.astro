@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { SITE_CONFIG } from '../../lib/site-config'
+const faqs = [
+  {
+    question: 'Can you assess a Sitapura industrial plot before equipment is ordered?',
+    answer:
+      'Yes. Share the plot plan, proposed use, machinery schedule and supplier drawings. We can review site access, construction sequencing and which details still need confirmation from the design team.',
+  },
+  {
+    question: 'Can my team follow foundation work from outside Jaipur?',
+    answer:
+      'Ask for dated area photographs and an inspection entry before reinforcement is covered. We use the OMJI Site Register for progress updates. CCTV availability depends on site connectivity and power.',
+  },
+  {
+    question: 'Will a standard shed rate cover a multi-storey jewellery unit?',
+    answer:
+      'Ask for a separate breakdown. A lift, stock rooms, water storage, staircases and equipment foundations can change both the quantities and the sequence of work.',
+  },
+]
+---
+
+<BaseLayout
+  title="Factory & industrial construction in Sitapura, Jaipur | OMJI"
+  description="Plan factory civil works in Sitapura with an example from Jewel Zone 2. Review site access, machinery, stock rooms, budget questions and real foundation photos."
+  ogImage="/images/portfolio/bhavya-3.webp"
+  faqSchema={faqs}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Sitapura', url: '/areas/sitapura' },
+  ]}
+>
+  <div class="wrap space">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / Sitapura
+    </nav>
+    <div class="kicker">Jaipur · Industrial areas</div>
+    <h1>Building in Sitapura</h1>
+    <p class="lead">
+      A jewellery unit needs a clear route for materials from the delivery vehicle to secure storage. On a
+      multi-storey plot, that route can involve a loading area, a lift and several stock rooms. Walk it with
+      the civil and equipment teams before agreeing the layout.
+    </p>
+    <div class="duo center">
+      <figure>
+        <img
+          width="800"
+          height="560"
+          src="/images/portfolio/bhavya-3.webp"
+          alt="Excavated footing and steel reinforcement at Bhavya Gems in Sitapura"
+        />
+        <figcaption>Jewel Zone 2 · Bhavya Gems and Jewels</figcaption>
+      </figure>
+      <div>
+        <h2>Work in Jewel Zone 2</h2>
+        <p>
+          The four-floor Bhavya Gems and Jewels building has five RCC water tanks, two staircases, a lift and
+          RCC stock rooms on each floor. K. Manu &amp; Associates designed the building.
+        </p>
+        <p>
+          In the site gallery, compare the excavated ground with the reinforcement set out before casting.
+          Those are two useful points to ask for an inspection record on your own site.
+        </p>
+        <a href="/projects/bhavya-gems-and-jewels-sitapura" class="link">
+          Explore the site gallery ↗
+        </a>
+      </div>
+    </div>
+    <div class="duo">
+      <div>
+        <h2>Prepare for the site visit</h2>
+        <p>
+          Bring your allotment papers, current drawings, loading vehicle dimensions and equipment list. Mark
+          truck turning space, unloading points, temporary stock areas and any routes shared with operating
+          units. Confirm the authority and current submission requirements for your plot with{' '}
+          <a href="https://riico.rajasthan.gov.in/">RIICO</a> and your architect.
+        </p>
+        <p>
+          Review <a href="/services/industrial-construction-jaipur">factory civil works</a>,{' '}
+          <a href="/services/rcc-structural-construction-jaipur">RCC specifications</a> and{' '}
+          <a href="/services/foundation-excavation-jaipur">foundation scope</a>.
+        </p>
+      </div>
+      <div>
+        <h2>Compare budgets</h2>
+        <p>
+          Separate the shell from loading aprons, equipment plinths and services. For example, a difference of
+          ₹80 per sq ft on a hypothetical 5,000 sq ft floor adds ₹4 lakh. Check if the higher price includes a
+          floor finish or equipment supports that another contractor priced separately.
+        </p>
+        <p>
+          Use the <a href="/tools?tool=concrete">concrete volume calculator</a> for quantities from approved
+          drawings. Request a measured bill for machinery and other specialist items.
+        </p>
+      </div>
+    </div>
+    <div class="duo">
+      <div>
+        <h2>Sitapura site visits</h2>
+        <div class="buttons">
+          <a href="/contact?visit=1&amp;area=Sitapura" class="action">
+            Request a free visit
+          </a>
+          <a class="link" href={SITE_CONFIG.mapsUrl}>
+            Google reviews ↗
+          </a>
+        </div>
+      </div>
+      <div>
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.question}</summary>
+            <p>{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  .duo {
+    border-top: 1px solid var(--line);
+    padding-top: 44px;
+    margin-top: 50px;
+  }
+  p {
+    margin-top: 18px;
+  }
+  p a {
+    text-decoration: underline;
+    color: var(--bronze);
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.45;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+</style>

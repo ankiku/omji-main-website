@@ -26,3 +26,7 @@ pnpm-debug.log*
 # Database and Uploads (Keep these untracked so Hostinger doesn't overwrite them)
 data/
 public/uploads/
+
+.qa/
+test-results/
+playwright-report/

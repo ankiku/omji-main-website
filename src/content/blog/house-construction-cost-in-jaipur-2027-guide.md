@@ -12,24 +12,36 @@ Planning to build a home in Jaipur — whether in Mansarovar, Vaishali Nagar, Ja
 
 Because material rates, soil conditions, and architectural specifications vary significantly across plots, quoting a single flat number is misleading. Instead, this guide breaks down how residential construction budgets are structured in Jaipur heading into **2027**, what drives costs up or down, and how to verify every rupee before signing a contract.
 
-> **Rate Note (Updated December 2026):** The indicative ranges below reflect typical residential contractor and material market benchmarks in Jaipur at the end of 2026 for 2027 planning. Always confirm live supplier rates for cement, steel, sand, and finishes through a written Bill of Quantities (BOQ) for your exact plot.
+## Cost per square foot for 2027 planning
 
-## Typical Cost Categories in Jaipur (Indicative Planning Ranges)
+These examples use advertised Jaipur packages checked in December 2026. The amounts are planning references. They do not predict 2027 rates or represent offers from OMJI. Package names and inclusions vary. Check the written specification, taxes and validity date before comparing.
 
-Most residential builds in Jaipur fall into one of two contract models: **Grey Structure (RCC + Masonry)** or **Turnkey Construction (Foundation to Handover)**.
+| Scope | Published examples per sq ft | Items to confirm |
+| --- | --- | --- |
+| Structural work with materials | ₹1,199–₹1,299 | Promotional versus regular pricing, footings, masonry, slab and plaster |
+| Standard turnkey | ₹1,949–₹2,149 | Tile and sanitary allowances, wiring, doors, paint |
+| Higher finish specifications | ₹2,390–₹2,690 | Window systems, fittings, facade and finish upgrades |
+| Custom home | From ₹2,800 in one example | Plot eligibility, joinery, landscaping and design charges |
 
-| Build Scope | Indicative Planning Range (₹ / sq ft) | Typical Inclusions |
-| :--- | :--- | :--- |
-| **Grey Structure (Material + Labour)** | Indicative mid-range depending on structural steel & concrete grade | Excavation, PCC, footings, plinth, RCC columns/beams/slabs, brickwork, and basic plastering |
-| **Standard Turnkey Home** | Entry turnkey specification | Structural shell plus standard vitrified tiles, concealed electrical/plumbing, flush doors, putty & emulsion |
-| **Premium Turnkey Home** | Mid-to-high turnkey specification | Upgraded structural steel/concrete specs, branded sanitaryware, UPVC/aluminium windows, waterproofing & designer elevation |
-| **Luxury Custom Residence** | Custom specification (BOQ-driven) | Imported/natural stone cladding, architectural louvers, home automation conduits, custom joinery & landscape work |
+Sources include [Anuda’s structural package](https://anudaconstruction.com/), [Single Stop’s Jaipur villa packages](https://singlestop.co.in/pricing/) and [Aayush Build Home’s residential pricing](https://aayushbuildhome.com/residential-construction-jaipur/). A lower endpoint may depend on an offer. Ask for a fresh written price.
 
-You can test your own built-up area, number of floors, and custom per-square-foot rate in our [Free House Construction Cost Calculator](/tools?tool=cost).
+## What would a 100, 150 or 200 Gaj house cost in Jaipur?
+
+One Gaj of plot area here means one square yard, or nine square feet. These examples assume **70% coverage on two equal floors** purely to show the calculation. An architect must check permitted coverage for your plot. The table compares two sample rates and excludes land, taxes, permission fees, external utilities and furniture.
+
+| Plot | Total built-up | At ₹1,949 per sq ft | At ₹2,390 per sq ft |
+| --- | --- | --- | --- |
+| 100 Gaj (900 sq ft) | 1,260 sq ft | ₹24.56 lakh | ₹30.11 lakh |
+| 150 Gaj (1,350 sq ft) | 1,890 sq ft | ₹36.84 lakh | ₹45.17 lakh |
+| 200 Gaj (1,800 sq ft) | 2,520 sq ft | ₹49.11 lakh | ₹60.23 lakh |
+
+For **150 Gaj**, multiply 1,350 by 0.70 to get 945 sq ft on each floor. At ₹1,949 the two floors cost ₹36,83,610. If the upper floor is 200 sq ft smaller, the same rate reduces the estimate by ₹3,89,800. Fixed costs may make the actual saving smaller.
+
+[Edit the total built-up area and rates](/tools?tool=cost) or [check the plot conversion](/tools?tool=area). Ask how staircases, balconies and covered parking are measured. Set the first payment only after comparing the [milestone schedule](/blog/payment-milestones-construction-jaipur) with the detailed scope.
 
 ## Cost Distribution Across Construction Stages
 
-Understanding where your budget goes prevents mid-project cash-flow surprises. In a typical G+1 residential house in Jaipur, expenditure distributes approximately as follows:
+Understanding where your budget goes prevents mid-project cash-flow surprises. For a G+1 planning exercise, compare the following sample allowances with your actual BOQ. Adjust them to total 100% before using a payment schedule.
 
 <svg viewBox="0 0 640 210" width="100%" style="max-width:640px;margin:1.25rem auto;display:block;background:#FCFBF8;border:1px solid rgba(26,23,20,0.12);border-radius:12px;" role="img" aria-label="Typical residential construction budget split diagram">
   <text x="20" y="30" font-size="13" font-weight="700" fill="#1A1714">Indicative Phase-Wise Budget Distribution (Turnkey Residential)</text>

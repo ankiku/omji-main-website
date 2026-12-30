@@ -220,17 +220,17 @@ import '../../styles/global.css';
     </div>
   </div>
 
-  <script define:vars={{ envUser: import.meta.env.PUBLIC_ADMIN_USER || 'admin', envPass: import.meta.env.PUBLIC_ADMIN_PASSWORD || 'omji2025' }}>
+  <script is:inline>
     const form = document.getElementById('loginForm');
     const error = document.getElementById('loginError');
     
-    form?.addEventListener('submit', (e) => {
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const user = document.getElementById('username')?.value;
       const pass = document.getElementById('password')?.value;
       
-      if (user === envUser && pass === envPass) {
-        sessionStorage.setItem('omji_admin_auth', 'true');
+      const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user,pass})}).catch(()=>null)
+      if(res?.ok){
         // Add a small success animation before redirect
         const btn = document.querySelector('button[type="submit"]');
         if (btn) {
@@ -242,7 +242,7 @@ import '../../styles/global.css';
         }, 600);
       } else {
         if(error) {
-          error.style.display = 'block';
+          error.textContent=(await res?.json().catch(()=>null))?.error||'Sign-in unavailable';error.style.display='block';
           // Trigger reflow to restart animation
           error.style.animation = 'none';
           error.offsetHeight; 
@@ -252,10 +252,6 @@ import '../../styles/global.css';
       }
     });
 
-    // Auto-redirect if already logged in
-    if (sessionStorage.getItem('omji_admin_auth') === 'true') {
-      window.location.href = '/admin/dashboard';
-    }
-  </script>
+    </script>
 </body>
 </html>

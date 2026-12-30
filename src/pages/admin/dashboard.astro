@@ -1,9 +1,9 @@
 ---
 export const prerender = false;
 // Admin dashboard page — blocked from crawler indexing
-const initialProjects = [];
-const initialContacts = [];
-const initialBlogs = [];
+const initialProjects: unknown[] = [];
+const initialContacts: unknown[] = [];
+const initialBlogs: unknown[] = [];
 import { getFinances, getMaterials } from '../../lib/data-store.js';
 const initialFinances = getFinances();
 const initialMaterials = getMaterials();
@@ -323,9 +323,6 @@ import '../../styles/global.css';
   window.initialContacts = initialContacts;
   window.initialBlogs = initialBlogs;
   window.envGeminiKey = envGeminiKey;
-  if (sessionStorage.getItem('omji_admin_auth') !== 'true') {
-    window.location.href = '/admin';
-  }
 </script>
 
 <div class="admin-layout">
@@ -1071,11 +1068,6 @@ import '../../styles/global.css';
   let localBlogs = window.initialBlogs;
   let envGeminiKey = window.envGeminiKey;
 
-  // Auth Guard Double Check
-  if (sessionStorage.getItem('omji_admin_auth') !== 'true') {
-    window.location.href = '/admin';
-  }
-
   // Fetch real data from APIs
   async function loadData() {
     try {
@@ -1277,8 +1269,8 @@ import '../../styles/global.css';
   });
 
   // Log Out
-  document.getElementById('logout-btn').addEventListener('click', () => {
-    sessionStorage.removeItem('omji_admin_auth');
+  document.getElementById('logout-btn').addEventListener('click', async () => {
+    await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({logout:true})});
     window.location.href = '/admin';
   });
 

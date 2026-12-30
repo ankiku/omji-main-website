@@ -1,0 +1,384 @@
+---
+import Icon from './Icon.astro'
+---
+
+<section class="hero" id="hero">
+  <picture>
+    <source
+      type="image/avif"
+      srcset="/images/architecture/villa-800.avif 800w, /images/architecture/villa-1280.avif 1280w, /images/architecture/villa-1774.avif 1774w"
+    />
+    <img
+      width="1774"
+      height="887"
+      src="/images/architecture/villa-1774.webp"
+      srcset="/images/architecture/villa-800.webp 800w, /images/architecture/villa-1280.webp 1280w, /images/architecture/villa-1774.webp 1774w"
+      alt="Architectural concept of a Jaipur villa with a sandstone screen at dusk"
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="slide"></div>
+  <div class="wrap scene">
+    <div class="intro">
+      <p class="kicker">Nothing Hidden. Everything Shared.</p>
+      <h1>
+        Trusted <span>Construction</span>{' '}
+        <span class="last">
+          Company in <em>Jaipur</em>
+        </span>
+      </h1>
+      <p class="support">
+        Build your home, commercial property or industrial facility with engineering supervision, daily site
+        photos, transparent reports and live CCTV where available.
+      </p>
+      <div class="buttons">
+        <a class="action" href="#consultation">
+          Get Free Construction Estimate <Icon name="up" size={18} />
+        </a>
+        <a class="ghost" href="/projects">
+          Explore Our Projects <Icon name="arrow" size={18} />
+        </a>
+      </div>
+      <a class="experience" href="#interactive-3d">
+        <Icon name="cube" size={22} /> Experience 3D Construction <Icon name="arrow" size={16} />
+      </a>
+    </div>
+    <div class="rail">
+      <div class="switch">
+        <button aria-label="Previous image">
+          <Icon name="back" />
+        </button>
+        <button aria-label="Next image">
+          <Icon name="arrow" />
+        </button>
+        <span id="current">01</span>
+        <div>
+          <i></i>
+        </div>
+        03
+      </div>
+      <a class="scroll" href="#trust">
+        <Icon name="down" size={18} />
+        Scroll to explore
+      </a>
+      <span class="caption" aria-live="polite">
+        Residential · Design concept
+      </span>
+    </div>
+  </div>
+</section>
+<script>
+  const slides = [
+    ['', 'Residential · Design concept'],
+    ['/images/portfolio/queens-2.webp', 'Queens Square · Jaipur'],
+    ['/images/portfolio/bhavya-3.webp', 'Bhavya Gems · Sitapura'],
+  ]
+  let index = 0
+  const panel = document.querySelector<HTMLElement>('.hero .slide')!
+  document.querySelectorAll<HTMLButtonElement>('.switch button').forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        index = (index + (i === 0 ? 2 : 1)) % 3
+        const [image, caption] = slides[index]
+        if (image) panel.style.backgroundImage = 'url("' + image + '")'
+        panel.style.opacity = image ? '1' : '0'
+        document.querySelector('.caption')!.textContent = caption
+        document.querySelector('#current')!.textContent = '0' + (index + 1)
+        document.querySelector<HTMLElement>('.switch i')!.style.transform = 'translateX(' + 100 * index + '%)'
+      }),
+  )
+</script>
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    background: #1a100b;
+    color: #fffaf1;
+    --gold: #e8c380;
+  }
+  picture,
+  .slide,
+  .hero:after {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+  }
+  picture img {
+    width: 100%;
+    height: 100%;
+    object-position: 65% center;
+  }
+  .slide {
+    opacity: 0;
+    background: center/cover no-repeat;
+    transition: opacity 0.65s;
+    z-index: -2;
+  }
+  .hero:after {
+    content: '';
+    z-index: -1;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(16, 10, 6, 0.91),
+        rgba(18, 11, 7, 0.68) 31%,
+        rgba(14, 10, 7, 0.39) 52%,
+        #150d0406 78%
+      ),
+      linear-gradient(0deg, #100b07d6, transparent 25%, transparent 75%, #150e0844);
+  }
+  .scene {
+    min-height: max(710px, 100svh);
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--head);
+  }
+  .intro {
+    margin-block: auto;
+    padding: 70px 0 40px;
+  }
+  .kicker {
+    font-size: clamp(11px, 0.9vw, 15px);
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+    color: var(--gold);
+    margin-bottom: 30px;
+  }
+  .kicker:before {
+    width: 48px;
+  }
+  h1 {
+    font-size: clamp(56px, 5.65vw, 102px);
+    line-height: 1.04;
+    font-weight: 400;
+    letter-spacing: -0.047em;
+    max-width: none;
+    text-wrap: initial;
+  }
+  .last {
+    display: block;
+  }
+  em {
+    font-weight: 400;
+  }
+  .support {
+    color: #f3eee6;
+    font-size: clamp(16px, 1.23vw, 20px);
+    max-width: 31em;
+    line-height: 1.7;
+    margin-top: 21px;
+    font-weight: 450;
+  }
+  .buttons {
+    margin-top: 32px;
+    gap: 15px;
+  }
+  .buttons a {
+    min-height: 55px;
+    padding-inline: 24px;
+  }
+  .ghost {
+    border-color: #ffffff95;
+    background: #100a0633;
+  }
+  .ghost:hover {
+    background: white;
+  }
+  .experience {
+    display: inline-flex;
+    gap: 11px;
+    align-items: center;
+    margin-top: 20px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 650;
+    color: #f1d49f;
+  }
+  .experience:hover {
+    color: white;
+  }
+  .rail,
+  .switch,
+  .scroll {
+    display: flex;
+    align-items: center;
+  }
+  .rail {
+    padding: 20px 64px 38px 0;
+    justify-content: space-between;
+    position: relative;
+    gap: 20px;
+  }
+  .switch {
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d4cabc;
+    font-variant-numeric: tabular-nums;
+  }
+  .switch button {
+    border-radius: 50%;
+    border: 1px solid #ffffff77;
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+  }
+  .switch button:hover {
+    background: #ffffff24;
+  }
+  .switch span {
+    margin-left: 12px;
+    color: var(--gold);
+  }
+  .switch div {
+    width: 94px;
+    background: #ffffff4d;
+    height: 2px;
+  }
+  .switch i {
+    display: block;
+    width: 33.333%;
+    height: 100%;
+    background: var(--gold);
+    transition: transform 0.4s;
+  }
+  .scroll,
+  .caption {
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff7ea;
+    text-transform: uppercase;
+    letter-spacing: 0.17em;
+  }
+  .scroll {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 9px;
+    padding: 12px;
+  }
+  .scroll svg {
+    color: var(--gold);
+  }
+  .caption {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  @media (max-width: 980px) {
+    .scroll {
+      display: none;
+    }
+    .hero:after {
+      background:
+        linear-gradient(90deg, #100904e8, #10090488 60%, #10090422),
+        linear-gradient(0deg, #100904cc, transparent 45%);
+    }
+  }
+  @media (max-width: 760px) {
+    .scene {
+      min-height: max(740px, 100svh);
+    }
+    .intro {
+      padding: 105px 0 8px;
+    }
+    .hero:after {
+      background:
+        linear-gradient(0deg, #120b07f5, #120b079c 54%, #120b072e 88%),
+        linear-gradient(90deg, #130b0788, transparent 85%);
+    }
+    picture img {
+      object-position: 92% center;
+    }
+    .kicker {
+      font-size: 10px;
+      letter-spacing: 0.135em;
+      margin-bottom: 22px;
+      gap: 10px;
+    }
+    .kicker:before {
+      width: 24px;
+    }
+    h1 {
+      font-size: clamp(42px, 10vw, 62px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+    h1 span {
+      display: block;
+    }
+    .support {
+      font-size: 15px;
+      line-height: 1.62;
+      min-height: 6.48em;
+      margin-top: 16px;
+    }
+    .buttons {
+      margin-top: 23px;
+      gap: 10px;
+    }
+    .buttons a {
+      font-size: 13px;
+      min-height: 48px;
+      padding: 12px 16px;
+    }
+    .experience {
+      margin-top: 9px;
+      font-size: 13px;
+    }
+    .rail {
+      padding: 12px 0 17px;
+      flex-direction: column-reverse;
+      align-items: start;
+      gap: 10px;
+    }
+    .switch {
+      gap: 8px;
+      font-size: 11px;
+    }
+    .switch div {
+      width: 40px;
+    }
+    .switch span {
+      margin-left: 2px;
+    }
+    .switch button {
+      width: 44px;
+      height: 44px;
+    }
+    .caption {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: #ebdeca;
+    }
+  }
+  @media (max-width: 540px) {
+    .buttons {
+      display: grid;
+    }
+    .buttons a {
+      justify-content: space-between;
+    }
+    .intro {
+      padding-top: 110px;
+    }
+    h1 {
+      font-size: clamp(36px, 10.9vw, 56px);
+    }
+  }
+  @media (max-width: 360px) {
+    .switch div {
+      width: 20px;
+    }
+    .switch span {
+      margin: 0;
+    }
+    .switch {
+      gap: 5px;
+    }
+    .kicker {
+      letter-spacing: 0.08em;
+    }
+  }
+</style>

@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAllPublishedBlogs } from '../../lib/blog-store';
 import { absoluteUrl, SITE_CONFIG } from '../../lib/site-config';
 
-const publishedBlogs = await getAllPublishedBlogs();
+const publishedBlogs = await getAllPublishedBlogs({ bodyFor: null });
 const catCounts: Record<string, number> = { All: publishedBlogs.length };
 for (const p of publishedBlogs) {
   catCounts[p.cat] = (catCounts[p.cat] || 0) + 1;
@@ -18,7 +18,7 @@ const blogListSchema = {
   publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: publishedBlogs.slice(0, 20).map((p, idx) => ({
+    itemListElement: publishedBlogs.map((p, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       url: absoluteUrl(`/blog/${p.slug}`),
@@ -27,17 +27,7 @@ const blogListSchema = {
   },
 };
 
-const categories = [
-  'All',
-  'House Construction',
-  'Construction Cost',
-  'Civil Engineering',
-  'RCC and Foundation',
-  'Construction Materials',
-  'Commercial Construction',
-  'Construction Technology',
-  'Jaipur Real Estate and Construction',
-];
+const categories=Object.keys(catCounts);
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -78,7 +68,7 @@ const breadcrumbs = [
             <button
               type="button"
               class={`filter-btn ${cat === 'All' ? 'active' : ''}`}
-              data-blogfilter={cat}
+              aria-pressed={cat==="All"} data-blogfilter={cat}
             >
               {cat} ({catCounts[cat] || 0})
             </button>
@@ -96,7 +86,7 @@ const breadcrumbs = [
           >
             {post.image ? (
               <div style="position:relative; width:100%; height:210px; overflow:hidden;">
-                <img src={post.image} class="blog-card-img" style="object-fit:cover; width:100%; height:100%; border-radius:0; display:block;" alt={post.title} loading="lazy" />
+                <img width="640" height="420" src={post.image} class="blog-card-img" style="object-fit:cover; width:100%; height:100%; border-radius:0; display:block;" alt={post.title} loading="lazy" />
               </div>
             ) : (
               <div class="blog-card-img" style="font-size: 3rem; display:flex; align-items:center; justify-content:center; height:210px;">{post.emoji || '📰'}</div>
@@ -159,7 +149,7 @@ const breadcrumbs = [
 
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          filterBtns.forEach((b) => b.classList.remove('active'));
+          filterBtns.forEach((b) => {b.classList.remove('active');b.setAttribute('aria-pressed',String(b===btn))});
           btn.classList.add('active');
           activeCat = btn.getAttribute('data-blogfilter') || 'All';
           applyFilters();

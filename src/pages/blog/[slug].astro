@@ -1,12 +1,12 @@
 ---
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAllPublishedBlogs, getPublishedBlogBySlug } from '../../lib/blog-store';
+import { getAllPublishedBlogs } from '../../lib/blog-store';
 import { SITE_CONFIG } from '../../lib/site-config';
 
 const { slug } = Astro.params;
-const post = slug ? await getPublishedBlogBySlug(slug) : undefined;
-const allPosts = await getAllPublishedBlogs();
+const allPosts = await getAllPublishedBlogs({ bodyFor: slug ?? null });
+const post = allPosts.find((entry) => entry.slug === slug);
 
 if (!post) {
   Astro.response.status = 404;
@@ -81,7 +81,7 @@ const breadcrumbs = post
           <div class="article-main">
             {post.image && (
               <div style="position:relative; width:100%; border-radius:var(--radius-lg); margin-bottom:2.2rem; overflow:hidden; border: 1px solid var(--border);">
-                <img src={post.image} alt={post.title} style="width:100%; max-height:430px; object-fit:cover; display:block;" />
+                <img width="1000" height="430" src={post.image} alt={post.title} style="width:100%; max-height:430px; object-fit:cover; display:block;" />
               </div>
             )}
 
@@ -99,6 +99,7 @@ const breadcrumbs = post
             )}
 
             <div class="article-body" set:html={post.content}></div>
+            {post.slug.startsWith('industrial-shed')&&<a class="link" href="/areas/sitapura">Plan a Sitapura site visit ↗</a>}
 
             <!-- Author & Transparency Box -->
             <div class="glass-card" style="margin-top:3rem;padding:1.75rem;display:flex;gap:1.25rem;align-items:flex-start;">
@@ -157,7 +158,7 @@ const breadcrumbs = post
                 <a href={`/blog/${rp.slug}`} class="blog-card">
                   {rp.image && (
                     <div style="width:100%;height:190px;overflow:hidden;">
-                      <img src={rp.image} class="blog-card-img" style="width:100%;height:100%;object-fit:cover;" alt={rp.title} loading="lazy" />
+                      <img width="560" height="320" src={rp.image} class="blog-card-img" style="width:100%;height:100%;object-fit:cover;" alt={rp.title} loading="lazy" />
                     </div>
                   )}
                   <div class="blog-card-body">

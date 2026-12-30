@@ -1,5 +1,5 @@
 ---
-title: "Plot & Building Planning Guide for Jaipur Homeowners"
+title: "JDA building plan approval and plot checks in Jaipur"
 description: "Essential pre-construction checks for residential and commercial plots in Jaipur — setbacks, road level plinth height, utilities, and documentation readiness."
 date: "2026-11-22"
 author: "OMJI Engineering Desk"
@@ -31,3 +31,17 @@ Building setbacks, ground coverage, stilt parking rules, and permitted floor are
 Before mobilization, arrange temporary construction power, water storage, and basic site security/CCTV provisioning so work progresses cleanly without interruptions.
 
 Ready to evaluate your Jaipur plot? [Book a site inspection with OMJI Construction](/contact).
+
+
+## JDA building plan approval process
+
+First establish who handles the plot. Check the allotment or title papers with your architect and confirm the authority before preparing a submission. Municipal and industrial plots may follow a different route.
+
+For a JDA application, start with the [Jaipur Development Authority building plan approval service](https://jdaservice.rajasthan.gov.in/jdamicroportalproject/OnlineServices/BuildingPlanApproval). The authority describes registration or sign-in with SSO, activation of the service and online application tracking. Use the current portal checklist for fees, drawings and supporting documents.
+
+1. Record the plot reference, scheme, road width and intended use. Ask your architect to check discrepancies against the survey.
+2. Agree on a drawing revision for submission. Keep the receipt, application reference and a copy of that revision together.
+3. Track queries through the dashboard. Log any revision and ask whether the changes affect your builder’s quantities.
+4. Compare the final sanctioned plans against the drawings issued to site. Get any differences resolved with the authority and design team before work starts.
+
+A calculator result does not determine permitted coverage or sanction. Confirm the current requirements for the individual plot.
