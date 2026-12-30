@@ -1,0 +1,245 @@
+---
+import { SITE_CONFIG as c } from '../lib/site-config'
+import Icon from './Icon.astro'
+const params = Astro.url.searchParams
+const project = params.get('project')?.slice(0, 110)
+const estimate = params.get('estimate')?.slice(0, 500)
+const visit = params.has('visit')
+const full = Astro.url.pathname === '/contact'
+const Title = full ? 'h1' : 'h2'
+---
+
+<section class="space sand" id="consultation">
+  <div class="wrap duo">
+    <div>
+      {full && (
+        <div class="breadcrumb">
+          <a href="/">Home</a> / Contact
+        </div>
+      )}
+      <div class="kicker">Free consultation &amp; site visit</div>
+      <Title>
+        Tell us about <em>your plot.</em>
+      </Title>
+      <p class="lead">
+        Share your plans with our Jaipur team. We’ll call to discuss the scope and arrange a site visit at a
+        time that works for you.
+      </p>
+      <a class="link" href={'tel:' + c.phone}>
+        <Icon name="phone" />
+        {c.phoneDisplay}
+      </a>
+      <br />
+      <a class="link" href={c.whatsappUrl}>
+        WhatsApp an Engineer <Icon name="up" size={17} />
+      </a>
+      {full && (
+        <div class="office">
+          <h2>Jaipur office</h2>
+          <p>{c.address.full}</p>
+          <p>Monday – Saturday, 9 am – 6 pm IST</p>
+          <a class="link" href={'mailto:' + c.email}>
+            {c.email}
+          </a>
+          <br />
+          <a class="link" href={c.mapsUrl}>
+            View business profile and directions ↗
+          </a>
+        </div>
+      )}
+    </div>
+    <form id="enquiry" method="post" action="/api/contacts" data-clarity-mask="true">
+      <label class="trap" aria-hidden="true">
+        Website
+        <input name="website_url" tabindex="-1" autocomplete="off" />
+      </label>
+      <input type="hidden" name="formLoadedAt" />
+      <label class="field">
+        How can we help?
+        <select name="enquiryType">
+          <option>Free Estimate</option>
+          <option selected={visit}>Book Site Visit</option>
+          <option>Engineering Consultation</option>
+        </select>
+      </label>
+      <div class="form-row">
+        <label class="field">
+          Your name
+          <input name="name" autocomplete="name" minlength="2" maxlength="80" required />
+        </label>
+        <label class="field">
+          Phone or WhatsApp
+          <input
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            pattern="[+0-9 ]{10,20}"
+            placeholder="+91 98765 43210"
+            required
+          />
+        </label>
+        <label class="field">
+          Plot location
+          <input
+            name="area"
+            value={params.get('area')?.slice(0, 120)}
+            autocomplete="address-level3"
+            placeholder="Locality in Jaipur"
+            minlength="2"
+            maxlength="120"
+            required
+          />
+        </label>
+        <label class="field">
+          Project type
+          <select name="service" required>
+            <option value="">Choose a service</option>
+            {['Residential', 'Commercial', 'Industrial', 'RCC & foundation', 'Renovation', 'Other'].map(
+              (s) => (
+                <option>{s}</option>
+              ),
+            )}
+          </select>
+        </label>
+      </div>
+      <details open={!!project || !!estimate}>
+        <summary>Additional details (optional)</summary>
+        <label class="field">
+          Email
+          <input name="email" type="email" autocomplete="email" maxlength="120" />
+        </label>
+        <div class="form-row">
+          {[
+            ['plotSize', 'Plot or built-up area'],
+            ['floors', 'Floors'],
+            ['budget', 'Budget range'],
+            ['timeline', 'Preferred start'],
+          ].map(([k, v]) => (
+            <label class="field">
+              {v}
+              <input name={k} maxlength="60" />
+            </label>
+          ))}
+        </div>
+        <label class="field">
+          Questions or project details
+          <textarea
+            name="message"
+            rows="4"
+            maxlength="1500"
+          >{project?'I’m interested in a project like '+project+'.':estimate}</textarea>
+        </label>
+      </details>
+      <p class="note">We use these details to respond to your enquiry.</p>
+      <button class="action" type="submit">
+        Send enquiry <Icon name="arrow" />
+      </button>
+      <p role="status" aria-live="polite">
+        {params.has('received') ? 'Thank you. Your enquiry has been received.' : ''}
+      </p>
+    </form>
+  </div>
+  {full && (
+    <div class="wrap">
+      <iframe
+        title="OMJI Construction office location in Jaipur"
+        src="https://maps.google.com/maps?q=OMJI+Construction,+Vaid+ji+ka+chouraha,+282,+Pratap+Nagar+Vistar,+Murlipura,+Jaipur,+Rajasthan&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+        loading="lazy"
+        width="100%"
+        height="320"
+      ></iframe>
+    </div>
+  )}
+</section>
+<style>
+  .trap {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  details {
+    padding-top: 0;
+  }
+  summary {
+    font-size: 14px;
+  }
+  summary + .field {
+    margin-top: 18px;
+  }
+  .note {
+    font-size: 13px;
+    margin-block: 18px;
+  }
+  .office {
+    margin-top: 40px;
+  }
+  .office h2 {
+    font-size: 30px;
+    margin-bottom: 14px;
+  }
+  iframe {
+    border: 0;
+    margin-top: 60px;
+  }
+  [role='status'] {
+    font-weight: 700;
+    margin-top: 14px;
+  }
+  button:disabled {
+    opacity: 0.65;
+  }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#enquiry')!
+  const time = form.querySelector<HTMLInputElement>('[name=formLoadedAt]')!
+  const phone = form.querySelector<HTMLInputElement>('[name=phone]')!
+  const status = form.querySelector<HTMLElement>('[role=status]')!
+  const submit = form.querySelector('button')!
+  time.value = String(Date.now())
+  phone.oninput = () =>
+    phone.setCustomValidity(
+      /^\+?\d{10,15}$/.test(phone.value.replace(/\s/g, ''))
+        ? ''
+        : 'Enter 10 to 15 digits, including any country code.',
+    )
+  form.addEventListener(
+    'invalid',
+    (e) => {
+      const detail = (e.target as Element).closest('details')
+      if (detail) detail.open = true
+    },
+    true,
+  )
+  form.onsubmit = async (e) => {
+    e.preventDefault()
+    if (submit.disabled) return
+    submit.disabled = true
+    status.textContent = 'Sending your enquiry…'
+    const data = Object.fromEntries(new FormData(form))
+    try {
+      const res = await fetch('/api/contacts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+      const result = await res.json()
+      if (!res.ok || !result.success) {
+        status.textContent = result.error || 'Please check your details and try again.'
+        return
+      }
+      status.textContent = 'Thank you. Your enquiry has been received. Our Jaipur team will call you.'
+      window.omjiTrack?.('lead_submit', { enquiryType: data.enquiryType, service: data.service })
+      if (data.enquiryType === 'Book Site Visit') window.omjiTrack?.('site_visit_request')
+      form.reset()
+      form.querySelector('textarea')!.value = ''
+      time.value = String(Date.now())
+    } catch {
+      status.textContent = 'We could not confirm your enquiry. Please try again or call us.'
+    } finally {
+      submit.disabled = false
+    }
+  }
+</script>

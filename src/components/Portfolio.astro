@@ -1,0 +1,189 @@
+---
+import { type ProjectCaseStudy, photoInfo } from '../lib/projects-store'
+import Icon from './Icon.astro'
+interface Props {
+  items: ProjectCaseStudy[]
+  filters?: boolean
+  detail?: boolean
+}
+const { items, filters, detail } = Astro.props
+const categories = [...new Set(items.map((p) => p.category))]
+---
+
+<div class="portfolio">
+  {filters && (
+    <div class="filters" aria-label="Filter projects">
+      {['All', ...categories].map((cat, i) => (
+        <button data-filter={cat} aria-pressed={i === 0}>
+          {cat}
+        </button>
+      ))}
+    </div>
+  )}
+  <div class:list={['project-list', { detail }]}>
+    {items.map((p) => (
+      <article class="work" data-category={p.category}>
+        {p.images.length > 0 && (
+          <div class="pictures">
+            {p.images.slice(0, detail ? undefined : 1).map((src, i) => {
+              const file = photoInfo(src)
+              return (
+                <button
+                  class="photo"
+                  data-start={i}
+                  data-pictures={JSON.stringify(detail ? undefined : p.images)}
+                  data-title={p.title}
+                  aria-label={'Expand gallery for ' + p.title + ', view ' + (i + 1)}
+                >
+                  <picture>
+                    {file && (
+                      <source
+                        type="image/avif"
+                        srcset={src.replace('.webp', '-sm.avif')}
+                        media={
+                          detail
+                            ? '(max-width: 600px)'
+                            : '(max-width: 600px), (min-width: 761px) and (max-resolution: 1.35dppx)'
+                        }
+                      />
+                    )}
+                    <img
+                      src={src}
+                      srcset={
+                        file && file.width > 680
+                          ? src.replace('.webp', '-sm.webp') +
+                            ' ' +
+                            Math.min(680, file.width) +
+                            'w, ' +
+                            src +
+                            ' ' +
+                            Math.max(681, file.width) +
+                            'w'
+                          : undefined
+                      }
+                      sizes={
+                        detail
+                          ? '(max-width: 760px) 92vw, 44vw'
+                          : '(max-width: 760px) 92vw, (max-width: 1040px) 43vw, 30vw'
+                      }
+                      width={file?.width || 800}
+                      height={file?.height || 600}
+                      alt={
+                        p.title +
+                        ' · ' +
+                        p.location +
+                        ' · ' +
+                        (src.includes('shyam-0') ? 'design elevation' : 'project view ' + (i + 1))
+                      }
+                      decoding="async"
+                      fetchpriority={detail && i === 0 ? 'high' : 'low'}
+                      loading={detail && i === 0 ? 'eager' : 'lazy'}
+                    />
+                  </picture>
+                  <span>
+                    <Icon name="expand" size={17} />
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        )}
+        {!detail && (
+          <div class="work-info">
+            <div class="kicker">
+              {p.category} · {p.location.split(',')[0]}
+            </div>
+            <h3>
+              <a href={'/projects/' + p.slug}>
+                {p.title}
+                <Icon name="up" size={22} />
+              </a>
+            </h3>
+            {filters && (
+              <p>
+                {p.overview
+                  .split(/(?<=[a-z0-9])\.\s/)[0]
+                  .replace(/\.$/, '')
+                  .slice(0, 165)}
+                {p.overview && '.'}
+              </p>
+            )}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+  <dialog class="lightbox" aria-label="Fullscreen gallery">
+    <div>
+      <button class="exit" aria-label="Close gallery">
+        <Icon name="close" />
+      </button>
+      <button class="prev" aria-label="Previous photograph">
+        <Icon name="back" />
+      </button>
+      <img alt="" />
+      <button class="next" aria-label="Next photograph">
+        <Icon name="arrow" />
+      </button>
+      <p aria-live="polite"></p>
+    </div>
+  </dialog>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.portfolio').forEach((root) => {
+    const dialog = root.querySelector('dialog')!
+    const image = dialog.querySelector('img')!
+    let photos: string[] = [],
+      index = 0,
+      title = ''
+    function show(offset: number) {
+      index = (index + offset + photos.length) % photos.length
+      image.src = photos[index]
+      image.alt = title + ' view ' + (index + 1)
+      dialog.querySelector('p')!.textContent = title + '   ·   ' + (index + 1) + ' / ' + photos.length
+    }
+    root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          root
+            .querySelectorAll('[data-filter]')
+            .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)))
+          root
+            .querySelectorAll<HTMLElement>('[data-category]')
+            .forEach(
+              (el) =>
+                (el.hidden = btn.dataset.filter !== 'All' && btn.dataset.filter !== el.dataset.category),
+            )
+        }),
+    )
+    root.querySelectorAll<HTMLButtonElement>('.photo').forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          photos = btn.dataset.pictures
+            ? JSON.parse(btn.dataset.pictures)
+            : Array.from(btn.parentElement!.querySelectorAll('img'), (i) => i.src)
+          index = Number(btn.dataset.start)
+          title = btn.dataset.title!
+          dialog
+            .querySelectorAll<HTMLButtonElement>('.prev,.next')
+            .forEach((b) => (b.hidden = photos.length < 2))
+          show(0)
+          dialog.showModal()
+          window.omjiTrack?.('project_gallery', { project: title })
+        }),
+    )
+    dialog.querySelector<HTMLButtonElement>('.exit')!.onclick = () => dialog.close()
+    dialog.querySelector<HTMLButtonElement>('.next')!.onclick = () => show(1)
+    dialog.querySelector<HTMLButtonElement>('.prev')!.onclick = () => show(-1)
+    dialog.onkeydown = (e) => {
+      if (e.key === 'ArrowLeft') show(-1)
+      if (e.key === 'ArrowRight') show(1)
+    }
+    let x = 0
+    dialog.ontouchstart = (e) => (x = e.touches[0].clientX)
+    dialog.ontouchend = (e) => {
+      const delta = x - e.changedTouches[0].clientX
+      if (Math.abs(delta) > 50) show(Math.sign(delta))
+    }
+  })
+</script>

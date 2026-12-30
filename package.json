@@ -10,13 +10,37 @@
     "start": "node ./dist/server/entry.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint src tests",
+    "test:browser": "node tests/browser.mjs && node tests/journey.mjs",
+    "test:performance": "node tests/performance.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.2.0",
     "@astrojs/node": "^11.0.2",
     "@astrojs/sitemap": "^3.7.3",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/newsreader": "^5.3.1",
     "astro": "^7.0.4",
     "googleapis": "^173.0.0",
+    "pdf-lib": "^1.17.1",
     "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "lighthouse": "^13.9.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0"
   }
 }

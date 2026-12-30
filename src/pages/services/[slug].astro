@@ -1,7 +1,7 @@
 ---
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
+
 import { SERVICES_DATA, getServiceBySlug } from '../../lib/services-data';
 import { SITE_CONFIG } from '../../lib/site-config';
 
@@ -9,12 +9,8 @@ const { slug } = Astro.params;
 const service = slug ? getServiceBySlug(slug) : undefined;
 
 if (!service) {
-  return Astro.redirect('/services', 302);
+  return Astro.rewrite('/404');
 }
-
-const staticImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/*.{jpeg,jpg,png,gif}');
-const imageLoader = staticImages[`../../assets/images/${service.imageKey}.png`];
-const resolvedImage = imageLoader ? (await imageLoader()).default : null;
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -60,16 +56,7 @@ const otherServices = SERVICES_DATA.filter((s) => s.slug !== service.slug).slice
       <div class="svc-detail-grid">
         <div class="reveal-left">
           <div class="phase-visual phase-visual--img arch-frame" style="aspect-ratio:4/3;">
-            {resolvedImage && (
-              <Image
-                src={resolvedImage}
-                alt={`${service.title} — OMJI Construction Jaipur`}
-                class="phase-visual-img active"
-                loading="eager"
-                width={720}
-                height={540}
-              />
-            )}
+            <img src={'/images/webp/'+service.imageKey+'.webp'} alt={service.shortTitle+' construction stage illustration'} class="phase-visual-img" width="720" height="540"/>
             <div class="phase-visual-overlay"></div>
           </div>
         </div>
@@ -80,6 +67,7 @@ const otherServices = SERVICES_DATA.filter((s) => s.slug !== service.slug).slice
           <div style="padding:14px 18px;background:var(--bronze-pale);border:1px solid var(--border-bronze);border-radius:var(--radius-sm);font-size:0.86rem;color:var(--text-primary);margin-bottom:1.5rem;">
             <strong>Ideal For:</strong> {service.idealFor}
           </div>
+          {service.slug.startsWith('industrial')&&<a href="/areas/sitapura" class="link">Factory projects in Sitapura ↗</a>}
           <div class="label" style="margin-bottom:0.8rem;">Key Deliverables</div>
           <ul class="svc-deliverables">
             {service.deliverables.map((item) => (
@@ -150,7 +138,7 @@ const otherServices = SERVICES_DATA.filter((s) => s.slug !== service.slug).slice
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;">
         {otherServices.map((s) => (
           <a href={`/services/${s.slug}`} class="glass-card" style="padding:24px;display:block;">
-            <div style="font-size:1.6rem;margin-bottom:0.6rem;">{s.icon}</div>
+            <div style="font-size:1.6rem;margin-bottom:0.6rem;">{s.num}</div>
             <h3 class="heading-sm" style="margin-bottom:0.5rem;">{s.title}</h3>
             <p class="body-sm" style="color:var(--text-secondary);margin-bottom:1rem;">{s.summary}</p>
             <span style="color:var(--gold);font-weight:600;font-size:0.85rem;">View Service Details →</span>

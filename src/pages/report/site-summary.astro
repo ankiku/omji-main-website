@@ -2,15 +2,15 @@
 export const prerender = false;
 import { getFinances, getMaterials } from '../../lib/data-store.js';
 
-const finances = getFinances();
-const materials = getMaterials();
+const finances:Record<string,string>[] = getFinances();
+const materials:Record<string,string>[] = getMaterials();
 
 let totalPocket = 0;
 let totalPaid = 0;
 let totalRec = 0;
 
 finances.forEach(f => {
-  const amt = parseFloat(f.amount || 0);
+  const amt = parseFloat(f.amount || '0');
   if(f.type === 'out_of_pocket') totalPocket += amt;
   if(f.type === 'paid_out') totalPaid += amt;
   if(f.type === 'received') totalRec += amt;
@@ -18,16 +18,16 @@ finances.forEach(f => {
 
 let pending = (totalPaid + totalPocket) - totalRec;
 
-let matStats = {};
+const matStats:Record<string,{qty:number,amt:number}> = {};
 materials.forEach(m => {
   let name = m.name || 'Unknown';
-  let qty = parseFloat(m.quantity || 0);
+  let qty = parseFloat(m.quantity || '0');
   let u = m.unit || '';
   let key = `${name} (${u})`;
   
   if(!matStats[key]) matStats[key] = { qty:0, amt:0 };
   matStats[key].qty += qty;
-  matStats[key].amt += parseFloat(m.amount || 0);
+  matStats[key].amt += parseFloat(m.amount || '0');
 });
 ---
 <!DOCTYPE html>
@@ -126,12 +126,12 @@ materials.forEach(m => {
         {finances.length === 0 ? (
           <tr><td colspan="4" style="text-align:center;">No transactions found</td></tr>
         ) : (
-          finances.sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,20).map(f => (
+          finances.sort((a,b) => Date.parse(b.date) - Date.parse(a.date)).slice(0,20).map(f => (
             <tr>
               <td>{new Date(f.date).toLocaleDateString()}</td>
               <td style="text-transform: capitalize;">{f.type.replace('_', ' ')}</td>
               <td>{f.description}</td>
-              <td>₹{parseFloat(f.amount||0).toLocaleString()}</td>
+              <td>₹{parseFloat(f.amount||'0').toLocaleString()}</td>
             </tr>
           ))
         )}

@@ -1,254 +1,30 @@
 ---
-export const prerender = false;
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { getProjects } from '../lib/data-store.js';
-import { getAllProjectsUnified } from '../lib/projects-store';
-import { SITE_CONFIG } from '../lib/site-config';
-
-const categories = ['All', 'Residential', 'Commercial', 'Industrial', 'Interior', 'Renovation', 'Institutional'];
-
-const savedProjects = getProjects();
-const allUnified = getAllProjectsUnified();
-
-const breadcrumbs = [
-  { name: 'Home', url: '/' },
-  { name: 'Projects', url: '/projects' },
-];
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Portfolio from '../components/Portfolio.astro'
+import { getAllProjectsUnified } from '../lib/projects-store'
+const items = getAllProjectsUnified()
 ---
+
 <BaseLayout
-  title="Construction Projects & Case Studies in Jaipur — OMJI Construction"
-  description="Explore OMJI Construction's verified Jaipur case studies and uploaded site builds — including Bhavya Gems & Jewels (Sitapura) and Shyam Nagar Project (Jaipur)."
-  canonicalPath="/projects"
-  breadcrumbs={breadcrumbs}
+  title="Construction Projects in Jaipur | OMJI Portfolio"
+  description="Explore OMJI’s Jaipur portfolio, from Shyam Nagar homes to the Sitapura industrial site. Compare site photography, design views and construction stages."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Projects', url: '/projects' },
+  ]}
 >
-  <style>
-    .project-card { cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; position: relative; display: flex; flex-direction: column; }
-    .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-    .project-card-image { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-md) var(--radius-md) 0 0; }
-    .project-card-placeholder { width: 100%; height: 220px; background: var(--bg-elevated); display: flex; align-items: center; justify-content: center; font-size: 3rem; border-radius: var(--radius-md) var(--radius-md) 0 0; }
-
-    .modal-overlay {
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.85); z-index: 9999;
-      display: none; align-items: center; justify-content: center;
-      padding: 2rem; backdrop-filter: blur(8px);
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .modal-overlay.open { display: flex; opacity: 1; }
-    .modal-content {
-      background: var(--bg-card); width: 95%; max-width: 1200px;
-      max-height: 90vh; border-radius: var(--radius-lg);
-      display: flex; flex-direction: column; overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4); border: 1px solid var(--border-ornament);
-    }
-    .modal-header {
-      padding: 1.5rem 2rem; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .modal-title { font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-primary); font-weight: 700; margin: 0; }
-    .modal-close {
-      background: rgba(0,0,0,0.05); border: none; width: 36px; height: 36px;
-      border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: var(--text-primary);
-      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
-    }
-    .modal-close:hover { background: rgba(220,60,60,0.1); color: #c44; }
-    .modal-body { padding: 2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem; }
-
-    .gallery-grid { column-count: 3; column-gap: 1.5rem; }
-    .gallery-img { width: 100%; margin-bottom: 1.5rem; display: block; break-inside: avoid; border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: pointer; transition: transform 0.2s; }
-    .gallery-img:hover { transform: scale(1.02); }
-    @media (max-width: 768px) { .gallery-grid { column-count: 2; } }
-    @media (max-width: 480px) { .gallery-grid { column-count: 1; } }
-    .modal-meta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem; }
-    .modal-meta-tag { background: var(--bg-elevated); padding: 6px 12px; border-radius: var(--radius-full); font-size: 0.85rem; color: var(--text-secondary); border: 1px solid var(--border); font-weight: 500; }
-
-    .lightbox-overlay {
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.95); z-index: 10000;
-      display: none; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .lightbox-overlay.open { display: flex; opacity: 1; }
-    .lightbox-img { max-width: 90%; max-height: 90vh; object-fit: contain; border-radius: 4px; }
-    .lightbox-close {
-      position: absolute; top: 20px; right: 30px; background: none; border: none;
-      color: white; font-size: 2.5rem; cursor: pointer; padding: 10px; line-height: 1;
-    }
-    .lightbox-nav {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.3); color: white;
-      font-size: 2rem; padding: 1rem; cursor: pointer; border-radius: 50%;
-      transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-    }
-    .lightbox-nav:hover { background: rgba(0,0,0,0.9); border-color: var(--gold); color: var(--gold); transform: translateY(-50%) scale(1.1); }
-    .lightbox-prev { left: 20px; }
-    .lightbox-next { right: 20px; }
-  </style>
-
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:var(--bronze)">Projects</span></div>
-      <div class="section-tag">Verified Portfolio</div>
-      <h1 class="page-hero-title">Projects &amp; Case Studies in <span class="gold-text">Jaipur</span></h1>
-      <p class="page-hero-sub">Explore verified OMJI Construction builds across Jaipur — documented with site photography, engineering stages, and transparent client reporting.</p>
+  <div class="wrap space">
+    <div class="breadcrumb">
+      <a href="/">Home</a> / Projects
     </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="filter-bar reveal" id="filterBar">
-        {categories.map((cat) => (
-          <button type="button" class={`filter-btn ${cat === 'All' ? 'active' : ''}`} data-filter={cat}>{cat}</button>
-        ))}
-      </div>
-
-      <div class="projects-grid" id="projectsGrid">
-        {allUnified.map((p) => {
-          const mainImg = p.images && p.images.length > 0 ? p.images[0] : null;
-          return (
-            <div class="project-card reveal visible antique-gold-border" data-cat={p.category} style="background:var(--bg-elevated);border-radius:var(--radius-lg);overflow:hidden;">
-              <div onclick={p.isUploaded ? `openModal(${p.id})` : `window.location.href='/projects/${p.slug}'`}>
-                {mainImg
-                  ? <img src={mainImg} class="project-card-image" alt={p.title} loading="lazy" />
-                  : <div class="project-card-placeholder">🏗️</div>}
-              </div>
-              <div class="project-card-body" style="padding:1.4rem;display:flex;flex-direction:column;flex:1;">
-                <div class="project-card-type" style="text-transform:uppercase;font-size:0.72rem;color:var(--gold);letter-spacing:0.1em;margin-bottom:4px;font-weight:700;">{p.category} · {p.location}</div>
-                <h2 class="project-card-name" style="font-family:var(--font-heading);font-size:1.18rem;font-weight:700;margin-bottom:8px;">
-                  <a href={`/projects/${p.slug}`}>{p.title}</a>
-                </h2>
-                <p style="font-size:0.84rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px;flex:1;">{p.overview.slice(0, 125)}...</p>
-                <div class="project-card-meta" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                  {p.area && <span class="project-meta-tag" style="font-size:0.76rem;background:var(--bg);padding:4px 8px;border-radius:4px;border:1px solid var(--border);">📐 {p.area}</span>}
-                  {p.year && <span class="project-meta-tag" style="font-size:0.76rem;background:var(--bg);padding:4px 8px;border-radius:4px;border:1px solid var(--border);">📅 {p.year}</span>}
-                </div>
-                <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
-                  <a href={`/projects/${p.slug}`} class="btn btn-primary btn-sm">View Case Study →</a>
-                  {p.isUploaded && (
-                    <button type="button" class="btn btn-outline btn-sm" onclick={`openModal(${p.id})`}>Quick Gallery</button>
-                  )}
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <!-- Quick Gallery Modal for Uploaded Projects -->
-  <div class="modal-overlay" id="projectModal">
-    <div class="modal-content antique-gold-border">
-      <div class="modal-header">
-        <h3 class="modal-title" id="modalTitle">Project Title</h3>
-        <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-meta" id="modalMeta"></div>
-        <div id="modalDesc" style="color:var(--text-secondary); font-size:0.95rem; line-height:1.6;"></div>
-        <div class="gallery-grid" id="modalGallery"></div>
-      </div>
-    </div>
+    <h1>Our work in Jaipur</h1>
+    <p class="lead">
+      Explore site photographs and architectural views. Open a project to see its scope and available records.
+    </p>
+    <h2 class="kicker">Project portfolio</h2>
+    <Portfolio items={items} filters />
+    <a class="action" href="/contact?visit=1">
+      Request a site visit
+    </a>
   </div>
-
-  <div class="lightbox-overlay" id="lightboxOverlay">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">✕</button>
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">❮</button>
-    <img src="" class="lightbox-img" id="lightboxImg" alt="Project detail" />
-    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">❯</button>
-  </div>
-
-  <section class="cta-section">
-    <div class="container">
-      <div class="reveal" style="position:relative;z-index:2;">
-        <h2 class="display-md" style="margin-bottom:1rem;">Ready to Plan Your <span class="gold-text">Jaipur Build?</span></h2>
-        <p class="body-lg" style="max-width:480px;margin:0 auto 2rem;">Get a transparent scope discussion, free site visit, or indicative cost estimate.</p>
-        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-          <a href="/contact" class="btn btn-primary btn-lg">Book Free Site Visit</a>
-          <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">WhatsApp Us</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script is:inline define:vars={{ savedProjects }}>
-    const filterBtns = document.querySelectorAll('#filterBar .filter-btn');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.getAttribute('data-filter');
-        const cards = document.querySelectorAll('#projectsGrid .project-card');
-        cards.forEach(card => {
-          card.style.display = (filter === 'All' || card.getAttribute('data-cat').toLowerCase() === filter.toLowerCase()) ? '' : 'none';
-        });
-      });
-    });
-
-    const modal = document.getElementById('projectModal');
-    const modalClose = document.getElementById('modalClose');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalMeta = document.getElementById('modalMeta');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalGallery = document.getElementById('modalGallery');
-
-    const lightboxOverlay = document.getElementById('lightboxOverlay');
-    const lightboxImg = document.getElementById('lightboxImg');
-    let currentGalleryPhotos = [];
-    let currentPhotoIndex = 0;
-
-    window.openLightbox = function(index) {
-      currentPhotoIndex = index;
-      lightboxImg.src = currentGalleryPhotos[index];
-      lightboxOverlay.classList.add('open');
-    };
-
-    function closeLightbox() { lightboxOverlay.classList.remove('open'); }
-    function showPrev() {
-      if (currentGalleryPhotos.length === 0) return;
-      currentPhotoIndex = (currentPhotoIndex - 1 + currentGalleryPhotos.length) % currentGalleryPhotos.length;
-      lightboxImg.src = currentGalleryPhotos[currentPhotoIndex];
-    }
-    function showNext() {
-      if (currentGalleryPhotos.length === 0) return;
-      currentPhotoIndex = (currentPhotoIndex + 1) % currentGalleryPhotos.length;
-      lightboxImg.src = currentGalleryPhotos[currentPhotoIndex];
-    }
-
-    document.getElementById('lightboxClose')?.addEventListener('click', closeLightbox);
-    document.getElementById('lightboxPrev')?.addEventListener('click', showPrev);
-    document.getElementById('lightboxNext')?.addEventListener('click', showNext);
-    lightboxOverlay?.addEventListener('click', (e) => { if (e.target === lightboxOverlay) closeLightbox(); });
-
-    document.addEventListener('keydown', (e) => {
-      if (!lightboxOverlay?.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showPrev();
-      if (e.key === 'ArrowRight') showNext();
-    });
-
-    window.openModal = function(id) {
-      const p = savedProjects.find(x => x.id === id);
-      if (!p) return;
-      modalTitle.textContent = p.title;
-      let metaHtml = `<span class="modal-meta-tag">${p.category}</span>`;
-      if (p.area) metaHtml += `<span class="modal-meta-tag">📐 Area: ${p.area}</span>`;
-      if (p.year) metaHtml += `<span class="modal-meta-tag">📅 Year: ${p.year}</span>`;
-      modalMeta.innerHTML = metaHtml;
-      modalDesc.textContent = p.description || 'Executed by OMJI Construction in Jaipur.';
-      const photos = p.images || [];
-      if (photos.length > 0) {
-        currentGalleryPhotos = photos;
-        modalGallery.innerHTML = photos.map((src, idx) => `<div style="break-inside: avoid; margin-bottom: 1.5rem;"><img src="${src}" class="gallery-img" style="margin-bottom:0;" loading="lazy" onclick="openLightbox(${idx})" /></div>`).join('');
-      } else {
-        currentGalleryPhotos = [];
-        modalGallery.innerHTML = `<div style="padding:2rem;text-align:center;color:var(--text-muted);background:var(--bg-elevated);border-radius:8px;border:1px dashed var(--border);grid-column:1/-1;">No photos uploaded for this project yet.</div>`;
-      }
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    };
-
-    modalClose?.addEventListener('click', () => { modal.classList.remove('open'); document.body.style.overflow = ''; });
-    modal?.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.remove('open'); document.body.style.overflow = ''; } });
-  </script>
 </BaseLayout>

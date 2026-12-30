@@ -53,7 +53,7 @@ export const SITE_CONFIG = {
     'Ajmer Road',
     'Nirman Nagar',
     'Bani Park',
-    'Shyam Nagar',
+    'Shyam Nagar', 'Kalwar Road', 'Bagru', 'RIICO industrial areas',
   ],
   rajasthanAreas: [
     'Jaipur Rural (Amber, Jobner, Chaksu, Bassi, Shahpura, Kotputli)',

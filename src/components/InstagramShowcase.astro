@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '../lib/site-config';
 
 const items = await fetchAuthorizedInstagramMedia();
 ---
-<section class="section section-alt ig-section" id="instagram-portfolio">
+{items.length>0 && <section class="section section-alt ig-section" id="instagram-portfolio">
   <div class="container">
     <div class="ig-header reveal">
       <div>
@@ -46,8 +46,8 @@ const items = await fetchAuthorizedInstagramMedia();
           data-ig-type={item.mediaType}
         >
           <div class="ig-media-wrap">
-            <img src={item.imageUrl} alt={`${item.title} — OMJI Construction Instagram`} loading="lazy" />
-            <span class="ig-type-badge">{item.mediaType === 'REEL' ? '▶ Reel' : item.mediaType === 'HIGHLIGHT' ? '★ Highlight' : '📷 Post'}</span>
+            <img width="640" height="480" src={item.imageUrl} alt={`${item.title} — OMJI Construction Instagram`} loading="lazy" />
+            <span class="ig-type-badge">{item.mediaType}</span>
           </div>
           <div class="ig-card-body">
             <div class="ig-card-loc">{item.location || 'Jaipur, Rajasthan'}</div>
@@ -59,7 +59,7 @@ const items = await fetchAuthorizedInstagramMedia();
       ))}
     </div>
   </div>
-</section>
+</section>}
 
 <script is:inline>
   (function () {

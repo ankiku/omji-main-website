@@ -202,7 +202,8 @@ function estimateReadTime(text: string): string {
   return `${mins} min read`;
 }
 
-export async function getAllPublishedBlogs(): Promise<UnifiedBlogPost[]> {
+/** Omit article bodies on listings, or render only the requested article alongside related metadata. */
+export async function getAllPublishedBlogs({ bodyFor }: { bodyFor?: string | null } = {}): Promise<UnifiedBlogPost[]> {
   const postsMap = new Map<string, UnifiedBlogPost>();
 
   // 1. Load static markdown articles from src/content/blog
@@ -211,7 +212,8 @@ export async function getAllPublishedBlogs(): Promise<UnifiedBlogPost[]> {
     for (const entry of mdEntries) {
       const slug = entry.id.replace(/\.md$/, '');
       const rawBody = entry.body || '';
-      const { html, toc } = renderMarkdownWithToc(rawBody);
+      const { html, toc } = bodyFor === undefined || bodyFor === slug
+        ? renderMarkdownWithToc(rawBody) : { html: '', toc: [] };
       const pubDate = entry.data.date instanceof Date
         ? entry.data.date.toISOString()
         : new Date(entry.data.date).toISOString();
@@ -249,8 +251,9 @@ export async function getAllPublishedBlogs(): Promise<UnifiedBlogPost[]> {
       const now = Date.now();
       for (const p of saved) {
         const pubTime = new Date(p.publishDate).getTime();
-        if (p.status === 'published' || (!isNaN(pubTime) && pubTime <= now)) {
-          const { html, toc } = extractTocFromHtml(p.content || '');
+        if (p.status === 'published' || ((!p.status||p.status==='scheduled') && !isNaN(pubTime) && pubTime <= now)) {
+          const { html, toc } = bodyFor === undefined || bodyFor === p.slug
+            ? extractTocFromHtml(p.content || '') : { html: '', toc: [] };
           postsMap.set(p.slug, {
             slug: p.slug,
             title: p.title,
@@ -279,7 +282,7 @@ export async function getAllPublishedBlogs(): Promise<UnifiedBlogPost[]> {
 }
 
 export async function getPublishedBlogBySlug(slug: string): Promise<UnifiedBlogPost | undefined> {
-  const all = await getAllPublishedBlogs();
+  const all = await getAllPublishedBlogs({ bodyFor: slug });
   return all.find((p) => p.slug === slug);
 }
 
