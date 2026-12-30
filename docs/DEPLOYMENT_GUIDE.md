@@ -4,6 +4,8 @@ The changes are local. Production deployment requires the owner’s explicit app
 
 ## Runtime
 
+The renovation branch incorporates the dependency updates from GitHub main at `80ea3ae`. The refreshed lockfile resolves Astro 7.5.5 and @astrojs/node 11.2.3. On Windows, ensure the Microsoft Visual C++ x64 runtime is available to Node. Astro imports the native Satteri binding when it reads its configuration, even when using the unified Markdown processor. If Windows reports a missing native binding, check for the Microsoft runtime before reinstalling dependencies.
+
 Use Node 22.12+ as allowed by the project. Verification used Node 24.19 on Windows. Install with `npm ci` from the lockfile. Keep dev dependencies for build and tests. The Node adapter runs in standalone mode. Start with `npm start` from the repository root after `npm run build`. The legacy `server.mjs` is not the standalone entry. Route traffic through the HTTPS reverse proxy and use the platform-assigned `PORT` and `HOST`. Use `127.0.0.1` for a private local preview.
 
 | Variable | Configuration |

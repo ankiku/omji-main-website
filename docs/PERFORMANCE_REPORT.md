@@ -1,5 +1,7 @@
 # Performance and verification
 
+The six Lighthouse samples below were taken on the renovation build with Astro 7.0.4 and @astrojs/node 11.0.2. The subsequent GitHub integration updated the locked versions to Astro 7.5.5 and @astrojs/node 11.2.3. Repeat the measurements on staging with the release dependencies and the production proxy.
+
 Measured on 30 December 2026 with Lighthouse 13.9.1 and headless Chrome 159 on Windows. The mobile preset uses simulated throttling. Desktop uses the standard desktop configuration. Three independent cold Chrome launches per profile against the production build. All metrics and category scores in the summary are medians. The production website has not been changed.
 
 | Profile | Performance | Accessibility | Best practices | SEO | LCP | CLS | Total blocking time | Transfer |
