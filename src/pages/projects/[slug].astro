@@ -65,6 +65,7 @@ const kind =
     {p.overview && <p class="lead">{p.overview}</p>}
     {p.images.length > 0 && (
       <>
+        {p.slug==='bhavya-gems-and-jewels-sitapura' && <a class="link" href="/transparency">View the Bhavya Gems Site Register showcase ↗</a>}
         <h2>Project gallery</h2>
         <Portfolio items={[p]} detail />
       </>
@@ -108,7 +109,7 @@ const kind =
     {p.stages.length > 0 && (
       <div class="duo">
         <div>
-          <h2>Build sequence</h2>
+          <h2 id="build-sequence">Build sequence</h2>
           {p.stages.map((s) => (
             <details open>
               <summary>{s.stage}</summary>

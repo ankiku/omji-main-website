@@ -11,6 +11,7 @@ const ALLOWED_EVENTS = new Set([
   'site_visit_request',
   'estimate_download',
   'project_gallery',
+  'register_section',
   'model_interaction',
   'calculator_used',
   'instagram_follow_click',

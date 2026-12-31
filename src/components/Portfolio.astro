@@ -99,6 +99,25 @@ const categories = [...new Set(items.map((p) => p.category))]
                 <Icon name="up" size={22} />
               </a>
             </h3>
+            {(p.area || p.status || p.year) && (
+              <div class="project-facts">
+                {p.area && (
+                  <span>
+                    {p.area.replace(
+                      /^([0-9,]+)\s*sq\s*ft$/i,
+                      (_, digits: string) =>
+                        Number(digits.replaceAll(',', '')).toLocaleString('en-IN') + ' sq ft',
+                    )}
+                  </span>
+                )}
+                {p.status ? <strong>{p.status}</strong> : p.year && <span>{p.year}</span>}
+              </div>
+            )}
+            {p.slug === 'bhavya-gems-and-jewels-sitapura' && (
+              <a class="case-register" href="/transparency">
+                Explore the Site Register <Icon name="up" size={15} />
+              </a>
+            )}
             {filters && (
               <p>
                 {p.overview

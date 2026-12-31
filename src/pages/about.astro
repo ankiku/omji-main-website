@@ -23,8 +23,8 @@ const breadcrumbs = [
     <div class="container">
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:var(--bronze)">About</span></div>
       <div class="section-tag">About {SITE_CONFIG.legalName}</div>
-      <h1 class="page-hero-title">Nothing Hidden.<br/><span class="gold-text">Everything Shared.</span></h1>
-      <p class="page-hero-sub">OMJI Construction combines practical civil engineering expertise with real-time digital transparency — serving homeowners, businesses, and industrial clients in Jaipur and across Rajasthan.</p>
+      <h1 class="page-hero-title">Rooted in Jaipur.<br/><span class="gold-text">Built on trust.</span></h1>
+      <p class="page-hero-sub">In Jaipur, a well-built home starts with a promise kept. We pair the care of local craftspeople with engineering supervision and a record you and your architect can follow.</p>
     </div>
   </section>
 
@@ -38,7 +38,7 @@ const breadcrumbs = [
           </div>
         </div>
         <div class="reveal">
-          <div class="section-tag">Who We Are</div>
+          <div class="section-tag">Who we are</div>
           <h2 class="heading-lg" style="margin-bottom:1rem;">Engineering-Driven Construction in <span class="gold-text">Jaipur</span></h2>
           <p class="body-md" style="margin-bottom:1rem;"><strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.legalName}) was built to solve the biggest pain point in Indian construction: uncertainty. Homeowners and business owners often face unclear costs, hidden material substitutions, and irregular site updates.</p>
           <p class="body-md" style="margin-bottom:1rem;">We combine traditional civil contracting discipline — soil-appropriate foundations, RCC framing, brickwork, plastering, and renovation — with modern transparency tools so you never have to guess what is happening on your plot.</p>
@@ -49,6 +49,11 @@ const breadcrumbs = [
           </div>
         </div>
       </div>
+      <dl class="portfolio-numbers">
+        <div><dt>Portfolio records</dt><dd>{liveProjects.length}</dd></div>
+        <div><dt>Project images</dt><dd>{liveProjects.reduce((n,p)=>n+p.images.length,0)}</dd></div>
+        <div><dt>Planning tools</dt><dd>8</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -56,9 +61,9 @@ const breadcrumbs = [
   <section class="section section-alt">
     <div class="container">
       <div class="section-header reveal">
-        <div class="section-tag">Our Core Differentiator</div>
+        <div class="section-tag">The OMJI Site Register</div>
         <h2 class="display-md">How We Deliver <span class="gold-text">Construction Transparency</span></h2>
-        <p class="section-subtitle">Check the work, the materials and the next milestone from wherever you are.</p>
+        <p class="section-subtitle">Check the work, the materials and the next milestone from wherever you are.</p><a class="link" href="/transparency">Explore the Transparency Dashboard ↗</a>
       </div>
       <div class="quality-grid">
         {[

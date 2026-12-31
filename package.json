@@ -14,15 +14,18 @@
     "check": "astro check",
     "test": "node --test tests/*.test.mjs",
     "lint": "eslint src tests",
-    "test:browser": "node tests/browser.mjs && node tests/journey.mjs",
-    "test:performance": "node tests/performance.mjs"
+    "test:browser": "node tests/browser.mjs && node tests/journey.mjs && node tests/dashboard.mjs",
+    "test:performance": "node tests/performance.mjs",
+    "test:urls": "node tests/urls.mjs",
+    "test:guides": "node tests/local-guides.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.2.0",
     "@astrojs/node": "^11.1.7",
     "@astrojs/sitemap": "^3.7.3",
-    "@fontsource-variable/manrope": "^6.0.0",
-    "@fontsource/newsreader": "^5.3.1",
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource/cinzel": "^6.0.1",
+    "@fontsource/cormorant-garamond": "^6.0.2",
     "astro": "^7.4.14",
     "googleapis": "^173.0.0",
     "pdf-lib": "^1.17.1",

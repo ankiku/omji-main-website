@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-30T18:46:34.222Z",
+  "version": "13.9.1",
+  "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "largest-contentful-paint": 546.8938,
+    "first-contentful-paint": 276.4469,
+    "total-blocking-time": 29.5,
+    "cumulative-layout-shift": 0,
+    "speed-index": 671.3212706900379,
+    "total-byte-weight": 429499
+  },
+  "issues": [
+    [
+      "image-delivery-insight",
+      "Est savings of 28 KiB"
+    ],
+    [
+      "network-dependency-tree-insight",
+      null
+    ]
+  ]
+}

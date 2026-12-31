@@ -20,6 +20,7 @@ export const SITE_CONFIG = {
     latitude: '26.9806',
     longitude: '75.7766',
   },
+  businessProfile: 'https://share.google/bBbt4NI4bSgvCRuDS',
   mapsUrl: 'https://maps.app.goo.gl/RGmXe8tvssFdrVCV8',
   social: {
     instagram: 'https://www.instagram.com/omjiconstruction/',

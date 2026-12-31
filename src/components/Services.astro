@@ -1,43 +1,148 @@
 ---
 import { SERVICES_DATA } from '../lib/services-data'
 import Icon from './Icon.astro'
+const cards = [
+  [
+    'Residential construction',
+    'home',
+    'Plan a house or villa around the plot, family routines and finish schedule.',
+    0,
+  ],
+  [
+    'Commercial construction',
+    'shop',
+    'Coordinate retail frontage, office layouts and access for customers and services.',
+    1,
+  ],
+  [
+    'Structural & civil work',
+    'structure',
+    'Follow the RCC frame from steel checks and shuttering through slab casting.',
+    3,
+  ],
+  [
+    'Turnkey construction',
+    'key',
+    'Bring civil works, building services and finishes into one agreed scope.',
+    '/services/turnkey-construction-jaipur',
+  ],
+  [
+    'Project management',
+    'register',
+    'Coordinate drawings, site decisions and inspections with your architect.',
+    '/services#management',
+  ],
+  [
+    'Renovation & development',
+    'renovate',
+    'Assess the existing structure and sequence alterations around occupied areas.',
+    5,
+  ],
+  [
+    'Factory & industrial construction',
+    'factory',
+    'Plan equipment foundations, access and working floors for industrial sites.',
+    2,
+  ],
+  [
+    'Foundation & excavation',
+    'foundation',
+    'Review ground conditions, levels, excavation and the first footing inspections.',
+    4,
+  ],
+] as const
 ---
 
-<div class="services">
-  {SERVICES_DATA.map((s, i) => (
-    <a href={'/services/' + s.slug}>
-      <span>0{i + 1}</span>
-      <h3>{s.shortTitle}</h3>
-      <Icon name="up" size={22} />
+<div class="service-collection">
+  {cards.map(([title, icon, description, id]) => (
+    <a class="service-card" href={typeof id === 'number' ? '/services/' + SERVICES_DATA[id].slug : id}>
+      <div class="symbols">
+        <Icon name={icon} size={35} />
+        <Icon name="up" size={19} />
+      </div>
+      <h3>{title}</h3>
+      <p>{description}</p>
     </a>
   ))}
 </div>
+<nav class="specialties" aria-label="Specialist construction in Jaipur">
+  <a href="/services/luxury-villa-bungalow-construction-jaipur">Luxury villas &amp; bungalows ↗</a>
+  <a href="/services/peb-shed-construction-jaipur">PEB shed civil works ↗</a>
+  <a href="/services/warehouse-construction-jaipur">Warehouses &amp; godowns ↗</a>
+</nav>
 <style>
-  .services {
+  .specialties {display:flex;gap:12px 32px;flex-wrap:wrap;margin-top:24px;}
+  .specialties a {color:var(--maroon,#642d32);font-size:0.95rem;font-weight:600;padding:9px 0;border-bottom:1px solid var(--antique,#b08d57);}
+  .specialties a:hover {border-color:currentColor;}
+  .service-collection {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 6vw;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 40px 0;
   }
-  .services a {
-    border-block-end: 1px solid var(--line);
+  .service-card {
+    display: block;
+    padding: clamp(23px, 2vw, 40px);
+    background-color: #fcf8ee;
+    border: 1px solid #ceba99;
+    position: relative;
+    isolation: isolate;
+  }
+  .service-card:before,
+  .service-card:after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 5px;
+    top: 5px;
+    border: solid var(--antique);
+    border-width: 1px 0 0 1px;
+  }
+  .service-card:after {
+    inset: auto 5px 5px auto;
+    transform: rotate(180deg);
+  }
+  .symbols {
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding-block: 26px;
-  }
-  .services span {
+    justify-content: space-between;
     color: var(--bronze);
-    font-size: 13px;
-  }
-  .services a:hover {
-    color: var(--bronze);
+    margin-bottom: 26px;
   }
   h3 {
-    flex: 1;
+    font-size: clamp(27px, 2.08vw, 33px);
+    line-height: 1.1;
   }
-  @media (max-width: 900px) {
-    .services {
-      display: block;
+  p {
+    font-size: 14px;
+    line-height: 1.65;
+    margin-top: 13px;
+  }
+  .service-card:hover {
+    transform: translateY(-3px);
+    background: #efe5d3;
+    border-color: var(--antique);
+  }
+  .service-card:hover h3 {
+    color: var(--maroon);
+  }
+  @media (max-width: 1160px) {
+    .service-collection {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 650px) {
+    .service-collection {
+      grid-template-columns: 1fr;
+      margin: 22px 0;
+      gap: 12px;
+    }
+    .service-card {
+      padding: 24px 20px;
+    }
+    .symbols {
+      margin-bottom: 15px;
     }
   }
 </style>

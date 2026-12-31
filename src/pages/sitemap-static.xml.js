@@ -8,6 +8,7 @@ export async function GET() {
   const staticPages = [
     { path: '', priority: '1.0', changefreq: 'weekly' },
     { path: '/areas/sitapura', priority:'0.8',changefreq:'monthly'},
+    { path: '/transparency', priority: '0.95', changefreq: 'weekly' },
     { path: '/about', priority: '0.85', changefreq: 'monthly' },
     { path: '/services', priority: '0.9', changefreq: 'weekly' },
     ...SERVICES_DATA.map((s) => ({

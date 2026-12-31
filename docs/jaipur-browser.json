@@ -1,0 +1,46 @@
+{
+  "build": {
+    "pages": 94,
+    "assets": 60,
+    "links": 94,
+    "sizes": [
+      320,
+      375,
+      390,
+      430,
+      768,
+      1024,
+      1366,
+      1440,
+      1920
+    ],
+    "errors": [],
+    "logs": [],
+    "findings": {}
+  },
+  "extraPublishedCMS": {
+    "paths": [
+      "/blog/building-safely-civil-engineering-safety-jaipur-48201-9213",
+      "/blog/building-safely-pink-city-civil-engineering-safety-jaipur-93821a-8838",
+      "/blog/choosing-right-aggregates-jaipur-construction-guide-92847-6309",
+      "/blog/house-foundation-planning-jaipur-guide-83921-8400",
+      "/blog/innovative-brickwork-patterns-jaipur-homes-9821a-7998",
+      "/blog/jaipur-building-guidelines-jda-approval-guide-83921-3962",
+      "/blog/jaipur-building-guidelines-ultimate-construction-guide-2024-8527",
+      "/blog/ultimate-guide-waterproofing-solutions-jaipur-homes-78419-1355",
+      "/blog/why-fe-500d-tmt-steel-backbone-construction-jaipur-93821-4886"
+    ],
+    "widths": [
+      320,
+      375,
+      390,
+      430,
+      768,
+      1024,
+      1366,
+      1440,
+      1920
+    ],
+    "errors": []
+  }
+}

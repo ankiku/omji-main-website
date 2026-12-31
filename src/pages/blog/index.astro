@@ -2,6 +2,7 @@
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAllPublishedBlogs } from '../../lib/blog-store';
+import { photoAlt } from '../../lib/project-photos'
 import { absoluteUrl, SITE_CONFIG } from '../../lib/site-config';
 
 const publishedBlogs = await getAllPublishedBlogs({ bodyFor: null });
@@ -36,7 +37,7 @@ const breadcrumbs = [
 ---
 <BaseLayout
   title="Construction Blog & Jaipur Building Guides | OMJI Construction"
-  description="Original engineering articles on house construction cost in Jaipur, RCC foundations, M20 vs M25 concrete, material checklists, remote site monitoring, and commercial planning."
+  description="Explore Jaipur house plans, construction costs, villas, commercial buildings, PEB sheds and factory layouts with examples and practical site checklists."
   canonicalPath="/blog"
   breadcrumbs={breadcrumbs}
   extraSchema={blogListSchema}
@@ -44,9 +45,9 @@ const breadcrumbs = [
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:var(--bronze)">Blog</span></div>
-      <div class="section-tag">Engineering Knowledge Hub</div>
+      <div class="section-tag">Jaipur field guides</div>
       <h1 class="page-hero-title">Construction <span class="gold-text">Blog &amp; Guides</span></h1>
-      <p class="page-hero-sub">Practical, engineering-backed guides on Jaipur construction costs, RCC framing, concrete technology, material quality checks, and transparent site management.</p>
+      <p class="page-hero-sub">Compare house plans and turnkey prices, review a villa or showroom design, and prepare for a factory or warehouse site visit.</p>
     </div>
   </section>
 
@@ -59,10 +60,13 @@ const breadcrumbs = [
             type="search"
             id="blogSearchInput"
             class="form-input"
-            placeholder="Search guides (e.g. Jaipur cost, M25, foundation, CCTV)..."
+            placeholder="Search by topic, plot size or service"
             aria-label="Search blog articles"
           />
         </div>
+        <select id="blogTopic" class="form-input" aria-label="Filter guides by topic">
+          {categories.map(cat => <option value={cat}>{cat === "All" ? "All topics" : cat} ({catCounts[cat]})</option>)}
+        </select>
         <div class="filter-bar" id="blogFilterBar" style="justify-content:center;">
           {categories.map((cat) => (
             <button
@@ -76,6 +80,7 @@ const breadcrumbs = [
         </div>
       </div>
 
+      <p id="blog-count" role="status" style="margin-bottom:22px;font-size:.88rem;">{publishedBlogs.length} guides</p>
       <div class="blog-grid" id="blogGrid" style={publishedBlogs.length === 0 ? 'display:none;' : ''}>
         {publishedBlogs.map((post, i) => (
           <a
@@ -86,7 +91,7 @@ const breadcrumbs = [
           >
             {post.image ? (
               <div style="position:relative; width:100%; height:210px; overflow:hidden;">
-                <img width="640" height="420" src={post.image} class="blog-card-img" style="object-fit:cover; width:100%; height:100%; border-radius:0; display:block;" alt={post.title} loading="lazy" />
+                <img width="640" height="420" src={post.image} class="blog-card-img" style="object-fit:cover; width:100%; height:100%; border-radius:0; display:block;" alt={photoAlt(post.image,post.title)} loading="lazy" />
               </div>
             ) : (
               <div class="blog-card-img" style="font-size: 3rem; display:flex; align-items:center; justify-content:center; height:210px;">{post.emoji || '📰'}</div>
@@ -132,35 +137,52 @@ const breadcrumbs = [
       const emptyMsg = document.getElementById('no-blogs-msg');
       let activeCat = 'All';
 
+      const normalize = (value) => value.replace(/(\d)\s*[x×]\s*(?=\d)/g, '$1 ').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim()
       function applyFilters() {
         const q = (searchInput && searchInput.value ? searchInput.value.trim().toLowerCase() : '');
+        const words = normalize(q).split(' ')
         let visibleCount = 0;
         cards.forEach((card) => {
           const cat = (card.getAttribute('data-blogcat') || '').toLowerCase();
           const text = card.getAttribute('data-searchtext') || '';
           const matchCat = activeCat === 'All' || cat === activeCat.toLowerCase();
-          const matchQ = !q || text.includes(q);
+          const indexed = normalize(text)
+          const matchQ = !q || words.every(word => indexed.includes(word));
           const show = matchCat && matchQ;
           card.style.display = show ? '' : 'none';
           if (show) visibleCount++;
         });
+        const total = document.getElementById('blog-count')
+        if (total) total.textContent = visibleCount + (visibleCount===1 ? ' guide' : ' guides')
         if (emptyMsg) emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
       }
 
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach((b) => {b.classList.remove('active');b.setAttribute('aria-pressed',String(b===btn))});
-          btn.classList.add('active');
-          activeCat = btn.getAttribute('data-blogfilter') || 'All';
-          applyFilters();
-        });
-      });
+      const topic = document.getElementById('blogTopic')
+      function chooseCategory(value) {
+        activeCat = value
+        if (topic) topic.value = value
+        filterBtns.forEach(btn => {
+          const current = btn.dataset.blogfilter === value
+          btn.classList.toggle('active',current)
+          btn.setAttribute('aria-pressed',String(current))
+        })
+        applyFilters()
+      }
+      filterBtns.forEach(btn => btn.addEventListener('click', () => chooseCategory(btn.dataset.blogfilter || 'All')))
+      topic?.addEventListener('change', () => chooseCategory(topic.value))
 
       searchInput?.addEventListener('input', applyFilters);
     })();
   </script>
 
   <style>
+    #blogTopic { display:none; }
+    @media(max-width:760px) {
+      #blogFilterBar {display:none;}
+      #blogTopic {display:block;width:100%;max-width:520px;align-self:center;font-size:1rem;min-height:50px;}
+      .blog-controls.reveal {gap:12px;margin-bottom:14px;}
+      .page-hero .page-hero-sub {font-size:1rem;}
+    }
     .blog-controls {
       display: flex;
       flex-direction: column;

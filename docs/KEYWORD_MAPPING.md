@@ -1,5 +1,7 @@
 # Search intent map
 
+See [Jaipur keyword estimates, article map and source details](JAIPUR_SEARCH.md) for the 36 additional guides.
+
 | Primary destination | Search intent | Supporting phrases and proof |
 | --- | --- | --- |
 | `/` | Construction company in Jaipur | Home builders in Jaipur, engineering supervision, reporting and local contact |
@@ -12,6 +14,11 @@
 | `/services/foundation-excavation-jaipur` | Excavation and foundations | Plot preparation, footings, plinth |
 | `/services/building-renovation-jaipur` | Renovation contractor | Floor addition and assessment |
 | `/areas/sitapura` | Factory civil works in Sitapura | Plot visit, local project, delivery access and budget questions |
+| `/services/turnkey-construction-jaipur` | Turnkey projects | Package, room schedules and handover |
+| `/services/luxury-villa-bungalow-construction-jaipur` | Luxury villa and bungalow contractor | Elevations, privacy and finish samples |
+| `/services/peb-shed-construction-jaipur` | PEB shed contractor | Civil works and steel supplier coordination |
+| `/services/warehouse-construction-jaipur` | Warehouse and godown construction | Capacity, handling equipment and dispatch |
+| `/transparency` | OMJI Site Register and client dashboard | Daily site photos, progress, project link access, CCTV for equipped sites |
 | `/projects` and project detail URLs | Local construction portfolio | Named project, site photography, scope and project-specific enquiry |
 | `/tools` | Construction cost calculator Jaipur | Calculate cost, materials, labour, volume, steel and floor area. One canonical for all tabs. |
 | `/blog/house-construction-cost-in-jaipur-2027-guide` | House construction cost in Jaipur | Construction cost per square foot, 100, 150 and 200 Gaj examples in one comparative table |

@@ -39,7 +39,7 @@ const listen = async (fn) => {
     check(false, String(e).slice(0, 460))
   }
 }
-const shots = 'docs/screenshots'
+const shots = 'docs/screenshots/heritage'
 await mkdir(shots, { recursive: true })
 await mkdir('.qa', { recursive: true })
 try {
@@ -262,6 +262,7 @@ try {
         [
           '/',
           '/contact',
+          '/transparency',
           '/tools',
           '/projects',
           '/blog',

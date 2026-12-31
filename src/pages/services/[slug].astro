@@ -3,6 +3,8 @@ export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 import { SERVICES_DATA, getServiceBySlug } from '../../lib/services-data';
+import { getAllPublishedBlogs } from '../../lib/blog-store'
+import { photoAlt, servicePhotos } from '../../lib/project-photos'
 import { SITE_CONFIG } from '../../lib/site-config';
 
 const { slug } = Astro.params;
@@ -18,10 +20,17 @@ const breadcrumbs = [
   { name: service.shortTitle, url: `/services/${service.slug}` },
 ];
 
-const otherServices = SERVICES_DATA.filter((s) => s.slug !== service.slug).slice(0, 3);
+const industrial = ['industrial-construction-jaipur','warehouse-construction-jaipur','peb-shed-construction-jaipur','commercial-construction-jaipur']
+const residential = ['house-construction-jaipur','turnkey-construction-jaipur','luxury-villa-bungalow-construction-jaipur','building-renovation-jaipur']
+const group = industrial.includes(service.slug) ? industrial : residential
+const otherServices = SERVICES_DATA.filter(s => group.includes(s.slug) && s.slug !== service.slug).slice(0,3)
+const guides = (await getAllPublishedBlogs({bodyFor:null})).filter(post=>post.service===service.slug)
+const ownerPhoto = servicePhotos[service.slug]
+const visual = ownerPhoto ? '/images/omji/'+ownerPhoto+'.webp' : '/images/webp/'+service.imageKey+'.webp'
 ---
 <BaseLayout
   title={service.metaTitle}
+  ogImage={visual}
   description={service.metaDescription}
   keywords={service.keywords.join(', ')}
   canonicalPath={`/services/${service.slug}`}
@@ -56,9 +65,10 @@ const otherServices = SERVICES_DATA.filter((s) => s.slug !== service.slug).slice
       <div class="svc-detail-grid">
         <div class="reveal-left">
           <div class="phase-visual phase-visual--img arch-frame" style="aspect-ratio:4/3;">
-            <img src={'/images/webp/'+service.imageKey+'.webp'} alt={service.shortTitle+' construction stage illustration'} class="phase-visual-img" width="720" height="540"/>
+            <img src={visual} alt={photoAlt(visual, service.shortTitle+' construction stage illustration')} class="phase-visual-img" width="720" height="540"/>
             <div class="phase-visual-overlay"></div>
           </div>
+          {ownerPhoto && <a class="photo-credit" href={SITE_CONFIG.businessProfile}>From OMJI’s Google photo gallery ↗</a>}
         </div>
         <div class="reveal">
           <div class="section-tag">Engineering Scope</div>
@@ -109,6 +119,13 @@ const otherServices = SERVICES_DATA.filter((s) => s.slug !== service.slug).slice
       </div>
     </div>
   </section>
+
+  {guides.length > 0 && <section class="container reading">
+    <div class="section-tag">Planning guides</div>
+    <h2 class="heading-lg">Before you request a quote</h2>
+    <div class="read-links">{guides.map(post=><a href={'/blog/'+post.slug}>{post.title} <span aria-hidden="true">↗</span></a>)}</div>
+    <a class="link" href="/transparency">See how clients follow site progress ↗</a>
+  </section>}
 
   {service.faqs.length > 0 && (
     <section class="section">
@@ -188,3 +205,11 @@ const otherServices = SERVICES_DATA.filter((s) => s.slug !== service.slug).slice
     }
   </style>
 </BaseLayout>
+<style>
+  .photo-credit {display:inline-block;color:#642d32;font-size:0.85rem;padding-top:14px;}
+  .reading {padding-block:clamp(34px,5vw,74px) 0;}
+  .read-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:0 32px;margin:20px 0 25px;}
+  .read-links a {display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #d6c2a1;padding-block:17px;font-size:1rem;}
+  .read-links a:hover {color:#642d32;text-decoration:underline;text-underline-offset:4px;}
+  .read-links span {color:#806747;}
+</style>

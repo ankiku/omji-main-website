@@ -48,7 +48,7 @@ try {
       }
       console.log(kind, JSON.stringify(report))
       await writeFile('.qa/' + kind + '.json', JSON.stringify(lhr))
-      await writeFile('docs/lighthouse-' + kind + '.json', JSON.stringify(report, null, 2))
+      await writeFile('docs/heritage-lighthouse-' + kind + '.json', JSON.stringify(report, null, 2))
     } finally {
       await chrome.kill()
     }

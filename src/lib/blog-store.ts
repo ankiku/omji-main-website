@@ -13,6 +13,7 @@ export interface UnifiedBlogPost {
   updatedDate?: string;
   readTime: string;
   image?: string;
+  service?: string;
   emoji?: string;
   tags?: string[];
   content: string;
@@ -47,7 +48,6 @@ export function renderMarkdownWithToc(md: string): { html: string; toc: { id: st
   let inUl = false;
   let inOl = false;
   let inTable = false;
-  let tableHeaderDone = false;
   let inBlockquote = false;
 
   const closeLists = () => {
@@ -55,7 +55,7 @@ export function renderMarkdownWithToc(md: string): { html: string; toc: { id: st
     if (inOl) { out.push('</ol>'); inOl = false; }
   };
   const closeTable = () => {
-    if (inTable) { out.push('</tbody></table></div>'); inTable = false; tableHeaderDone = false; }
+    if (inTable) { out.push('</tbody></table></div>'); inTable = false; }
   };
   const closeQuote = () => {
     if (inBlockquote) { out.push('</blockquote>'); inBlockquote = false; }
@@ -106,12 +106,10 @@ export function renderMarkdownWithToc(md: string): { html: string; toc: { id: st
       closeLists(); closeQuote();
       const cells = line.slice(1, -1).split('|').map((c) => c.trim());
       if (cells.every((c) => /^:?-+:?$/.test(c))) {
-        tableHeaderDone = true;
         continue;
       }
       if (!inTable) {
         inTable = true;
-        tableHeaderDone = false;
         out.push('<div class="article-table-wrap"><table class="article-table"><thead><tr>');
         cells.forEach((c) => out.push(`<th>${inline(c)}</th>`));
         out.push('</tr></thead><tbody>');
@@ -198,7 +196,7 @@ function extractTocFromHtml(html: string): { html: string; toc: { id: string; te
 
 function estimateReadTime(text: string): string {
   const words = text.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
-  const mins = Math.max(3, Math.ceil(words / 200));
+  const mins = Math.max(1, Math.ceil(words / 200));
   return `${mins} min read`;
 }
 
@@ -234,6 +232,7 @@ export async function getAllPublishedBlogs({ bodyFor }: { bodyFor?: string | nul
         readTime: estimateReadTime(rawBody),
         image: img,
         tags: entry.data.tags || [],
+        service: entry.data.service,
         content: html,
         isMarkdown: true,
         toc,

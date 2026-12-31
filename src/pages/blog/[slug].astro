@@ -2,6 +2,7 @@
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAllPublishedBlogs } from '../../lib/blog-store';
+import { photoAlt } from '../../lib/project-photos'
 import { SITE_CONFIG } from '../../lib/site-config';
 
 const { slug } = Astro.params;
@@ -12,10 +13,16 @@ if (!post) {
   Astro.response.status = 404;
 }
 
+const relevance = (candidate: (typeof allPosts)[number]) => {
+  if (!post) return 0
+  return (candidate.service && candidate.service === post.service ? 4 : 0) +
+    (candidate.cat === post.cat ? 2 : 0) +
+    (candidate.tags?.some(tag => post.tags?.includes(tag)) ? 1 : 0)
+}
 const relatedPosts = post
   ? allPosts
       .filter((p) => p.slug !== post.slug)
-      .sort((a, b) => (a.cat === post.cat ? -1 : 1) - (b.cat === post.cat ? -1 : 1))
+      .sort((a, b) => relevance(b) - relevance(a))
       .slice(0, 3)
   : [];
 
@@ -81,9 +88,11 @@ const breadcrumbs = post
           <div class="article-main">
             {post.image && (
               <div style="position:relative; width:100%; border-radius:var(--radius-lg); margin-bottom:2.2rem; overflow:hidden; border: 1px solid var(--border);">
-                <img width="1000" height="430" src={post.image} alt={post.title} style="width:100%; max-height:430px; object-fit:cover; display:block;" />
+                <img width="1000" height="430" src={post.image} alt={photoAlt(post.image,post.title)} style="width:100%; height:auto; max-height:430px; object-fit:cover; display:block;" />
               </div>
             )}
+
+            {post.image?.startsWith('/images/omji/') && <a href={SITE_CONFIG.businessProfile} class="photo-source">OMJI Construction · Photos on Google ↗</a>}
 
             {post.toc && post.toc.length > 0 && (
               <nav class="article-toc-mobile" aria-label="Table of contents">
@@ -98,14 +107,14 @@ const breadcrumbs = post
               </nav>
             )}
 
-            <div class="article-body" set:html={post.content}></div>
+            <div class="article-body" data-planner={post.service ? "yes" : undefined} set:html={post.content}></div>
             {post.slug.startsWith('industrial-shed')&&<a class="link" href="/areas/sitapura">Plan a Sitapura site visit ↗</a>}
 
             <!-- Author & Transparency Box -->
             <div class="glass-card" style="margin-top:3rem;padding:1.75rem;display:flex;gap:1.25rem;align-items:flex-start;">
               <img src="/logo.jpg" alt="OMJI Construction" width="52" height="52" style="border-radius:50%;object-fit:cover;flex-shrink:0;" />
               <div>
-                <div class="label" style="margin-bottom:0.25rem;">Written &amp; Reviewed By</div>
+                <div class="label" style="margin-bottom:0.25rem;">Published by</div>
                 <div style="font-family:var(--font-heading);font-weight:700;font-size:1.05rem;margin-bottom:0.35rem;">{post.author} — {SITE_CONFIG.brandName} ({SITE_CONFIG.legalName})</div>
                 <p class="body-sm" style="color:var(--text-secondary);margin:0;">Civil construction and structural transparency team serving Jaipur &amp; Rajasthan. Philosophy: <strong>"{SITE_CONFIG.tagline}"</strong></p>
               </div>
@@ -183,7 +192,49 @@ const breadcrumbs = post
   )}
 </BaseLayout>
 
+<script>
+  const article = document.querySelector('[data-planner="yes"]')
+  const items = article?.querySelector('ul')
+  if (items) {
+    const checklist = document.createElement('fieldset')
+    checklist.className = 'guide-list'
+    const heading = document.createElement('legend')
+    heading.textContent = 'Your meeting checklist'
+    checklist.append(heading)
+    const boxes = Array.from(items.children).map(item => {
+      const label = document.createElement('label')
+      const box = document.createElement('input')
+      box.type = 'checkbox'
+      const copy = document.createElement('span')
+      copy.append(...item.childNodes)
+      label.append(box, copy)
+      checklist.append(label)
+      return box
+    })
+    const count = document.createElement('output')
+    const update = () => {count.textContent = boxes.filter(input => input.checked).length+' of '+boxes.length+' checked'}
+    const clear = document.createElement('button')
+    clear.type = 'button'
+    clear.textContent = 'Reset list'
+    clear.onclick = () => {boxes.forEach(box => {box.checked = false});update()}
+    checklist.addEventListener('change', update)
+    update()
+    checklist.append(count,clear)
+    items.replaceWith(checklist)
+  }
+</script>
 <style is:global>
+  .article-main {min-width:0}
+  .photo-source {display:block;font-size:.84rem;color:#642d32;margin:-1.5rem 0 1.6rem;}
+  .guide-list {margin:1.8rem 0;padding:10px clamp(14px,3vw,30px) 16px;border:1px solid #b08d57;min-inline-size:0;background:#fffaf1;}
+  .guide-list legend {padding:0 7px;font-weight:650;color:#642d32;font-size:.92rem;}
+  .guide-list label {display:flex;gap:13px;line-height:1.55;cursor:pointer;padding:13px 0;border-bottom:1px solid #d6c2a1;}
+  .guide-list input {width:20px;height:20px;flex:none;accent-color:#642d32;margin:3px 0 0;}
+  .guide-list output,.guide-list button {display:inline-block;color:#642d32;font-size:.9rem;margin:14px 20px 0 0;}
+  .guide-list button {background:none;text-decoration:underline;padding:6px 0;}
+  .article-body .article-table-wrap {max-width:100%;}
+  @media(max-width:680px){.article-body .article-table td,.article-body .article-table th{padding:9px 7px;overflow-wrap:anywhere;font-size:.86rem;line-height:1.5;}}
+
   .article-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 290px;

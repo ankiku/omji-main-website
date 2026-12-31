@@ -4,11 +4,13 @@ import { getDataPath } from '../lib/data-store.js';
 import { SITE_CONFIG, absoluteUrl } from '../lib/site-config';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import italicFont from '@fontsource/newsreader/files/newsreader-latin-400-italic.woff2?url'
-import headingFont from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url'
-import bodyFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
+import labelFont from '@fontsource/cinzel/files/cinzel-latin-500-normal.woff2?url'
+import italicFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2?url'
+import headingFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url'
+import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import Icon from '../components/Icon.astro'
 import '../styles/site.css';
+import '../styles/heritage.css';
 
 interface BreadcrumbItem {
   name: string;
@@ -55,7 +57,7 @@ const {
   keywords = 'construction company in Jaipur, best construction company in Jaipur, house construction in Jaipur, building construction contractors in Jaipur, civil contractor in Jaipur, commercial construction company Jaipur, RCC contractor Jaipur, OMJI Construction, OMJI INFRA LLP',
   canonicalPath,
   ogType = 'website',
-  ogImage = '/images/architecture/villa-1280.webp',
+  ogImage = '/images/architecture/haveli-1440.webp',
   noindex = false,
   faqSchema,
   breadcrumbs,
@@ -70,7 +72,7 @@ const siteUrl = SITE_CONFIG.siteUrl;
 const fullTitle = title.includes('OMJI') ? title : `${title} | ${siteName}`;
 const canonicalUrl = absoluteUrl((canonicalPath || Astro.url.pathname).replace(/\/+$/, '') || '/');
 const resolvedOgImage = ogImage.startsWith('http') ? ogImage : absoluteUrl(ogImage);
-const sameAsLinks = Object.values(SITE_CONFIG.social);
+const sameAsLinks = [...Object.values(SITE_CONFIG.social), SITE_CONFIG.businessProfile];
 
 // Organization JSON-LD
 const organizationSchema = {
@@ -103,8 +105,9 @@ const localBusinessSchema = {
   name: SITE_CONFIG.brandName,
   legalName: SITE_CONFIG.legalName,
   url: siteUrl,
-  description,
-  image: resolvedOgImage,
+  description: 'Jaipur construction contractor for homes, luxury villas, turnkey projects, commercial buildings, factories, warehouses and PEB civil works.',
+  hasMap: SITE_CONFIG.mapsUrl,
+  image: [absoluteUrl('/images/omji/bungalow.webp'), absoluteUrl('/images/omji/facade.webp'), absoluteUrl('/images/omji/courtyard.webp')],
   logo: absoluteUrl('/logo.jpg'),
   telephone: SITE_CONFIG.phone,
   email: SITE_CONFIG.email,
@@ -226,8 +229,11 @@ try {
   }
 } catch (e) {}
 if (!/^G-[A-Z0-9]+$/.test(googleAnalyticsId || '')) googleAnalyticsId = null
-const gtm=import.meta.env.PUBLIC_GTM_ID
-const clarity=import.meta.env.PUBLIC_CLARITY_ID
+// Keep the project-link field away from third-party tags and session replay.
+const privateEntry=Astro.url.pathname === '/transparency'
+if (privateEntry) googleAnalyticsId=null
+const gtm=privateEntry ? '' : import.meta.env.PUBLIC_GTM_ID
+const clarity=privateEntry ? '' : import.meta.env.PUBLIC_CLARITY_ID
 const bing=import.meta.env.PUBLIC_BING_VERIFICATION
 const json=(value:unknown)=>JSON.stringify(value).replaceAll('<','\\u003c')
 ---
@@ -237,13 +243,16 @@ const json=(value:unknown)=>JSON.stringify(value).replaceAll('<','\\u003c')
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   {Astro.url.pathname === '/' && <>
-    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/architecture/villa-800.avif 800w, /images/architecture/villa-1280.avif 1280w, /images/architecture/villa-1774.avif 1774w" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/architecture/haveli-720.avif" media="(max-width: 760px)" type="image/avif" fetchpriority="high" />
+    <link rel="preload" as="image" media="(min-width: 761px)" type="image/avif" imagesrcset="/images/architecture/haveli-960.avif 960w, /images/architecture/haveli-1440.avif 1440w, /images/architecture/haveli-1774.avif 1774w" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/architecture/arch.svg" fetchpriority="high" />
+    <link rel="preload" as="font" href={labelFont} crossorigin="anonymous" type="font/woff2"/>
     <link rel="preload" as="font" href={italicFont} crossorigin="anonymous" type="font/woff2"/>
   </>}
   <link rel="preload" as="font" href={headingFont} crossorigin="anonymous" type="font/woff2"/>
   <link rel="preload" as="font" href={bodyFont} crossorigin="anonymous" type="font/woff2"/>
   <meta name="generator" content={Astro.generator} />
-  <meta name="theme-color" content="#1A1714" />
+  <meta name="theme-color" content="#242321" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   {bing && <meta name="msvalidate.01" content={bing}/>}
   {/^GTM-[A-Z0-9]+$/.test(gtm) && <script is:inline define:vars={{gtm}}>

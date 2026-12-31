@@ -4,12 +4,17 @@ import Icon from './Icon.astro'
 import { SITE_CONFIG as company } from '../lib/site-config'
 const links = [
   ['/', 'Home'],
-  ['/about', 'About'],
-  ['/services', 'Services'],
-  ['/projects', 'Projects'],
-  ['/tools', 'Calculators'],
-  ['/blog', 'Blog'],
+  ['/about', 'About Us'],
+  ['/projects', 'Our Projects'],
+  ['/services', 'Our Services'],
+  ['/transparency', 'Transparency Dashboard'],
   ['/contact', 'Contact'],
+]
+const mobileLinks = [
+  ...links,
+  ['/tools', 'Calculators'],
+  ['/blog', 'Building Guides'],
+  ['/#interactive-3d', '3D Construction'],
 ]
 const active = (s: string) => (s === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(s))
 ---
@@ -28,13 +33,16 @@ const active = (s: string) => (s === '/' ? Astro.url.pathname === '/' : Astro.ur
       <Icon name="phone" size={18} />
       {company.phoneDisplay}
     </a>
+    <a class="register-shortcut" href="/transparency">
+      Site Register
+    </a>
     <details class="nav-small">
       <summary aria-label="Navigation menu">
         <Icon name="menu" size={26} />
         <Icon name="close" size={26} />
       </summary>
       <nav aria-label="Mobile">
-        {links.map(([href, label]) => (
+        {mobileLinks.map(([href, label]) => (
           <a href={href} aria-current={active(href) ? 'page' : undefined}>
             {label}
             <Icon name="up" />

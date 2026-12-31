@@ -19,6 +19,12 @@ Use Node 22.12+ as allowed by the project. Verification used Node 24.19 on Windo
 | `INSTAGRAM_ACCESS_TOKEN` | Optional server token for the authorised account. Managed entries are the fallback. The first request can show managed posts while the remote feed is refreshed in the background. Successful results are cached in memory for ten minutes. |
 | Existing integration files | Keep settings, certificates and any authorised service account files outside the public web root. Retain the existing admin integration configuration. Review client-delivered third-party keys before use. |
 
+## Heritage release and previous Google URLs
+
+The current branch adds the Transparency Dashboard at /transparency. The earlier project link remains private. Keep site.omjiconstruction.in on its existing service. The dashboard accepts HTTPS links for that application and opens them directly in the browser. The public page suppresses optional third-party tags and session replay. Test an actual shared link only with the project team's permission.
+
+Before switching DNS or directing public traffic to a release, run the [URL retention checks](URL_AUDIT.md) against a staging server with the production CMS and images mounted. All prior public paths must retain their own matching content and canonical URLs. A local test fixture only checks the routing logic.
+
 ## Staging checklist
 
 1. Protect current JSON data, uploads, settings, service-account material and persistent storage by making a private timestamped backup. Verify restore on an isolated staging copy. Do not publish private backups or include them in Git.
