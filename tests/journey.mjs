@@ -41,10 +41,10 @@ try {
   await page.locator('[data-cmd=night]').click()
   await page.locator('[data-cmd=explode]').click()
   await page.waitForTimeout(250)
-  await page.locator('.viewer').screenshot({ path: 'docs/screenshots/exploded.jpg', quality: 88 })
+  await page.locator('.viewer').screenshot({ path: 'docs/screenshots/heritage/exploded.jpg', quality: 88 })
   await page.locator('#mode').selectOption('wire')
   await page.waitForTimeout(240)
-  await page.locator('.viewer').screenshot({ path: 'docs/screenshots/blueprint.jpg', quality: 88 })
+  await page.locator('.viewer').screenshot({ path: 'docs/screenshots/heritage/blueprint.jpg', quality: 88 })
   await page.locator('[data-cmd=reset]').click()
   const target = await page.locator('.viewer canvas').boundingBox()
   await page.mouse.move(target.x + 100, target.y + 120)
@@ -67,7 +67,11 @@ try {
   await phone.evaluate(() => document.fonts.ready)
   for (const width of [320, 375, 390, 412, 430, 768]) {
     await phone.setViewportSize({ width, height: 850 })
-    await phone.locator('#hero .action').tap()
+    await phone.locator('#hero .ghost').tap()
+    await phone.waitForFunction(
+      () => document.querySelector('#site-register').getBoundingClientRect().top < innerHeight * 0.8,
+    )
+    await phone.locator('#consultation').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
     await phone.waitForFunction(
       () => document.querySelector('#consultation').getBoundingClientRect().top < innerHeight * 0.75,
       undefined,
@@ -93,13 +97,13 @@ try {
     await phone.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
   }
   await phone.setViewportSize({ width: 320, height: 750 })
-  await phone.locator('.experience').tap()
+  await phone.locator('#trust .experience').tap()
   await phone.locator('.viewer canvas').waitFor({ timeout: 20000 })
   await phone.locator('.viewer').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
   await phone.locator('[data-cmd=explode]').tap()
   await phone.locator('[data-cmd=night]').tap()
   await phone.waitForTimeout(350)
-  await phone.screenshot({ path: 'docs/screenshots/viewer-mobile.jpg', quality: 85 })
+  await phone.screenshot({ path: 'docs/screenshots/heritage/viewer-mobile.jpg', quality: 85 })
   assert.ok(
     await phone
       .locator('.viewer')

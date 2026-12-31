@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { SERVICES_DATA } from '../lib/services-data'
+import Services from '../components/Services.astro'
 import Architecture3DShowcase from '../components/Architecture3DShowcase.astro'
 ---
 
 <BaseLayout
   title="Building & Civil Contractors in Jaipur | OMJI Services"
-  description="Compare residential, commercial and industrial construction, RCC, excavation and renovation services in Jaipur. Review scope, specifications and project stages."
+  description="Compare turnkey homes, luxury villas, bungalows, commercial buildings, factories, warehouses, PEB shed civil works and renovation in Jaipur."
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Services', url: '/services' },
@@ -17,13 +17,34 @@ import Architecture3DShowcase from '../components/Architecture3DShowcase.astro'
       <a href="/">Home</a> / Services
     </div>
     <h1>Construction services in Jaipur</h1>
-    <div class="list">
-      {SERVICES_DATA.map((s) => (
-        <a class="duo" href={'/services/' + s.slug}>
-          <h2>{s.shortTitle} ↗</h2>
-          <p>{s.summary}</p>
+    <p class="lead">
+      Choose a service to explore what our engineers check, what the scope includes and how to prepare for a
+      site visit.
+    </p>
+    <Services />
+    <div class="duo choices">
+      <section id="turnkey">
+        <h2>Turnkey construction</h2>
+        <p>
+          Start with the drawings and a room-by-room finish schedule. We agree who buys each item and which
+          services, fittings and handover checks belong in the quotation. Ask us to separate optional items so
+          you can compare prices on the same basis.
+        </p>
+        <a href="/blog/turnkey-vs-labour-rate-construction-jaipur" class="link">
+          Compare contract options ↗
         </a>
-      ))}
+      </section>
+      <section id="management">
+        <h2>Project management</h2>
+        <p>
+          Agree the sequence of work with your architect, identify inspections before the next pour, and keep
+          decisions and material deliveries together in the Site Register. Ask what reporting and camera
+          access are available for your plot.
+        </p>
+        <a href="/transparency" class="link">
+          See the Site Register ↗
+        </a>
+      </section>
     </div>
     <a class="action" href="/contact">
       Plan a site visit
@@ -32,17 +53,13 @@ import Architecture3DShowcase from '../components/Architecture3DShowcase.astro'
   <Architecture3DShowcase />
 </BaseLayout>
 <style>
-  .list {
-    margin: 42px 0;
+  .choices {
+    margin: 65px 0 45px;
   }
-  .list a {
-    border-bottom: 1px solid var(--line);
-    padding: 28px 0;
+  .choices h2 {
+    font-size: clamp(34px, 3vw, 50px);
   }
-  .list h2 {
-    font-size: clamp(29px, 3.2vw, 52px);
-  }
-  a:hover h2 {
-    color: var(--bronze);
+  .choices p {
+    margin: 17px 0;
   }
 </style>

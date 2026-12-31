@@ -25,8 +25,8 @@ export const SERVICES_DATA: ServiceItem[] = [
     icon: '📐',
     title: 'House Construction in Jaipur',
     shortTitle: 'Residential & Home Construction',
-    heroTitle: 'Residential & Turnkey House Construction in Jaipur',
-    metaTitle: 'House Construction Company in Jaipur — Turnkey & Custom Homes | OMJI Construction',
+    heroTitle: 'House construction in Jaipur for families and plot owners',
+    metaTitle: 'House Construction in Jaipur | OMJI Home Builders',
     metaDescription:
       'Engineering-driven house construction in Jaipur by OMJI INFRA LLP. Transparent BOQ pricing, daily site photos, live CCTV access, OPC 53 cement & Fe 500D steel.',
     keywords: [
@@ -126,8 +126,8 @@ export const SERVICES_DATA: ServiceItem[] = [
     icon: '🏭',
     title: 'Industrial & RIICO Construction in Jaipur',
     shortTitle: 'Industrial Construction',
-    heroTitle: 'Industrial & Warehouse Construction in Jaipur & RIICO Zones',
-    metaTitle: 'Industrial Construction Company in Jaipur — Warehouses, Factories & RIICO Plots | OMJI Construction',
+    heroTitle: 'Factory and industrial construction in Jaipur',
+    metaTitle: 'Factory & Industrial Construction in Jaipur | OMJI',
     metaDescription:
       'Industrial construction in Jaipur including Sitapura & VKI RIICO areas. Heavy-duty flooring, PEB civil foundations, factory sheds, and boundary infrastructure.',
     keywords: [
@@ -307,6 +307,122 @@ export const SERVICES_DATA: ServiceItem[] = [
         answer: 'After inspecting the existing foundation/column details and site condition, our engineers advise whether vertical extension is structurally safe or if strengthening measures are needed first.',
       },
     ],
+  },
+  {
+    slug: 'turnkey-construction-jaipur', num: '07', icon: '🔑',
+    title: 'Turnkey Construction in Jaipur', shortTitle: 'Turnkey Projects',
+    heroTitle: 'Turnkey construction in Jaipur',
+    metaTitle: 'Turnkey Construction in Jaipur | OMJI Construction',
+    metaDescription: 'Plan a turnkey home or commercial project in Jaipur with itemised pricing, owner selections, site photos and a documented handover.',
+    keywords: ['turnkey projects', 'turnkey construction in Jaipur'],
+    imageKey: 'phase-05',
+    summary: 'Agree what you want to walk into on handover day. We coordinate the building work, service points, finishes and owner selections in one written scope.',
+    detailedIntro: 'Bring the floor plans and one room you have thought through in detail. We use it to identify who supplies each item and when the decision is due. For a kitchen, that means tracing the work from the wall and plumbing points through to the worktop, cabinets and appliance connections. You can retain your own architect and agree which specialist vendors are included.',
+    idealFor: 'Families, business owners and clients managing a Jaipur site from another city',
+    deliverables: ['A bill of quantities against the agreed drawing revision', 'Room schedules with finish allowances and owner purchases', 'Stage reviews and a record of changes', 'A room-by-room handover list with outstanding work identified'],
+    engineeringSpecs: [
+      {label:'Measurement',value:'Floor areas and separately priced items shown on the estimate'},
+      {label:'Selection record',value:'Sample reference, supplier, quantity and location for repeated finishes'},
+      {label:'Variations',value:'Price and schedule impact recorded for owner approval'},
+      {label:'Handover',value:'Keys, agreed demonstrations, product records and snag review'}
+    ],
+    processSteps: [
+      {title:'Visit the site',detail:'Identify access, current conditions and any works that precede construction.'},
+      {title:'Agree the package',detail:'Confirm inclusions and exclusions with the owner and architect.'},
+      {title:'Coordinate the trades',detail:'Review drawings, material arrivals and progress before the next activity.'},
+      {title:'Walk each room',detail:'Record questions, assign corrections and return to verify closure.'}
+    ],
+    faqs:[
+      {question:'Are wardrobes and appliances included?',answer:'Only when listed in the accepted scope. Ask for model allowances and installation costs when comparing packages.'},
+      {question:'Can my architect follow the site?',answer:'We can share the project register with the owner and nominated architect. Camera availability depends on the site.'}
+    ]
+  },
+  {
+    slug:'luxury-villa-bungalow-construction-jaipur', num:'08', icon:'🏡',
+    title:'Luxury Villa and Bungalow Construction in Jaipur', shortTitle:'Villas and Bungalows',
+    heroTitle:'Luxury villa and bungalow construction in Jaipur',
+    metaTitle:'Luxury Villa & Bungalow Construction in Jaipur | OMJI',
+    metaDescription:'Build a custom bungalow, courtyard villa or duplex in Jaipur. Review elevations, stone samples, services, landscape interfaces and room costs with OMJI.',
+    keywords:['luxury villa construction Jaipur','bungalow design','duplex house'],
+    imageKey:'phase-06',
+    summary:'Plan a private home around how you live. We work with your architect on the structure, courtyards, finishes and junctions between indoor rooms and the garden.',
+    detailedIntro:'A deep veranda or a carved stone window changes more than the elevation. We review the room behind it, service access and the adjoining finishes. A sample bay lets you compare stone colour, joint lines, hardware and evening light before repeating a detail across the house. We separate landscape, pool and specialist systems in the proposal so their cost and responsibilities are clear.',
+    idealFor:'Custom villas, garden bungalows, duplex homes and farmhouses on suitable plots',
+    deliverables:['A site visit with the latest plan and plot survey', 'Room and elevation schedules for the agreed finishes', 'Coordination of openings, joinery, building services and outdoor levels', 'Photographic progress records for owners and architects'],
+    engineeringSpecs:[
+      {label:'Design inputs',value:'Approved architectural drawings and project-specific structural details'},
+      {label:'Finish samples',value:'Stone, metalwork, joinery and lighting references agreed by location'},
+      {label:'Outdoor areas',value:'Separate quantities for paving, boundary works and landscape interfaces'},
+      {label:'Specialist work',value:'Supplier scope, service needs and handover responsibilities mapped by room'}
+    ],
+    processSteps:[
+      {title:'Walk the plot',detail:'Review approach, privacy, views, orientation and outdoor activities.'},
+      {title:'Compare options',detail:'Check single-level and duplex layouts against the same family brief.'},
+      {title:'Approve the first detail',detail:'Review representative finishes with the design team before repeating them.'},
+      {title:'Check the home',detail:'Review the rooms in daylight and evening light with the owner.'}
+    ],
+    faqs:[
+      {question:'How do we compare villa quotations?',answer:'Price one typical bedroom and its bathroom in detail. Confirm the area basis and compare glazing, stone, joinery and external works separately.'},
+      {question:'Can we retain a preferred stone or joinery vendor?',answer:'Discuss the chosen vendor during estimating. Confirm who measures, supplies, installs and rectifies the interfaces before orders are placed.'}
+    ]
+  },
+  {
+    slug:'peb-shed-construction-jaipur',num:'09',icon:'🏗️',
+    title:'PEB Shed Civil Construction in Jaipur',shortTitle:'PEB Shed Civil Work',
+    heroTitle:'PEB shed construction in Jaipur',
+    metaTitle:'PEB Shed Construction in Jaipur | Civil Works by OMJI',
+    metaDescription:'Plan PEB shed foundations, anchor bolt coordination, floor and yard works in Jaipur. Coordinate the civil scope with your steel building supplier.',
+    keywords:['PEB structure','PEB shed Jaipur','industrial shed construction'],
+    imageKey:'phase-01',
+    summary:'We coordinate the civil package for pre-engineered steel buildings with your structural engineer and PEB supplier. This includes the foundations, pedestals, working floor and agreed yard works.',
+    detailedIntro:'Bring the supplier layout, operational clearances and equipment brief to the first review. Our civil quotation identifies the work below the steel frame, what the supplier must issue and who verifies the handover. Steel design, fabrication, supply and erection remain with the appointed specialist unless separately contracted. This distinction matters when a shed offer is quoted per square foot.',
+    idealFor:'Industrial sheds, production bays and storage buildings around Sitapura, VKI and Bagru',
+    deliverables:['Site and access review with the steel package in mind','Civil quantities from coordinated foundation drawings','Anchor layout and survey handover coordination','Agreed floor, access paving and drainage works'],
+    engineeringSpecs:[
+      {label:'Design information',value:'Current column grid, reactions and approved civil drawings'},
+      {label:'Anchor coordination',value:'Supplier template references and survey records against approved details'},
+      {label:'Floor brief',value:'Operational loading, handling equipment and agreed acceptance criteria'},
+      {label:'Interfaces',value:'Gate, office block, canopy supports and drainage connection points'}
+    ],
+    processSteps:[
+      {title:'Define the use',detail:'Set out the required internal space and future expansion with the owner.'},
+      {title:'Reconcile drawings',detail:'Ask the designers to resolve differences between steel and civil information.'},
+      {title:'Record the civil work',detail:'Share agreed stage checks and site photographs before the supplier handover.'},
+      {title:'Coordinate access',detail:'Review release areas and the remaining floor and yard work with the erection team.'}
+    ],
+    faqs:[
+      {question:'Does a steel rate include foundations?',answer:'Check the supplier offer. We price the civil work against the agreed engineering drawings and can identify overlaps with the vendor quotation.'},
+      {question:'Can I get a preliminary estimate before selecting a supplier?',answer:'A layout and use brief can support a provisional scope. The foundation quantities depend on the selected system and the engineering information for your site.'}
+    ]
+  },
+  {
+    slug:'warehouse-construction-jaipur',num:'10',icon:'🏭',
+    title:'Warehouse and Godown Construction in Jaipur',shortTitle:'Warehouses and Godowns',
+    heroTitle:'Warehouse and godown construction in Jaipur',
+    metaTitle:'Warehouse & Godown Construction in Jaipur | OMJI',
+    metaDescription:'Plan a Jaipur warehouse from receiving to dispatch. Coordinate rack layouts, floor requirements, loading areas, drainage and civil construction with OMJI.',
+    keywords:['warehouse construction','godown construction Jaipur'],
+    imageKey:'phase-04',
+    summary:'Work backwards from the busiest dispatch hour. We plan civil work around storage capacity, moving equipment, loading positions and the vehicles that actually visit your plot.',
+    detailedIntro:'For a distribution building, an inconvenient column can cost a full row of storage. Bring the rack plan, pallet data and handling equipment details before fixing the civil layout. We review the building perimeter, dock levels, office and paved approach with the appointed designers. Specialist racks, handling equipment and temperature control require their own agreed packages.',
+    idealFor:'Dry storage, distribution godowns and factory dispatch buildings in the Jaipur region',
+    deliverables:['Review of access, loading and staging areas','Coordination with steel, rack and floor specialists','Civil scope for agreed docks, ramps, office and surrounding yard','Documented handover of agreed operational areas'],
+    engineeringSpecs:[
+      {label:'Storage',value:'Rack and aisle drawings coordinated with the structural grid'},
+      {label:'Movement',value:'Vehicle and handling data supplied by the operator'},
+      {label:'Floor acceptance',value:'Project-specific loading brief and agreed inspection records'},
+      {label:'Site works',value:'Yard quantities, drainage routes and loading interfaces'}
+    ],
+    processSteps:[
+      {title:'Map the goods',detail:'Trace receiving, put-away, picking, returns and dispatch.'},
+      {title:'Test capacity',detail:'Compare the usable positions and staging areas on alternative layouts.'},
+      {title:'Price the works',detail:'Separate the shell, floor, external works and specialist packages.'},
+      {title:'Review release dates',detail:'Agree which areas must be ready for racking, trials and stock transfer.'}
+    ],
+    faqs:[
+      {question:'Which area should we use for a warehouse estimate?',answer:'Identify the covered area, loading canopies and yard separately. Compare operating capacity as well as the total building price.'},
+      {question:'Can we plan a second bay for later?',answer:'Bring the expansion plan to the first meeting so the designers can review access, service routes and the structural provisions before the first phase is priced.'}
+    ]
   },
 ];
 

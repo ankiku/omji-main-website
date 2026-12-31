@@ -8,6 +8,7 @@ import { getFinances, getMaterials } from '../../lib/data-store.js';
 const initialFinances = getFinances();
 const initialMaterials = getMaterials();
 import '../../styles/global.css';
+import { SITE_CONFIG } from '../../lib/site-config';
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -316,7 +317,8 @@ import '../../styles/global.css';
 
 <div class="toast" id="toast"></div>
 
-<script is:inline define:vars={{ initialProjects, initialContacts, initialBlogs, initialFinances, initialMaterials, envGeminiKey: import.meta.env.PUBLIC_GEMINI_API_KEY || '' }}>
+<script is:inline define:vars={{ canonicalOrigin: SITE_CONFIG.siteUrl, initialProjects, initialContacts, initialBlogs, initialFinances, initialMaterials, envGeminiKey: import.meta.env.PUBLIC_GEMINI_API_KEY || '' }}>
+  window.omjiCanonicalOrigin = canonicalOrigin;
   window.initialFinances = initialFinances;
   window.initialMaterials = initialMaterials;
   window.initialProjects = initialProjects;
@@ -349,6 +351,10 @@ import '../../styles/global.css';
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;vertical-align:middle;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
         Overview
       </button>
+      <a class="sidebar-link" href="https://site.omjiconstruction.in/" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px" aria-hidden="true"><path d="M9 4H5v18h14V4h-4M9 2h6v4H9zM8 11h8M8 16h8"/></svg>
+        OMJI Site Register ↗
+      </a>
       <button class="sidebar-link" data-tab="upload">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;vertical-align:middle;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
         Upload Project
@@ -1860,7 +1866,7 @@ import '../../styles/global.css';
             ${isPublished ? `<button class="btn btn-ghost btn-sm blog-unpublish-btn" data-slug="${b.slug}" style="color:#e90;border-color:rgba(238,153,0,0.3);font-size:0.75rem;">Unpublish</button>` : ''}
             ${!b.image ? `<button class="btn btn-ghost btn-sm blog-gen-image-btn" data-slug="${b.slug}" data-title="${encodeURIComponent(b.title)}" style="color:#a855f7;border-color:rgba(168,85,247,0.3);font-size:0.75rem;">Gen Image</button>` : ''}
             <button class="btn btn-ghost btn-sm blog-edit-btn" data-slug="${b.slug}" style="font-size:0.75rem;">Edit</button>
-            <button class="btn btn-ghost btn-sm blog-index-btn" data-url="https://omjiconstruction.com/blog/${b.slug}" style="color:#007bff;border-color:rgba(0,123,255,0.3);font-size:0.75rem;">Index</button>
+            <button class="btn btn-ghost btn-sm blog-index-btn" data-url="${window.omjiCanonicalOrigin}/blog/${b.slug}" style="color:#007bff;border-color:rgba(0,123,255,0.3);font-size:0.75rem;">Index</button>
             <button class="btn btn-ghost btn-sm blog-delete-btn" data-slug="${b.slug}" style="color:#c44;border-color:rgba(220,60,60,0.3);font-size:0.75rem;">Delete</button>
           </div>
         </div>

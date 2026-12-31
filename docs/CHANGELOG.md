@@ -1,5 +1,20 @@
 # OMJI renovation
 
+## Jaipur search and planning guides · 31 December 2026
+
+- Added 36 guides, working checklists, topic search, four service pages and links between services and articles. The [keyword plan](JAIPUR_SEARCH.md) records the local demand estimates and the [photo register](IMAGE_ASSETS.md) describes the seven Google Business Profile photographs.
+- Kept the factory, house and commercial URLs. The URL regression test now includes all 14 reported landing pages from the connected non-www Search Console property. Run `npm run test:guides` after building to check article links and checklist behaviour.
+
+## Royal Jaipur redesign · 31 December 2026
+
+- Added Cormorant Garamond, Cinzel and Inter, responsive haveli artwork, carved arch silhouettes, Mandana borders, jaali textures, an updated wordmark, ivory and charcoal surfaces and maroon controls. Shared styles apply to all public routes, including the tools and verification pages.
+- Added the Site Register near the top of the homepage and a dedicated /transparency page with the Bhavya Gems and Jewels photo showcase, seven register sections, private link handoff for clients and architects, and an access request. The dashboard app itself remains separate. Added a shortcut to that service in the staff sidebar.
+- Updated portfolio metadata, project links, service cards and About page highlights. Existing service addresses remain unchanged. Turnkey construction and project management have direct section links on /services.
+- Added legacy blog query redirects, original portfolio slug retention, both historical .com hostnames, sitemap coverage and [URL regression tests](URL_AUDIT.md). Admin article links now use the configured canonical origin.
+- See the [heritage verification report](HERITAGE_REVIEW.md) and [artwork notes](IMAGE_ASSETS.md).
+
+## Earlier engineering renovation
+
 Working branch `renovation/jaipur-architecture`, 30 December 2026. Local change set. The existing Astro and Node application, upload paths, stored records and admin workflows remain in place. Production deployment is pending approval.
 
 ## Website and customer journeys

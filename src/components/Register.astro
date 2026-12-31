@@ -1,0 +1,529 @@
+---
+import Icon from './Icon.astro'
+import { SITE_CONFIG } from '../lib/site-config'
+const { full = false } = Astro.props
+const records = [
+  {
+    tab: 'Progress',
+    icon: 'register',
+    heading: 'Foundation work',
+    photo: 3,
+    alt: 'Excavated foundation with reinforcement at the Sitapura site',
+    copy: 'Follow the work from open excavation to footing reinforcement. Compare photographs of the same area before it is covered.',
+    note: 'Site photographs · Sitapura',
+  },
+  {
+    tab: 'Materials',
+    icon: 'shield',
+    heading: 'Steel reinforcement',
+    photo: 1,
+    alt: 'Steel reinforcement cages in a footing trench',
+    copy: 'Delivery entries connect a material to its supplier, quantity and location on site. Your project register keeps the supporting records together.',
+    note: 'Material entries · Client access',
+  },
+  {
+    tab: 'Inspections',
+    icon: 'check',
+    heading: 'Before the pour',
+    photo: 5,
+    alt: 'Site team standing at the reinforcement grid',
+    copy: 'The team records checks against the engineer’s drawings before concrete covers the steel. Open your register for the inspection notes shared with you.',
+    note: 'Quality checklist · Client access',
+  },
+  {
+    tab: 'Daily photos',
+    icon: 'camera',
+    heading: 'A photographic record',
+    photo: 2,
+    alt: 'Wide view of the excavation at Bhavya Gems',
+    copy: 'Compare daily photographs with the work update. Look for dates and locations when reviewing a particular footing or column.',
+    note: 'Selected public photograph',
+  },
+  {
+    tab: 'Milestones',
+    icon: 'pin',
+    heading: 'From survey to structure',
+    photo: 4,
+    alt: 'Excavation profile showing footing positions',
+    copy: 'Follow the sequence from setting out and excavation to footings, plinth and the RCC frame. Your project dashboard shows the milestones recorded by your team.',
+    note: 'Construction sequence · No live status shown',
+  },
+  {
+    tab: 'Documents',
+    icon: 'register',
+    heading: 'Reports in one place',
+    photo: 3,
+    alt: 'Reinforced foundation and excavated soil at the site',
+    copy: 'Use your shared link to review the documents, work updates and reports available for your project. Contact the engineer if you need a missing record.',
+    note: 'Private records · Client access',
+  },
+  {
+    tab: 'Live CCTV',
+    icon: 'cctv',
+    heading: 'A view from your site',
+    photo: 5,
+    alt: 'An archived photograph of the team on site',
+    copy: 'When a camera, power and connectivity are available, authorised clients can check their site remotely. Open your own project link to see the available camera options.',
+    note: 'Archive photograph · Camera feeds are private',
+  },
+]
+const photos = [
+  'Footing reinforcement at Bhavya Gems',
+  'Steel cages in the foundation trench',
+  'Excavated footing positions',
+  'A view across the building footprint',
+  'Earthworks at the site',
+  'The site team at the reinforcement grid',
+]
+const casePath = '/projects/bhavya-gems-and-jewels-sitapura'
+const access =
+  SITE_CONFIG.whatsappUrl +
+  '?text=' +
+  encodeURIComponent('Hello OMJI, please help me access my Site Register as a client or architect.')
+---
+
+<section
+  id="site-register"
+  class:list={['space', 'register-home', { full }]}
+  aria-labelledby="register-title"
+>
+  <div class="wrap">
+    {full && (
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / Transparency Dashboard
+      </nav>
+    )}
+    <div class="register-layout">
+      <div class="register-intro">
+        <div class="kicker">OMJI Site Register</div>
+        {full ? (
+          <h1 id="register-title">
+            Transparency <em>Dashboard</em>
+          </h1>
+        ) : (
+          <h2 id="register-title">
+            Your site, <em>every day.</em>
+          </h2>
+        )}
+        <p class="lead">
+          We give you and your architect a shared view of your build. Follow daily photographs, work updates
+          and engineering checks from excavation to handover. Live CCTV is available on equipped sites.
+        </p>
+        {full ? (
+          <div id="access" data-clarity-mask="true">
+            <h2>Open your project</h2>
+            <p>Use the private link sent to you by OMJI.</p>
+            <form id="open-register" hidden>
+              <label for="site-address">Client or architect link</label>
+              <div class="field">
+                <input
+                  required
+                  type="url"
+                  id="site-address"
+                  autocomplete="off"
+                  spellcheck="false"
+                  inputmode="url"
+                  placeholder="https://site.omjiconstruction.in/p/…"
+                  aria-describedby="site-help site-error"
+                />
+                <button class="action" type="submit">
+                  Open <Icon name="up" size={16} />
+                </button>
+              </div>
+              <p role="alert" id="site-error"></p>
+              <p id="site-help">Your link opens directly in the Site Register. This page does not save it.</p>
+            </form>
+            <noscript>
+              <p>Open the link from your message directly in your browser.</p>
+            </noscript>
+            <a href={access} class="link">
+              Request access on WhatsApp <Icon name="up" size={16} />
+            </a>
+          </div>
+        ) : (
+          <>
+            <a class="action" href="/transparency">
+              Explore the dashboard <Icon name="arrow" size={18} />
+            </a>
+            <a class="link access-link" href="/transparency#access">
+              Open my project <Icon name="up" size={16} />
+            </a>
+          </>
+        )}
+      </div>
+      <div class="register" aria-label="Bhavya Gems and Jewels showcase">
+        <div class="reg-top">
+          <div>
+            <div class="reg-label">Project showcase</div>
+            <h3>Bhavya Gems and Jewels</h3>
+            <p>Jewel Zone 2 · Sitapura, Jaipur</p>
+          </div>
+          <Icon name="register" size={32} />
+        </div>
+        <div class="tabs" hidden role="group" aria-label="View register sections">
+          {records.map((row, i) => (
+            <button type="button" aria-pressed={i === 0} data-log={i}>
+              <Icon name={row.icon} size={16} />
+              {row.tab}
+            </button>
+          ))}
+        </div>
+        <div class="records" aria-live="polite">
+          {records.map((row, i) => (
+            <div data-record hidden={i !== 0}>
+              <figure>
+                <picture>
+                  <source type="image/avif" srcset={'/images/portfolio/bhavya-' + row.photo + '-sm.avif'} />
+                  <img
+                    fetchpriority="low"
+                    width="680"
+                    height="365"
+                    loading="lazy"
+                    decoding="async"
+                    src={'/images/portfolio/bhavya-' + row.photo + '-sm.webp'}
+                    alt={row.alt}
+                  />
+                </picture>
+                <figcaption>{row.note}</figcaption>
+              </figure>
+              {row.tab === 'Daily photos' && (
+                <div class="thumbnails" role="group" aria-label="Select a site photo">
+                  {photos.map((alt, n) => (
+                    <button type="button" data-thumb={n} aria-label={alt} aria-pressed={n === row.photo}>
+                      <img
+                        src={'/images/portfolio/bhavya-' + n + '-sm.avif'}
+                        loading="lazy"
+                        width="66"
+                        height="48"
+                        alt=""
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div class="copy">
+                <h4>{row.heading}</h4>
+                <p>{row.copy}</p>
+                {row.tab === 'Milestones' && (
+                  <a class="link" href={casePath + '#build-sequence'}>
+                    See the five phases <Icon name="arrow" size={16} />
+                  </a>
+                )}
+                {['Live CCTV', 'Documents'].includes(row.tab) && (
+                  <a class="link" href={full ? '#access' : '/transparency#access'}>
+                    Open my project <Icon name="up" size={16} />
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="reg-base">
+          <small>Illustrative register · Real project photos</small>
+          <a href={casePath}>
+            View case study <Icon name="arrow" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-log]')
+  const strip = document.querySelector<HTMLElement>('#site-register .tabs')
+  if (strip) strip.hidden = false
+  tabs.forEach((button, index) =>
+    button.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === button)))
+      document.querySelectorAll<HTMLElement>('[data-record]').forEach((row, i) => (row.hidden = i !== index))
+      window.omjiTrack?.('register_section', { section: button.textContent?.trim() })
+    }),
+  )
+  const thumbs = document.querySelectorAll<HTMLButtonElement>('[data-thumb]')
+  thumbs.forEach((button) =>
+    button.addEventListener('click', () => {
+      const photo = button.closest('[data-record]')!.querySelector<HTMLImageElement>('figure img')!
+      photo.parentElement!.querySelector('source')!.srcset =
+        '/images/portfolio/bhavya-' + button.dataset.thumb + '-sm.avif'
+      photo.src = '/images/portfolio/bhavya-' + button.dataset.thumb + '-sm.webp'
+      photo.alt = button.getAttribute('aria-label')!
+      thumbs.forEach((t) => t.setAttribute('aria-pressed', String(t === button)))
+    }),
+  )
+  const form = document.querySelector<HTMLFormElement>('#open-register')
+  if (form) {
+    const field = form.querySelector('input')!
+    const error = form.querySelector<HTMLElement>('#site-error')!
+    const clear = () => {
+      field.removeAttribute('aria-invalid')
+      error.textContent = ''
+    }
+    field.addEventListener('input', clear)
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      let address: URL
+      try {
+        address = new URL(field.value.trim())
+        if (
+          address.origin !== 'https://site.omjiconstruction.in' ||
+          address.username ||
+          address.password ||
+          !/^\/p\/[a-z\d_-]+\/?$/i.test(address.pathname)
+        )
+          throw new Error()
+      } catch {
+        error.textContent = 'Use the full site.omjiconstruction.in project link sent by OMJI.'
+        field.setAttribute('aria-invalid', 'true')
+        field.focus()
+        return
+      }
+      field.value = ''
+      const link = document.createElement('a')
+      link.href = address.href
+      link.rel = 'noreferrer noopener'
+      link.click()
+    })
+    form.hidden = false
+  }
+</script>
+<style>
+  .register-home {
+    background-color: #f6f0e4;
+    border-block: 1px solid var(--line);
+  }
+  .full {
+    padding-top: clamp(36px, 4vw, 64px);
+  }
+  .register-layout {
+    display: grid;
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: clamp(36px, 6vw, 114px);
+    align-items: center;
+  }
+  .register-layout > * {
+    min-width: 0;
+  }
+  .register-intro h1,
+  .register-intro h2 {
+    font-size: clamp(48px, 5vw, 84px);
+    line-height: 1.01;
+  }
+  .register-intro em {
+    display: block;
+    color: var(--maroon);
+  }
+  .register-intro .lead {
+    max-width: 39ch;
+  }
+  .access-link {
+    display: flex;
+    width: fit-content;
+    margin-top: 9px;
+  }
+  #access {
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+  }
+  #access h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+  #access p {
+    font-size: 14px;
+  }
+  #access label {
+    display: block;
+    margin-block: 20px 8px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  #access .link {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  #access .field {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    margin: 0;
+  }
+  #access button {
+    padding-inline: 18px;
+    gap: 6px;
+  }
+  #site-help,
+  #site-error:not(:empty) {
+    margin-top: 9px;
+  }
+  #site-error {
+    color: var(--maroon);
+    font-weight: 600;
+  }
+  .register {
+    background: #fffdf8;
+    border: 1px solid #b89969;
+    box-shadow: 0 20px 50px #5f412312;
+    --pad: clamp(20px, 2.2vw, 36px);
+  }
+  .reg-top,
+  .reg-base,
+  .reg-base a,
+  .tabs,
+  .tabs button {
+    display: flex;
+    align-items: center;
+  }
+  .reg-top,
+  .reg-base {
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .reg-top {
+    background: #262522;
+    color: #fff8ec;
+    padding: 24px var(--pad);
+    border-block-end: 3px double #c8a774;
+  }
+  .reg-top :global(svg) {
+    color: #dabb85;
+  }
+  .reg-label {
+    color: #e7c58e;
+    text-transform: uppercase;
+    font: 500 11px var(--ceremonial);
+    letter-spacing: 0.18em;
+  }
+  .reg-top h3 {
+    font-size: clamp(27px, 2.4vw, 40px);
+    margin: 8px 0 4px;
+  }
+  .reg-top p {
+    font-size: 13px;
+    color: #e8dac9;
+  }
+  .tabs {
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 14px calc(var(--pad) - 6px);
+    background: #f7f2e9;
+  }
+  .tabs button {
+    font-size: 12px;
+    gap: 6px;
+    padding: 9px 10px;
+    min-height: 39px;
+    border-radius: 2px;
+    font-weight: 550;
+  }
+  .tabs button[aria-pressed='true'] {
+    background: #642d32;
+    color: white;
+  }
+  .tabs button:hover:not([aria-pressed='true']) {
+    background: #e7dbc8;
+  }
+  figure {
+    position: relative;
+  }
+  img {
+    width: 100%;
+    height: clamp(175px, 16vw, 289px);
+    object-position: center 55%;
+  }
+  figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 35px var(--pad) 14px;
+    color: white;
+    font-size: 12px;
+    background: linear-gradient(transparent, #17120ce6);
+  }
+  .thumbnails {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    padding: 15px 12px 0;
+  }
+  .thumbnails img {
+    width: 100%;
+    height: clamp(42px, 4vw, 64px);
+  }
+  .thumbnails button[aria-pressed='true'] {
+    outline: 2px solid var(--maroon);
+    outline-offset: 1px;
+  }
+  .copy {
+    padding: 20px var(--pad) 24px;
+    min-height: 155px;
+  }
+  .copy h4 {
+    font-size: 29px;
+  }
+  .copy p {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .reg-base {
+    padding: 8px var(--pad);
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+  .reg-base small {
+    font-size: 11px;
+    color: #675336;
+  }
+  .reg-base a {
+    color: var(--maroon);
+    font-weight: 610;
+    gap: 7px;
+    font-size: 13px;
+    min-height: 43px;
+  }
+  @media (max-width: 960px) {
+    .register-layout {
+      grid-template-columns: 1fr;
+      max-width: 700px;
+      margin: auto;
+    }
+    .register-intro .lead {
+      max-width: 100%;
+    }
+    .register-intro h1,
+    .register-intro h2 {
+      font-size: clamp(42px, 9vw, 63px);
+    }
+    .reg-base {
+      padding-top: 16px;
+    }
+    .reg-top :global(svg) {
+      display: none;
+    }
+    .tabs button {
+      min-height: 42px;
+      padding-inline: 8px;
+    }
+  }
+  @media (max-width: 480px) {
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 10px;
+      gap: 2px;
+    }
+    .tabs button {
+      font-size: 12px;
+    }
+    #access .field {
+      flex-wrap: wrap;
+    }
+    #access input {
+      width: 100%;
+    }
+    #access button {
+      width: 100%;
+    }
+  }
+</style>

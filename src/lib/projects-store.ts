@@ -154,11 +154,12 @@ export function getAllProjectsUnified(): ProjectCaseStudy[] {
     const images = (Array.isArray(row.images) ? row.images : row.imageData ? [row.imageData] : [])
       .filter(Boolean)
       .map(imageSource)
+    const originalSlug = original && slugifyProjectTitle(original.title, row.id)
     const entry: ProjectCaseStudy = {
       ...verified,
       id: row.id,
       slug: verified?.slug || slug,
-      aliases: [slug, String(row.id), ...(isBhavya ? [retired, 'case-bhavya'] : [])],
+      aliases: [slug, ...(originalSlug ? [originalSlug] : []), String(row.id), ...(isBhavya ? [retired, 'case-bhavya'] : [])],
       title: shyam ? 'Shyam Nagar Residence' : row.title || verified?.title || 'OMJI Construction Project',
       location: row.location || verified?.location || (shyam ? 'Shyam Nagar, Jaipur' : 'Jaipur, Rajasthan'),
       category:

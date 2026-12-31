@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import Register from '../components/Register.astro'
 import Hero from '../components/Hero.astro'
 import Icon from '../components/Icon.astro'
 import Architecture3DShowcase from '../components/Architecture3DShowcase.astro'
@@ -9,11 +10,16 @@ import Services from '../components/Services.astro'
 import Enquiry from '../components/Enquiry.astro'
 import { SITE_CONFIG as c } from '../lib/site-config'
 import { getAllProjectsUnified } from '../lib/projects-store'
+import { photoAlt } from '../lib/project-photos'
 import { getAllPublishedBlogs } from '../lib/blog-store'
 import { rates, rateDate } from '../lib/rates'
 const projects = getAllProjectsUnified()
 const featured = projects.filter((p) => p.images.length).slice(0, 3)
-const guides = (await getAllPublishedBlogs({ bodyFor: null })).slice(0, 3)
+const latest = await getAllPublishedBlogs({ bodyFor: null })
+const highlights = ['100-200-gaj-in-square-feet-jaipur', 'commercial-building-elevation-facade-jaipur', 'peb-structure-meaning-components-jaipur']
+const featuredPosts = highlights.flatMap(slug => latest.filter(post => post.slug === slug))
+const newer = latest.filter(post => post.publishDate > (featuredPosts[0]?.publishDate ?? ''))
+const guides = [...new Set([...newer, ...featuredPosts, ...latest])].slice(0, 3)
 const faqs = [
   [
     'How do I compare two builders’ estimates?',
@@ -53,26 +59,27 @@ const quality = [
 
 <BaseLayout
   title="Construction Company in Jaipur | Home Builders & Contractors – OMJI"
-  description="Plan your Jaipur home, commercial building or factory with OMJI Construction. Get a free estimate, daily site photos and engineer-supervised construction."
+  description="Build a home, luxury villa, commercial building or factory in Jaipur with OMJI. Plan turnkey construction, PEB shed civil works and daily project updates."
   faqSchema={faqs}
 >
   <Hero />
   <section id="trust" class="wrap assurances" aria-label="Site reporting and supervision">
     {[
-      ['shield', 'Engineering', 'Site supervision'],
-      ['camera', 'Daily photos', 'Direct from site'],
-      ['register', 'Site Register', 'Milestones & materials'],
-      ['cctv', 'Live CCTV', 'Where available'],
-    ].map(([icon, h, t]) => (
-      <div>
+      ['shield', 'Book a site visit', 'Meet our engineers', '/contact?visit=1'],
+      ['calc', 'Cost calculators', 'Plan your budget', '/tools'],
+      ['register', 'Site Register', 'Milestones & materials', '/transparency'],
+      ['cube', '3D construction', 'Explore all eight stages', '#interactive-3d'],
+    ].map(([icon, h, t, href]) => (
+      <a href={href} class:list={{ experience: href === '#interactive-3d' }}>
         <Icon name={icon} size={35} />
         <div>
           <strong>{h}</strong>
           <p>{t}</p>
         </div>
-      </div>
+      </a>
     ))}
   </section>
+  <Register />
   <section class="space sand" id="projects">
     <div class="wrap">
       <div class="bar">
@@ -92,69 +99,6 @@ const quality = [
     <div class="kicker">What we build</div>
     <h2>Construction services</h2>
     <Services />
-  </section>
-  <section id="site-register" class="space sand">
-    <div class="wrap duo center">
-      <div>
-        <div class="kicker">The OMJI Site Register</div>
-        <h2>
-          See what changed <em>on site today.</em>
-        </h2>
-        <p class="lead">
-          Check what arrived, what the engineer inspected and which milestone comes next. Your project records
-          and any available CCTV access stay private.
-        </p>
-        <a class="link" href="/blog/how-to-monitor-your-construction-site-remotely">
-          How to follow a build remotely <Icon name="arrow" />
-        </a>
-      </div>
-      <div class="register night">
-        <div class="bar">
-          <strong>Site Register</strong>
-          <small>Illustrative records</small>
-        </div>
-        <div class="tabs filters">
-          {['Progress', 'Materials', 'Inspections'].map((s, i) => (
-            <button aria-pressed={i === 0} data-log={i}>
-              {s}
-            </button>
-          ))}
-        </div>
-        {[
-          [
-            'Foundation · Day 18',
-            'Excavation complete. Footing reinforcement in progress. Next milestone — footing inspection.',
-            'Daily photo · CCTV unavailable',
-            'bhavya-3',
-          ],
-          [
-            'Delivery record · Day 17',
-            'Reinforcement steel received. Delivery note attached. Quantity check assigned to the site engineer.',
-            'Material register · Review pending',
-            'bhavya-1',
-          ],
-          [
-            'Quality report · Day 18',
-            'Checklist reviewed for grid lines and pit levels. Cover block check still open. Pour sign-off pending.',
-            'Engineering checklist · 2 of 3 checks complete',
-            'bhavya-5',
-          ],
-        ].map(([label, text, meta, img], i) => (
-          <div data-record hidden={i !== 0}>
-            <img
-              width="600"
-              height="220"
-              src={'/images/portfolio/' + img + '-sm.webp'}
-              alt="Foundation work in the Sitapura project gallery"
-              loading="lazy"
-            />
-            <h3>{label}</h3>
-            <p>{text}</p>
-            <small>{meta}</small>
-          </div>
-        ))}
-      </div>
-    </div>
   </section>
   <section class="wrap space duo center" id="free-tools">
     <div>
@@ -232,7 +176,7 @@ const quality = [
       <h2>Hear from our clients</h2>
       <p>Read customer feedback on our Google Business Profile.</p>
     </div>
-    <a class="link" href={c.mapsUrl}>
+    <a class="link" href={c.businessProfile}>
       View Google reviews <Icon name="up" />
     </a>
   </section>
@@ -273,7 +217,7 @@ const quality = [
             width="560"
             height="330"
             src={g.image || '/images/webp/blog-3.webp'}
-            alt={g.title}
+            alt={photoAlt(g.image,g.title)}
           />
           <div class="kicker">{g.cat}</div>
           <h3>{g.title}</h3>
@@ -303,14 +247,6 @@ const quality = [
       : 'Enter a valid area and rate'
   }
   form.onsubmit = () => window.omjiTrack?.('calculator_used', { tool: 'home' })
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-log]')
-  tabs.forEach(
-    (button, i) =>
-      (button.onclick = () => {
-        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === button)))
-        document.querySelectorAll<HTMLElement>('[data-record]').forEach((row, j) => (row.hidden = j !== i))
-      }),
-  )
 </script>
 <style>
   .assurances,
@@ -320,46 +256,28 @@ const quality = [
     gap: 30px;
     padding-block: 46px;
   }
-  .assurances > div {
+  .assurances > a {
     display: flex;
     align-items: center;
     gap: 18px;
     justify-content: center;
   }
-  .assurances > div + div {
+  .assurances > a + a {
     border-left: 1px solid var(--line);
   }
   .assurances :global(svg) {
     color: #976329;
   }
+  .assurances a:hover strong {
+    color: var(--maroon);
+    text-decoration: underline;
+  }
   .assurances strong {
-    font-size: 17px;
+    font-size: 16px;
   }
   .assurances p {
     font-size: 14px;
   }
-  .register {
-    padding: clamp(20px, 3vw, 48px);
-  }
-  .register .bar {
-    margin-bottom: 18px;
-  }
-  .register small {
-    color: #ecc890;
-  }
-  .register .filters {
-    margin: 0 0 18px;
-  }
-  .tabs button[aria-pressed='true'] {
-    background: var(--accent);
-    color: var(--ink);
-  }
-  .register img {
-    width: 100%;
-    height: 195px;
-    margin-bottom: 22px;
-  }
-  .register p,
   .steps p {
     margin: 12px 0;
   }
@@ -425,10 +343,10 @@ const quality = [
     .steps {
       grid-template-columns: repeat(2, 1fr);
     }
-    .assurances > div {
+    .assurances > a {
       justify-content: start;
     }
-    .assurances > div + div {
+    .assurances > a + a {
       border: 0;
     }
   }
@@ -437,7 +355,7 @@ const quality = [
       gap: 24px 10px;
       padding-block: 32px;
     }
-    .assurances > div {
+    .assurances > a {
       flex-direction: column;
       align-items: start;
       gap: 6px;

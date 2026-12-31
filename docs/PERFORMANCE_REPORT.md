@@ -1,5 +1,18 @@
 # Performance and verification
 
+## Royal Jaipur redesign, 31 December 2026
+
+The current build uses Astro 7.5.5 and the Node adapter 11.2.3. The [review](HERITAGE_REVIEW.md) covers the homepage, dashboard, route checks and screenshots. The figures below are medians of three cold runs per profile with Lighthouse 13.9.1 on Windows and headless Chrome 159. All six runs scored 100 for accessibility, best practices and SEO.
+
+| Profile | Performance runs | Median score | Median LCP | Median layout shift | Median blocking time | Transfer |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 85, 77, 92 | 85 | 1.90 s | 0 | 540 ms | 268 KiB |
+| Desktop | 100, 100, 100 | 100 | 0.55 s | 0 | 30 ms | 419 KiB |
+
+Desktop exceeded the target of 95. The mobile median missed 90. Layout work and variable document response times remain the main risks on mobile. The hero uses responsive AVIF and WebP artwork, the register loads a smaller preview and the 3D viewer loads on demand. Field INP and production performance still need checking. See the [six measurements](heritage-lighthouse-runs.json), [latest mobile sample](heritage-lighthouse-mobile.json) and [latest desktop sample](heritage-lighthouse-desktop.json).
+
+## Previous design, 30 December 2026
+
 The six Lighthouse samples below were taken on the renovation build with Astro 7.0.4 and @astrojs/node 11.0.2. The subsequent GitHub integration updated the locked versions to Astro 7.5.5 and @astrojs/node 11.2.3. Repeat the measurements on staging with the release dependencies and the production proxy.
 
 Measured on 30 December 2026 with Lighthouse 13.9.1 and headless Chrome 159 on Windows. The mobile preset uses simulated throttling. Desktop uses the standard desktop configuration. Three independent cold Chrome launches per profile against the production build. All metrics and category scores in the summary are medians. The production website has not been changed.

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Register from '../components/Register.astro'
+import Lotus from '../components/Lotus.astro'
+---
+
+<BaseLayout
+  title="Transparency Dashboard & Site Register | OMJI Construction Jaipur"
+  description="See how OMJI shares Jaipur site photographs, milestones, materials and reports with clients and architects. Open your private project link or explore Bhavya Gems."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Transparency Dashboard', url: '/transparency' },
+  ]}
+>
+  <Register full />
+  <section class="wrap space">
+    <Lotus />
+    <h2>What to look for in an update</h2>
+    <div class="quality-grid">
+      <div class="quality-card">
+        <h3>Where was the work?</h3>
+        <p>
+          Start with the date, floor and location in the photograph. Compare the same spot with the previous
+          entry before reviewing the next milestone.
+        </p>
+      </div>
+      <div class="quality-card">
+        <h3>What was checked?</h3>
+        <p>
+          Match the engineer’s notes with the relevant drawing. Ask for clarification on open items before the
+          next stage covers up the work.
+        </p>
+      </div>
+      <div class="quality-card">
+        <h3>Who needs to respond?</h3>
+        <p>
+          Share design decisions with your architect and site questions with your engineer. Keep the agreed
+          change and any cost implications in writing.
+        </p>
+      </div>
+    </div>
+    <div class="buttons">
+      <a class="action" href="/contact?visit=1">
+        Request a site visit
+      </a>
+      <a class="link" href="/blog/how-to-monitor-your-construction-site-remotely">
+        Remote monitoring guide ↗
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  section :global(.lotus) {
+    color: var(--antique);
+  }
+  h2 {
+    margin: 20px 0 36px;
+  }
+  p {
+    margin-top: 14px;
+  }
+</style>
